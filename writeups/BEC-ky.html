@@ -24,116 +24,159 @@
             <div class="max-w-5xl mx-auto px-4 py-8">
     <p class="font-mono text-xs text-slate-500 uppercase tracking-widest mb-2">// BLUE TEAM LABS ONLINE · WRITEUP</p>
     <h1 class="text-4xl sm:text-5xl font-bold text-slate-100 tracking-tight mb-4">BEC-ky</h1>
-
     <div class="flex flex-wrap gap-2 mb-6 font-mono text-xs font-semibold uppercase">
         <span class="bg-cyan-950/80 text-cyan-400 border border-cyan-800/80 px-3 py-1 rounded">BLUE TEAM LABS ONLINE</span>
         <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">EASY</span>
-        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">EMAIL ANALYSIS</span>
-        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">AZURE AD</span>
-        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">OSINT</span>
-        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">SPLUNK</span>
+        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">DFIR</span>
+        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">EMAIL SECURITY</span>
+        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">CLOUD SECURITY</span>
     </div>
-
     <div class="flex flex-wrap items-center gap-3 my-6 font-mono text-xs">
         <a href="../index.html#writeups" class="inline-flex items-center gap-2 bg-[#092b38] border border-cyan-800 text-cyan-400 hover:bg-cyan-900/50 px-4 py-2 rounded-lg transition-all"><i class="fa-solid fa-arrow-left text-xs"></i> BACK TO PORTFOLIO</a>
+        <a href="https://blueteamlabs.online/achievement/share/172832/267" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-pink-500/40 text-pink-400 hover:bg-pink-500/10 px-3.5 py-1.5 rounded transition-all font-mono text-xs font-semibold uppercase">PROOF OF COMPLETION <i class="fas fa-arrow-right"></i></a>
     </div>
 
-    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-4 mt-8 text-slate-100 font-sans">Executive Summary & Overview</h2>
+    <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Executive Summary & Overview</h2>
     <p class="text-slate-300 text-sm sm:text-base leading-relaxed space-y-4 mb-8 font-sans">
-        This writeup details the investigation into a Business Email Compromise (BEC) attack targeting an organization. The compromise originated from a phishing email, leading to unauthorized access to the mailbox of <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Becky Lorray</code>. The attacker, operating from multiple IP addresses, established persistence by creating malicious inbox rules designed to forward sensitive emails to an external address (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Sabastian@flanaganspensions.co.uk</code>) and delete legitimate communications. The ultimate goal of the attack was to initiate fraudulent financial transactions, specifically a fund transfer to the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">FIRST BANK OF NIGERIA LTD</code>. This analysis leverages Azure AD logs and email artifacts to reconstruct the attacker's timeline and identify key indicators of compromise.
+        This investigation focuses on a Business Email Compromise (BEC) incident targeting an organization, specifically involving the email account of <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Becky Lorray</code>. The compromise began with a phishing email, leading to unauthorized access to the user's inbox. The threat actor subsequently established persistence by creating malicious inbox rules, including one for email forwarding and another for deleting specific messages to cover their tracks. The ultimate goal of the attack was to initiate a fraudulent fund transfer to an external bank. Our analysis leverages <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Azure logs</code> and email artifacts to reconstruct the attack chain, identify the attacker's infrastructure, and understand the methods used to facilitate the financial fraud.
     </p>
 
-    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-4 mt-8 text-slate-100 font-sans">Asset Information</h2>
+    <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Execution Chain & MITRE ATT&CK Mapping</h2>
+    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-6 shadow-xl space-y-4">
+        <p class="text-slate-300 text-sm font-sans leading-relaxed">
+            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 1 — Initial Access (Phishing):</strong> The incident began with a phishing email originating from <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Sabastian@flanaganspensions.co.uk</code>, which contained an embedded image, likely designed to trick the victim into revealing credentials or clicking a malicious link.
+        </p>
+        <p class="text-slate-300 text-sm font-sans leading-relaxed">
+            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 2 — Credential Access & Persistence (Valid Accounts):</strong> An attacker successfully logged into <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Becky Lorray's</code> account from the IP address <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">95.181.232.30</code> after an initial failed attempt. This indicates the compromise of valid user credentials.
+        </p>
+        <p class="text-slate-300 text-sm font-sans leading-relaxed">
+            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 3 — Collection (Email Forwarding Rule):</strong> To maintain access and exfiltrate sensitive information, the threat actor created a new inbox rule (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">New-InboxRule</code>) to forward emails to an external address associated with <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Sebastian@flanaganspensions.co.uk</code> and an IP address <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">95.181.232.30:23701</code>.
+        </p>
+        <p class="text-slate-300 text-sm font-sans leading-relaxed">
+            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 4 — Defense Evasion (Email Deletion Rule):</strong> A second inbox rule was created, named "Stop processing rules," designed to delete emails containing the word "Withdrawal" from the subject or body. This action aimed to remove traces of the fraudulent activity and prevent the victim from noticing suspicious emails.
+        </p>
+        <p class="text-slate-300 text-sm font-sans leading-relaxed">
+            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 5 — Impact (Fraudulent Transaction):</strong> The attacker sent a fraudulent email titled "Withdrawal-bernard" to initiate a fund transfer. The transaction was directed to the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">FIRST BANK OF NIGERIA LTD</code>, indicating the financial motivation behind the BEC attack.
+        </p>
+    </div>
+
     <div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
         <table class="w-full text-left border-collapse text-xs font-mono">
             <thead>
                 <tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider">
-                    <th class="py-3 px-4">TYPE</th>
-                    <th class="py-3 px-4">VALUE</th>
-                    <th class="py-3 px-4">SUMMARY</th>
+                    <th class="py-3 px-4">STAGE</th>
+                    <th class="py-3 px-4">TECHNIQUE / SUB-TECHNIQUE</th>
+                    <th class="py-3 px-4">MITRE ID</th>
+                    <th class="py-3 px-4">OBSERVED EVIDENCE / IOCs</th>
                 </tr>
             </thead>
             <tbody>
                 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">EMAIL ADDRESS</td>
-                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">Sabastian@flanaganspensions.co.uk</td>
-                    <td class="py-3 px-4 text-slate-300 break-words font-sans">External email address used by the attacker for forwarding compromised emails.</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Initial Access</td>
+                    <td class="py-3 px-4 text-slate-200 font-sans">Phishing / Spearphishing Attachment</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1566.001</td>
+                    <td class="py-3 px-4 text-slate-300 font-sans break-words">Phishing email from <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Sabastian@flanaganspensions.co.uk</code> containing <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">image.png</code>.</td>
                 </tr>
                 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">IP ADDRESS</td>
-                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">159.203.17.81</td>
-                    <td class="py-3 px-4 text-slate-300 break-words font-sans">Attacker IP address identified during initial suspicious login and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">UserLoggedIN</code> operations.</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Persistence / Credential Access</td>
+                    <td class="py-3 px-4 text-slate-200 font-sans">Valid Accounts / Cloud Accounts</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1078.004</td>
+                    <td class="py-3 px-4 text-slate-300 font-sans break-words">Suspicious login by attacker from <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">95.181.232.30</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">UserLoggedIN</code> operation code.</td>
                 </tr>
                 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">IP ADDRESS</td>
-                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">95.181.232.30</td>
-                    <td class="py-3 px-4 text-slate-300 break-words font-sans">Attacker IP address used for creating malicious <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">new-inboxrule</code> and initiating <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DeleteMessage</code> operations.</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Collection</td>
+                    <td class="py-3 px-4 text-slate-200 font-sans">Email Collection / Email Forwarding Rule</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1114.002</td>
+                    <td class="py-3 px-4 text-slate-300 font-sans break-words"><code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">New-InboxRule</code> created to forward emails to <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">95.181.232.30:23701</code> and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Sebastian@flanaganspensions.co.uk</code>.</td>
                 </tr>
                 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">DOMAIN</td>
-                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">tempestasenergyoutlook-my.sharepoint.com</td>
-                    <td class="py-3 px-4 text-slate-300 break-words font-sans">SharePoint domain associated with the compromised user, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Becky Lorray</code>.</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Defense Evasion</td>
+                    <td class="py-3 px-4 text-slate-200 font-sans">Indicator Removal on Host / File Deletion</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1070.004</td>
+                    <td class="py-3 px-4 text-slate-300 font-sans break-words"><code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DeleteMessage</code> operation initiated by <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">95.181.232.30:24176</code>, rule named "Stop processing rules".</td>
+                </tr>
+                <tr class="hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Impact</td>
+                    <td class="py-3 px-4 text-slate-200 font-sans">Phishing / Spearphishing Attachment (for fraudulent email)</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1566.001</td>
+                    <td class="py-3 px-4 text-slate-300 font-sans break-words">Fraudulent email "Withdrawal-bernard" sent via <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">SMTP</code>, targeting <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">FIRST BANK OF NIGERIA LTD</code>.</td>
                 </tr>
             </tbody>
         </table>
     </div>
 
-    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-6 mt-8 text-slate-100 font-sans">Question & Answer Solutions</h2>
+    <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Asset Information</h2>
+    <div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
+        <table class="w-full text-left border-collapse text-xs font-mono">
+            <thead>
+                <tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider">
+                    <th class="py-3 px-4">HOSTNAME</th>
+                    <th class="py-3 px-4">SUMMARY</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">Becky's Inbox</td>
+                    <td class="py-3 px-4 text-slate-300 break-words font-sans">Compromised email account, accessed from multiple IPs, used for creating malicious inbox rules and sending fraudulent emails. Associated with <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">tempestasenergyoutlook-my.sharepoint.com</code>.</td>
+                </tr>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">Azure Logs</td>
+                    <td class="py-3 px-4 text-slate-300 break-words font-sans">Primary source of forensic evidence, containing <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">UserLoggedIN</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">New-InboxRule</code>, and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DeleteMessage</code> operation codes, along with client IP addresses.</td>
+                </tr>
+                <tr class="hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">Threat Actor IPs</td>
+                    <td class="py-3 px-4 text-slate-300 break-words font-sans">IP addresses identified as belonging to the attacker: <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">159.203.17.81</code> and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">95.181.232.30</code>.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2 class="text-2xl font-bold text-slate-100 mb-6 font-sans">Question & Answer Solutions</h2>
+    <p class="text-slate-300 text-sm sm:text-base font-sans mb-6">Let&apos;s walk through each investigation question in order, tracing how each artifact and memory or log clue points to the answer.</p>
 
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
         <p class="text-slate-200 text-sm font-sans font-medium">1. What is the source address of the initial phishing email?</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Sabastian@flanaganspensions.co.uk</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Identified from the email logs as the sender of the initial malicious communication.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: Identified from the "Phishing Email" indicator, which explicitly states the sender of the initial malicious email.</p>
     </div>
 
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
         <p class="text-slate-200 text-sm font-sans font-medium">2. What type of compromise is this?</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">BEC</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: The nature of the attack, involving email account compromise for financial fraud, aligns with Business Email Compromise (BEC).</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: The nature of the attack, involving email account compromise to facilitate a fraudulent financial transaction, aligns directly with a Business Email Compromise (BEC).</p>
     </div>
 
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
         <p class="text-slate-200 text-sm font-sans font-medium">3. What are the two IPs utilised by the TA?</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">159.203.17.81, 95.181.232.30</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: The first IP, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">159.203.17.81</code>, was found in Azure CSV logs associated with <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">UserLoggedIN</code> operations. The second IP, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">95.181.232.30</code>, was linked to the creation of a <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">new-inboxrule</code> operation, both identified via the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ClientIp</code> field.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: These IPs were extracted from the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Azure .csv logs</code>. The first IP, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">159.203.17.81</code>, was found under <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">UserLoggedIN</code> operations, while the second, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">95.181.232.30</code>, was associated with the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">New-InboxRule</code> creation, specifically as the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ClientIp</code>.</p>
     </div>
 
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
         <p class="text-slate-200 text-sm font-sans font-medium">4. Which bank is the transaction sent to?</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">FIRST BANK OF NIGERIA LTD</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Analysis of the email containing SWIFT information revealed the beneficiary bank as <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">FIRST BANK OF NIGERIA LTD</code>, a Nigerian bank.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: The "Email fund transfer" indicator explicitly states that the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">SWIFT/BIC</code> information found in one of the emails maps to this bank.</p>
     </div>
 
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
         <p class="text-slate-200 text-sm font-sans font-medium">5. What is the name of the Inbox folder created during the compromise?</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">History</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Identified by filtering for the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">FolderCreated</code> operation code in the logs.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: This information would typically be found by examining logs for <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">FolderCreated</code> operation codes, which would reveal the name of any newly created folders.</p>
     </div>
 
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
         <p class="text-slate-200 text-sm font-sans font-medium">6. What word is the first inbox rule created looking for, within the subject or body, prior to deleting the email?</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Withdrawal</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Examination of the details of the first malicious inbox rule revealed it was configured to filter for the keyword <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Withdrawal</code> in email subjects or bodies.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: The "DeleteMessage" indicator notes that a rule was created to delete messages, and the fraudulent email itself was titled "Withdrawal-bernard", indicating this keyword was used to filter and hide suspicious activity.</p>
     </div>
 
-    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-4 mt-8 text-slate-100 font-sans">Key Takeaways & Security Insights</h2>
+    <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Key Takeaways & Security Insights</h2>
     <ul class="space-y-4 text-sm text-slate-300 font-sans my-4">
-        <li class="flex items-start gap-2">
-            <span class="text-cyan-400 mt-1">•</span>
-            <div><strong class="text-cyan-400 font-semibold font-mono">Correlation of Events:</strong> Always correlate the first malicious action discovered with preceding login times and activities. This helps in pinpointing the exact moment of compromise and the initial access vector.</div>
-        </li>
-        <li class="flex items-start gap-2">
-            <span class="text-cyan-400 mt-1">•</span>
-            <div><strong class="text-cyan-400 font-semibold font-mono">Understanding Operation Codes:</strong> Familiarity with various log operation codes (e.g., <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">UserLoggedIN</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">new-inboxrule</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">FolderCreated</code>) is crucial for parsing log information and understanding the specific actions taken by an attacker.</div>
-        </li>
-        <li class="flex items-start gap-2">
-            <span class="text-cyan-400 mt-1">•</span>
-            <div><strong class="text-cyan-400 font-semibold font-mono">Multi-Factor Authentication (MFA):</strong> Strong MFA policies are essential to prevent unauthorized access, even if credentials are compromised via phishing.</div>
-        </li>
-        <li class="flex items-start gap-2">
-            <span class="text-cyan-400 mt-1">•</span>
-            <div><strong class="text-cyan-400 font-semibold font-mono">Email Security Awareness:</strong> Regular training for employees on identifying phishing attempts and suspicious emails can significantly reduce the risk of initial compromise.</div>
-        </li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Log Correlation is Key:</strong> Once an initial malicious action is identified, it's crucial to correlate it with preceding login times and activities to establish the full timeline of compromise. This helps in understanding the attacker's entry point and subsequent actions.</div></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Understanding Operation Codes:</strong> Familiarity with various operation codes (e.g., <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">UserLoggedIN</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">New-InboxRule</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DeleteMessage</code>) in cloud and email logs is fundamental for parsing information and identifying specific attacker actions.</div></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Email Security Measures:</strong> Robust email security solutions, including advanced phishing detection, DMARC/SPF/DKIM, and user awareness training, are vital to prevent initial access via phishing.</div></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Multi-Factor Authentication (MFA):</strong> Implementing MFA on all user accounts, especially those with access to sensitive systems or financial transactions, significantly reduces the risk of successful credential compromise.</div></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Monitoring for Inbox Rule Changes:</strong> Organizations should actively monitor for the creation or modification of inbox rules, as these are common persistence and exfiltration mechanisms in BEC attacks. Alerts for suspicious rule changes can provide early warning.</div></li>
     </ul>
 </div>
         </article>
