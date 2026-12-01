@@ -26,10 +26,9 @@
     <h1 class="text-4xl sm:text-5xl font-bold text-slate-100 tracking-tight mb-4">Spilled Bucket</h1>
     <div class="flex flex-wrap gap-2 mb-6 font-mono text-xs font-semibold uppercase">
         <span class="bg-cyan-950/80 text-cyan-400 border border-cyan-800/80 px-3 py-1 rounded">BLUE TEAM LABS ONLINE</span>
-        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">EASY</span>
-        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">DFIR</span>
         <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">CLOUD</span>
         <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">AWS</span>
+        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">DFIR</span>
     </div>
     <div class="flex flex-wrap items-center gap-3 my-6 font-mono text-xs">
         <a href="../index.html#writeups" class="inline-flex items-center gap-2 bg-[#092b38] border border-cyan-800 text-cyan-400 hover:bg-cyan-900/50 px-4 py-2 rounded-lg transition-all"><i class="fa-solid fa-arrow-left text-xs"></i> BACK TO PORTFOLIO</a>
@@ -38,22 +37,22 @@
 
     <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Executive Summary & Overview</h2>
     <p class="text-slate-300 text-sm sm:text-base leading-relaxed space-y-4 mb-8 font-sans">
-        This investigation focuses on a cloud infrastructure compromise incident affecting a recently migrated Australian company. Due to misconfigurations during their shift from on-premise to cloud services, attackers successfully gained unauthorized access to their environment. The company, lacking an internal Incident Response team for cloud-based investigations and managing their cloud solely via browser (no CLI configured), sought external assistance. This writeup details the incident, tracing the attacker's steps from initial access through persistence and lateral movement, leveraging various log sources to reconstruct the attack chain and identify key indicators of compromise. The primary goal is to uncover the full extent of the breach and provide actionable insights.
+        A recently migrated Australian company, now operating entirely on cloud infrastructure, experienced a security breach due to misconfigurations. A group of attackers successfully exploited these vulnerabilities, gaining unauthorized access to their cloud environment. Lacking an internal Cloud Incident Response team, the company requested assistance in investigating the compromise. The investigation focused on identifying the initial access vector, understanding the attacker's lateral movement, persistence mechanisms, and command and control activities within the AWS environment, which was managed exclusively via browser-based access. Key assets involved included S3 buckets, EC2 instances, and IAM identities.
     </p>
 
     <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Execution Chain & MITRE ATT&CK Mapping</h2>
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-6 shadow-xl space-y-4">
         <p class="text-slate-300 text-sm font-sans leading-relaxed">
-            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 1 — Cloud Storage Exposure & Access:</strong> Threat activity targeted cloud object storage and retrieved sensitive configuration, VPN profile, and key material from an exposed S3 bucket.
+            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 1 — Cloud Storage Exposure & Access:</strong> Threat activity targeted cloud object storage and retrieved sensitive configuration, VPN profile, and key material from an exposed S3 bucket. The attacker's initial access IP was identified as <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">18.216.138.52</code>.
         </p>
         <p class="text-slate-300 text-sm font-sans leading-relaxed">
-            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 2 — Network & Compute Access:</strong> Remote connections were established toward cloud VPC and compute resources, accompanied by instance enumeration and SSH key/session activity.
+            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 2 — Network & Compute Access:</strong> Remote connections were established toward cloud VPC and compute resources, specifically an EC2 instance with IP <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">10.0.1.125</code>, accompanied by instance enumeration and SSH key/session activity. An attacker IP of <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">122.161.49.105</code> was observed connecting via <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">WireGuard</code>.
         </p>
         <p class="text-slate-300 text-sm font-sans leading-relaxed">
-            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 3 — IAM Persistence & Escalation:</strong> A secondary cloud user identity, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">web_engg_2</code>, was created and granted elevated administrative access via the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">AdministratorAccess</code> policy.
+            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 3 — IAM Persistence & Escalation:</strong> A secondary cloud user identity, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">web_engg_2</code>, was created and granted elevated administrative access via the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">AdministratorAccess</code> policy. This was achieved by assuming the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ec2-role</code>.
         </p>
         <p class="text-slate-300 text-sm font-sans leading-relaxed">
-            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 4 — Lateral & Outbound Shell Activity:</strong> Follow-on access reached additional compute infrastructure and established an outbound reverse shell to <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">3.15.209.50</code> on port <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">13337</code>.
+            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 4 — Lateral & Outbound Shell Activity:</strong> Follow-on access reached an additional compute instance with IP <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">10.0.2.32</code>, from which an outbound reverse shell was established to <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">3.15.209.50</code> on port <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">13337</code>.
         </p>
     </div>
 
@@ -95,50 +94,46 @@
         <table class="w-full text-left border-collapse text-xs font-mono">
             <thead>
                 <tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider">
-                    <th class="py-3 px-4">HOSTNAME / IP</th>
+                    <th class="py-3 px-4">HOSTNAME</th>
                     <th class="py-3 px-4">SUMMARY</th>
                 </tr>
             </thead>
             <tbody>
                 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">18.216.138.52</td>
-                    <td class="py-3 px-4 text-slate-300 break-words font-sans">Attacker IP used to access S3 bucket objects. User identity was anonymous.</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">developers-configuration (S3 Bucket)</td>
+                    <td class="py-3 px-4 text-slate-300 break-words font-sans">Exposed S3 bucket containing sensitive configuration files, VPN profiles, and SSH keys.</td>
                 </tr>
                 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">developers-configuration</td>
-                    <td class="py-3 px-4 text-slate-300 break-words font-sans">S3 bucket accessed by the attacker, containing sensitive configuration files.</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">10.0.1.125 (EC2 Instance)</td>
+                    <td class="py-3 px-4 text-slate-300 break-words font-sans">First EC2 instance accessed by the attacker via VPN and SSH. Instance ID: <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">i-059bc2afb3e89e06f</code>.</td>
                 </tr>
                 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">VPN-Profiles/DevelopersProfile_wg0.conf</td>
-                    <td class="py-3 px-4 text-slate-300 break-words font-sans">WireGuard VPN profile file downloaded by the attacker, enabling network access.</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">10.0.2.32 (EC2 Instance)</td>
+                    <td class="py-3 px-4 text-slate-300 break-words font-sans">Second EC2 instance accessed by the attacker, used to establish a reverse shell.</td>
                 </tr>
                 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">122.161.49.105</td>
-                    <td class="py-3 px-4 text-slate-300 break-words font-sans">Attacker's main system IP, accidentally leaked during VPN connection attempts to VPC.</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">web_engg_1 (IAM User)</td>
+                    <td class="py-3 px-4 text-slate-300 break-words font-sans">Compromised IAM user account used to log into the first EC2 instance via SSH.</td>
                 </tr>
                 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">10.0.1.125 (i-059bc2afb3e89e06f)</td>
-                    <td class="py-3 px-4 text-slate-300 break-words font-sans">Private IP of the initial EC2 instance accessed by the attacker via SSH.</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">web_engg_2 (IAM User)</td>
+                    <td class="py-3 px-4 text-slate-300 break-words font-sans">New IAM user created by the attacker for persistence, granted AdministratorAccess.</td>
                 </tr>
                 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">arn:aws:iam::764581110688:role/ec2-role</td>
-                    <td class="py-3 px-4 text-slate-300 break-words font-sans">IAM role found by the attacker for potential assumption and privilege escalation.</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">ec2-role (IAM Role)</td>
+                    <td class="py-3 px-4 text-slate-300 break-words font-sans">Role assumed by the attacker to create the persistent IAM user. ARN: <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">arn:aws:iam::764581110688:role/ec2-role</code>.</td>
                 </tr>
                 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">web_engg_2</td>
-                    <td class="py-3 px-4 text-slate-300 break-words font-sans">IAM user identity created by the attacker for persistence, assigned AdministratorAccess.</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">18.216.138.52 (Attacker IP)</td>
+                    <td class="py-3 px-4 text-slate-300 break-words font-sans">Initial IP address used by the attacker to access the S3 bucket.</td>
                 </tr>
                 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">10.0.2.32</td>
-                    <td class="py-3 px-4 text-slate-300 break-words font-sans">Private IP of another EC2 instance accessed by the attacker using SSH.</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">122.161.49.105 (Attacker IP)</td>
+                    <td class="py-3 px-4 text-slate-300 break-words font-sans">Attacker's IP address observed connecting to the VPC via WireGuard.</td>
                 </tr>
                 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">3.15.209.50:13337</td>
-                    <td class="py-3 px-4 text-slate-300 break-words font-sans">Attacker's IP and port for the established reverse shell from a compromised EC2 instance.</td>
-                </tr>
-                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">i-00eda415438b3d90c, i-05aa525fe36ed1e07</td>
-                    <td class="py-3 px-4 text-slate-300 break-words font-sans">Other EC2 instances enumerated by the attacker using DescribeAddress API call.</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">3.15.209.50 (Attacker IP)</td>
+                    <td class="py-3 px-4 text-slate-300 break-words font-sans">IP address of the attacker's listener for the reverse shell. Port: <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">13337</code>.</td>
                 </tr>
             </tbody>
         </table>
@@ -150,82 +145,82 @@
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
         <p class="text-slate-200 text-sm font-sans font-medium">1. Which S3 bucket's object was accessed by the attacker? (Format: bucket-name)</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">developers-configuration</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: By filtering CloudTrail logs for <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">eventName=GetObject</code> and the attacker's source IP <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">18.216.138.52</code>, we can extract the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">bucketName</code> from the raw event data.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: By filtering logs for <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">eventName=GetObject</code> and the attacker's source IP <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">18.216.138.52</code>, we can extract the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">bucketName</code> from the raw event data. The Splunk query used was: <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">index=* "bucketName" eventName=GetObject sourceIPAddress="18.216.138.52"| rex field=_raw "\"bucketName\":\"(?<Extracted_Bucket>[^\"]+)\""| table _time, sourceIPAddress, eventName, Extracted_Bucket</code>.</p>
     </div>
 
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
         <p class="text-slate-200 text-sm font-sans font-medium">2. What was the attacker IP associated in S3 access? [Provide the defanged IP] (Format: XXX[.]XXX[.]XXX[.]XXX)</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">18[.]216[.]138[.]52</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: The CloudTrail logs for <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">GetObject</code> events clearly show the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">sourceIPAddress</code> as <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">18.216.138.52</code>. This IP was consistently observed making unauthorized S3 requests.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: The initial S3 access logs clearly show the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">sourceIPAddress</code> associated with the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">GetObject</code> event. The raw logs needed parsing as key-value pairs were not correctly indexed.</p>
     </div>
 
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
         <p class="text-slate-200 text-sm font-sans font-medium">3. What object/file did the attacker then access/download that would allow access to their environment? (Format: Directory/Filename.extension)</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">VPN-Profiles/DevelopersProfile_wg0.conf</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Further analysis of the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">GetObject</code> events from the attacker's IP revealed access to a file named <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">VPN-Profiles/DevelopersProfile_wg0.conf</code>, which is a VPN configuration file.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: Further analysis of the S3 <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">GetObject</code> events from the attacker's IP revealed the download of <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">VPN-Profiles/DevelopersProfile_wg0.conf</code>, which is a VPN configuration file crucial for network access.</p>
     </div>
 
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
         <p class="text-slate-200 text-sm font-sans font-medium">4. Based on the previous question, what is the software associated with the file? Provide the name of the software used for such type of files. (Format: Name)</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">wireguard</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: The file extension <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">.conf</code> combined with <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">wg0</code> in the filename is a strong indicator for a <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">WireGuard</code> VPN configuration file, a common open-source VPN protocol.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: The <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">.conf</code> extension and the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">wg0</code> naming convention are characteristic of <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">WireGuard</code> VPN configuration files, confirmed via OSINT.</p>
     </div>
 
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
         <p class="text-slate-200 text-sm font-sans font-medium">5. Using the previously mentioned file, one of the attackers accidentally connected via main system leading to his IP address getting leaked. What is the IP address of the Attacker? Provide the defanged IP</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">122[.]161[.]49[.]105</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: By analyzing VPC Flow logs for <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">action=ACCEPT</code> and the WireGuard VPN port <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">dstport="51820"</code>, we identified <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">122.161.49.105</code> as a source IP making numerous connection attempts, indicating the attacker's direct connection.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: By examining VPC Flow logs for accepted connections to the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">WireGuard</code> port (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">51820</code>), we can identify the source IP address of the attacker. The Splunk query was: <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">index=* sourcetype="VPC Flow" action=ACCEPT dstport="51820" | stats count by srcaddr</code>.</p>
     </div>
 
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
         <p class="text-slate-200 text-sm font-sans font-medium">6. What was the Private IP of the EC2 instance to which the attacker connected? (Format: Instance IP Address)</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">10.0.1.125</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Reviewing VPC Flow logs and CloudTrail events related to SSH activity from the attacker's IP, specifically looking for destination IP addresses, revealed <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">10.0.1.125</code> as the private IP of the initial compromised EC2 instance.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: Reviewing VPC logs and CloudTrail events related to the VPN connection, even with redacted public IPs, allowed us to identify the destination private IP address of the EC2 instance. The query <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">index=* "requestParameters.iPAddress"=HIDDEN_DUE_TO_SECURITY_REASONS</code> helped in correlating the activity.</p>
     </div>
 
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
         <p class="text-slate-200 text-sm font-sans font-medium">7. The attacker performed further enumeration while being inside the EC2 instance and found a role that could be used further by assuming it. What was the ARN of the role? (Format: Role ARN)</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">arn:aws:iam::764581110688:role/ec2-role</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: CloudTrail logs showing API calls made from the compromised EC2 instance, particularly those related to IAM enumeration (e.g., <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ListRoles</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">GetRole</code>), would reveal the ARN of the role identified by the attacker.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: CloudTrail logs showing API calls made from the compromised EC2 instance, particularly those related to IAM or instance metadata, revealed the ARN of the assumable role: <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">arn:aws:iam::764581110688:role/ec2-role</code>.</p>
     </div>
 
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
         <p class="text-slate-200 text-sm font-sans font-medium">8. Using the role Attacker targeted IAM to achieve persistence in the environment. Provide the APIs used for it in order of its usage. (Format: API 1, API 2, API 3)</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">CreateUser, CreateAccessKey, AttachUserPolicy</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Filtering CloudTrail logs for IAM events associated with the attacker's activity and sorting by <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">eventTime</code> revealed the sequence of API calls: <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">CreateUser</code> to establish a new identity, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">CreateAccessKey</code> for programmatic access, and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">AttachUserPolicy</code> to grant permissions.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: Filtering CloudTrail logs for IAM events associated with the compromised user <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">web_engg_1</code> and sorting by <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">eventTime</code> revealed the sequence of API calls used to establish persistence: <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">CreateUser</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">CreateAccessKey</code>, and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">AttachUserPolicy</code>. The query was: <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">index=* sourcetype=cloudtrail "arn:aws:iam::764581110688:user/web_engg_1" eventName!="list*" eventName!="describe*" eventName!="Get*"| table eventTime, eventName, _raw| sort + eventTime</code>.</p>
     </div>
 
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
         <p class="text-slate-200 text-sm font-sans font-medium">9. Provide the name of the IAM Identity created during Persistence. (Format: Identity Name)</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">web_engg_2</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: The <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">CreateUser</code> event in CloudTrail logs explicitly shows the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">userName</code> parameter, which was <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">web_engg_2</code>.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: The <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">CreateUser</code> API call in the CloudTrail logs explicitly shows the name of the new IAM user created by the attacker for persistence.</p>
     </div>
 
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
         <p class="text-slate-200 text-sm font-sans font-medium">10. What policy was attached to the Identity later? Provide the policy ARN. (Format: Policy ARN)</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">arn:aws:iam::aws:policy/AdministratorAccess</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Following the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">CreateUser</code> event, the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">AttachUserPolicy</code> event in CloudTrail logs for the new user <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">web_engg_2</code> clearly indicates the attached policy was <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">arn:aws:iam::aws:policy/AdministratorAccess</code>.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: Following the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">CreateUser</code> and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">CreateAccessKey</code> events, the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">AttachUserPolicy</code> event in CloudTrail logs clearly indicates the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">AdministratorAccess</code> policy was attached to the newly created user.</p>
     </div>
 
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
         <p class="text-slate-200 text-sm font-sans font-medium">11. Another EC2 instance was found to be accessed by the Attacker using SSH. Find its Private IP Address. (Format: IP Address)</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">10.0.2.32</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: By examining VPC Flow logs and CloudTrail events for SSH connections originating from the initially compromised EC2 instance or the attacker's IPs, we identified a new destination private IP, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">10.0.2.32</code>, indicating lateral movement.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: Further investigation into VPC Flow logs and CloudTrail events for SSH activity, particularly after the initial compromise, revealed connections to a second EC2 instance with the private IP <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">10.0.2.32</code>.</p>
     </div>
 
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
         <p class="text-slate-200 text-sm font-sans font-medium">12. From the above EC2 instance, attacker then created a reverse shell. Find the Reverse Shell IP & port. Provide the Defanged IP (Format: Attacker IP, Port)</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">3[.]15[.]209[.]50, 13337</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Outbound network connections from the newly accessed EC2 instance (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">10.0.2.32</code>) to an unusual external IP and high port, specifically <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">3.15.209.50:13337</code>, are indicative of a reverse shell being established.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: Outbound network connections from the second compromised EC2 instance (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">10.0.2.32</code>) in VPC Flow logs, especially to unusual ports, indicated the establishment of a reverse shell. The destination IP and port were identified as <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">3.15.209.50</code> and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">13337</code> respectively.</p>
     </div>
 
     <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Key Takeaways & Security Insights</h2>
     <ul class="space-y-4 text-sm text-slate-300 font-sans my-4">
-        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Cloud Misconfiguration Risks:</strong> The initial compromise stemmed from exposed S3 bucket objects, highlighting the critical importance of secure default configurations and regular auditing of cloud storage permissions.</div></li>
-        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Importance of CloudTrail & VPC Flow Logs:</strong> Comprehensive logging was instrumental in tracing the attacker's steps, from S3 access to IAM manipulation and lateral movement. These logs are vital for cloud-based DFIR.</div></li>
-        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">IAM Security Best Practices:</strong> The creation of a new IAM user with <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">AdministratorAccess</code> for persistence underscores the need for least privilege, MFA, and continuous monitoring of IAM activity.</div></li>
-        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Network Segmentation & Egress Filtering:</strong> The establishment of a reverse shell indicates a lack of robust egress filtering. Implementing strict network segmentation and outbound traffic controls can prevent C2 communication.</div></li>
-        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Incident Response Preparedness:</strong> The absence of an internal cloud IR team delayed detection and response. Organizations migrating to the cloud must invest in cloud-specific IR capabilities and playbooks.</div></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Cloud Misconfiguration Risks:</strong> This incident highlights the critical importance of secure configuration for cloud storage (S3 buckets). Exposed buckets can lead to initial access and compromise of sensitive data, including credentials and network access configurations.</div></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Importance of VPC Flow Logs:</strong> VPC Flow Logs were instrumental in tracing attacker network activity, identifying VPN connections, lateral movement between EC2 instances, and outbound reverse shells, even when direct command execution logs might be limited.</div></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">IAM Best Practices:</strong> The attacker leveraged an existing EC2 role to create a new IAM user with <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">AdministratorAccess</code> for persistence. This underscores the need for least privilege principles, regular IAM access reviews, and monitoring for suspicious IAM API calls (e.g., <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">CreateUser</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">AttachUserPolicy</code>).</div></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Comprehensive Cloud Logging:</strong> The ability to correlate events across S3 access logs, CloudTrail, and VPC Flow logs was crucial for piecing together the entire attack chain. A robust logging strategy is non-negotiable for cloud security.</div></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Incident Response Preparedness:</strong> The company's lack of a dedicated cloud IR team highlights a common gap. Organizations migrating to the cloud must invest in cloud-specific IR capabilities, tools, and training to effectively respond to such incidents.</div></li>
     </ul>
 </div>
         </article>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="ctf-title" content="Nano">
+    <meta name="ctf-status" content="Retired">
+    <meta name="ctf-pass-hash" content="">
+    <meta name="ctf-platform" content="Blue Team Labs Online">
+    <meta name="ctf-difficulty" content="Easy">
+    <meta name="ctf-category" content="Security Operations">
+    <meta name="ctf-description" content="">
+    <meta name="ctf-tags" content="#Rita #Zeek">
+    <title>Nano</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950">
+    <main class="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
+        <a href="../index.html#writeups" class="inline-flex items-center gap-2 text-slate-400 hover:text-cyan-400 text-sm font-mono mb-8 transition-colors">
+            <i class="fa-solid fa-arrow-left text-xs"></i> Back to Portfolio
+        </a>
+        <article class="prose prose-invert max-w-none space-y-6">
+            <div class="max-w-5xl mx-auto px-4 py-8">
+    <p class="font-mono text-xs text-slate-500 uppercase tracking-widest mb-2">// BLUE TEAM LABS ONLINE · WRITEUP</p>
+    <h1 class="text-4xl sm:text-5xl font-bold text-slate-100 tracking-tight mb-4">Nano</h1>
+    <div class="flex flex-wrap gap-2 mb-6 font-mono text-xs font-semibold uppercase">
+        <span class="bg-cyan-950/80 text-cyan-400 border border-cyan-800/80 px-3 py-1 rounded">BLUE TEAM LABS ONLINE</span>
+        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">EASY</span>
+        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">DFIR</span>
+        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">NETWORK ANALYSIS</span>
+    </div>
+    <div class="flex flex-wrap items-center gap-3 my-6 font-mono text-xs">
+        <a href="../index.html#writeups" class="inline-flex items-center gap-2 bg-[#092b38] border border-cyan-800 text-cyan-400 hover:bg-cyan-900/50 px-4 py-2 rounded-lg transition-all"><i class="fa-solid fa-arrow-left text-xs"></i> BACK TO PORTFOLIO</a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-pink-500/40 text-pink-400 hover:bg-pink-500/10 px-3.5 py-1.5 rounded transition-all font-mono text-xs font-semibold uppercase">PROOF OF COMPLETION <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Executive Summary & Overview</h2>
+    <p class="text-slate-300 text-sm sm:text-base leading-relaxed space-y-4 mb-8 font-sans">
+        This investigation focuses on analyzing network logs to identify and understand malicious Command and Control (C2) communication, specifically leveraging DNS for data exfiltration. We examine various log sources, including <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Zeek</code> logs and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">RITA</code> reports, to uncover the attacker's C2 server, the cloud infrastructure hosting it, the user agent string used, and the specific tool employed for DNS tunneling. The analysis reveals a sophisticated technique involving a low-profile subdomain and a changing numeral system to evade detection and exfiltrate data.
+    </p>
+
+    <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Execution Chain & MITRE ATT&CK Mapping</h2>
+    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-6 shadow-xl space-y-4">
+        <p class="text-slate-300 text-sm font-sans leading-relaxed">
+            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 1 — Initial C2 Communication:</strong> The attacker establishes initial Command and Control communication with a C2 server hosted on <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DigitalOcean</code>. This communication is observed through a significant number of connections from a specific user agent string.
+        </p>
+        <p class="text-slate-300 text-sm font-sans leading-relaxed">
+            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 2 — DNS-based C2 / Exfiltration:</strong> Following initial contact, the attacker switches to a low-profile subdomain, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">cat.nanobotninjas.com</code>, to conduct C2 activities and potentially exfiltrate data over DNS. This involves numerous DNS TXT record requests for a private IP, with a prepended hexadecimal value to avoid caching. The tool identified for this activity is <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DNSCat2</code>.
+        </p>
+    </div>
+
+    <div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
+        <table class="w-full text-left border-collapse text-xs font-mono">
+            <thead>
+                <tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider">
+                    <th class="py-3 px-4">STAGE</th>
+                    <th class="py-3 px-4">TECHNIQUE / SUB-TECHNIQUE</th>
+                    <th class="py-3 px-4">MITRE ID</th>
+                    <th class="py-3 px-4">OBSERVED EVIDENCE / IOCs</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Initial C2</td>
+                    <td class="py-3 px-4 text-slate-200 font-sans">Command and Control / Standard Application Layer Protocol</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1071</td>
+                    <td class="py-3 px-4 text-slate-300 font-sans break-words">C2 IP: <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">138.197.117.74</code>, User Agent: <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Mozilla/5.0 (compatible; MSIE 9.0; Windows NT 6.1; Trident/5.0)</code></td>
+                </tr>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">DNS C2 / Exfiltration</td>
+                    <td class="py-3 px-4 text-slate-200 font-sans">Command and Control / Application Layer Protocol / DNS</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1071.004</td>
+                    <td class="py-3 px-4 text-slate-300 font-sans break-words">Subdomain: <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">cat.nanobotninjas.com</code>, DNS TXT requests for <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">10.234.234.105</code>, Tool: <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DNSCat2</code></td>
+                </tr>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">DNS C2 / Exfiltration</td>
+                    <td class="py-3 px-4 text-slate-200 font-sans">Exfiltration / Exfiltration Over Alternative Protocol / Exfiltration Over DNS</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1048.003</td>
+                    <td class="py-3 px-4 text-slate-300 font-sans break-words">High volume of DNS TXT requests, hexadecimal prepended values to subdomain.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Asset Information</h2>
+    <div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
+        <table class="w-full text-left border-collapse text-xs font-mono">
+            <thead>
+                <tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider">
+                    <th class="py-3 px-4">HOSTNAME / IP</th>
+                    <th class="py-3 px-4">SUMMARY</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">138.197.117.74</td>
+                    <td class="py-3 px-4 text-slate-300 break-words font-sans">Identified as the attacker's primary Command and Control (C2) server, hosted on <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DigitalOcean</code>.</td>
+                </tr>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">cat.nanobotninjas.com</td>
+                    <td class="py-3 px-4 text-slate-300 break-words font-sans">A low-profile subdomain used for DNS-based C2 communication and data exfiltration.</td>
+                </tr>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">10.234.234.105</td>
+                    <td class="py-3 px-4 text-slate-300 break-words font-sans">A private IP address targeted by numerous DNS TXT record requests via the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">cat.nanobotninjas.com</code> subdomain, indicating internal communication or data staging.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2 class="text-2xl font-bold text-slate-100 mb-6 font-sans">Question & Answer Solutions</h2>
+    <p class="text-slate-300 text-sm sm:text-base font-sans mb-6">Let&apos;s walk through each investigation question in order, tracing how each artifact and memory or log clue points to the answer.</p>
+
+    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+        <p class="text-slate-200 text-sm font-sans font-medium">1. Looking at the RITA HTML Report (Log_2V), what is the IP of the attacker’s C2 server? Provide the number of connections as well. (Format: IP Address, Connections)</p>
+        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">138.197.117.74, 8440</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: By analyzing the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">RITA HTML Report (Log_2V)</code>, specifically the beaconing activity, the IP address <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">138.197.117.74</code> was identified as the C2 server. A simple <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">grep</code> command on the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">http_00*</code> logs confirmed 8440 connections to this IP.</p>
+    </div>
+
+    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+        <p class="text-slate-200 text-sm font-sans font-medium">2. What is the cloud infrastructure being used for the C2 server? (Format: Infrastructure)</p>
+        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">DigitalOcean</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: A quick OSINT lookup (e.g., using <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">whois</code> or IP reputation services) for the C2 IP address <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">138.197.117.74</code> reveals that it belongs to <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DigitalOcean</code>.</p>
+    </div>
+
+    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+        <p class="text-slate-200 text-sm font-sans font-medium">3. Looking at the RITA User Agent report, what is the system that corresponds to the connection count in Q1? (Format: User Agent String)</p>
+        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Mozilla/5.0 (compatible; MSIE 9.0; Windows NT 6.1; Trident/5.0)</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: The <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">RITA User Agent report</code> correlates user agent strings with connection counts. The user agent string <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Mozilla/5.0 (compatible; MSIE 9.0; Windows NT 6.1; Trident/5.0)</code> was found to be associated with the high connection count observed in Q1, indicating the compromised system's browser emulation.</p>
+    </div>
+
+    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+        <p class="text-slate-200 text-sm font-sans font-medium">4. Let’s look at Log_1D, what is the low-profile subdomain with the absurd amount of requests? Provide the number of requests as well. (Format: Subdomain, Request)</p>
+        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">cat.nanobotninjas.com, 82,920</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: Analysis of <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Log_1D</code> (likely <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Zeek DNS logs</code>) revealed an unusually high number of requests to the subdomain <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">cat.nanobotninjas.com</code>, totaling 82,920 requests. This volume is indicative of automated or malicious activity.</p>
+    </div>
+
+    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+        <p class="text-slate-200 text-sm font-sans font-medium">5. In the Zeek logs (Log_1D), we can see a large number of DNS TXT record requests for a private IP for the subdomain found in Q4. List the IP. (Format: IP Address)</p>
+        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">10.234.234.105</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: Further inspection of the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Zeek DNS logs (Log_1D)</code>, specifically filtering for <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">TXT</code> record requests related to <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">cat.nanobotninjas.com</code>, showed a consistent pattern of requests for the private IP address <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">10.234.234.105</code>.</p>
+    </div>
+
+    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+        <p class="text-slate-200 text-sm font-sans font-medium">6. This is an unusual activity. To avoid cached results on the intermediate DNS server(s), a certain value prepended to the subdomain is being changed. What numeral system is being used for the value that changes? It seems like a Base 16 numbering system. (Format: value)</p>
+        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">hex</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: Observing the changing prepended values in the DNS requests for <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">cat.nanobotninjas.com</code>, the pattern of characters (0-9, A-F) clearly indicates a <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">hexadecimal (Base 16)</code> numbering system. This technique is commonly used in DNS tunneling to ensure unique queries and bypass caching.</p>
+    </div>
+
+    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+        <p class="text-slate-200 text-sm font-sans font-medium">7. Judging from the logs (Log_1D), what tool was the attacker using? A tool to help C2s channel over the DNS protocol. (Format: tool)</p>
+        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">DNSCat2</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: The observed patterns of DNS TXT record requests, the use of a low-profile subdomain, and the dynamic prepended hexadecimal values are all characteristic indicators of the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DNSCat2</code> tool, which is designed for C2 communication over the DNS protocol.</p>
+    </div>
+
+    <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Key Takeaways & Security Insights</h2>
+    <ul class="space-y-4 text-sm text-slate-300 font-sans my-4">
+        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">DNS Tunneling Detection:</strong> This challenge highlights the importance of monitoring DNS logs for anomalies such as high volumes of <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">TXT</code> record requests, unusual subdomain patterns, and dynamic prepended values (e.g., hexadecimal sequences). These are strong indicators of DNS tunneling tools like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DNSCat2</code>.</div></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Cloud Infrastructure for C2:</strong> Attackers frequently leverage legitimate cloud providers like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DigitalOcean</code> to host C2 infrastructure, making it harder to distinguish malicious traffic from legitimate cloud services. Robust IP reputation checks and behavioral analysis are crucial.</div></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Leveraging DFIR Tools:</strong> Tools like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Zeek</code> for network traffic analysis and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">RITA</code> for C2 beaconing detection are invaluable in identifying sophisticated attack patterns. <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">RITA</code>'s ability to assign confidence scores to potential C2 activity streamlines the investigation process.</div></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">User Agent Analysis:</strong> Malicious C2 communications often use specific or outdated user agent strings to mimic legitimate traffic or target specific vulnerabilities. Monitoring and correlating user agent strings with suspicious network activity can help identify compromised systems.</div></li>
+    </ul>
+</div>
+        </article>
+    </main>
+</body>
+</html>

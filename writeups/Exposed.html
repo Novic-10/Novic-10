@@ -22,140 +22,147 @@
         </a>
         <article class="prose prose-invert max-w-none space-y-6">
             <div class="max-w-5xl mx-auto px-4 py-8">
-  <!-- Header Section -->
-  <p class="font-mono text-xs text-slate-500 uppercase tracking-widest mb-2">// BLUE TEAM LABS ONLINE · WRITEUP</p>
-  <h1 class="text-4xl sm:text-5xl font-bold text-slate-100 tracking-tight mb-4">Exposed</h1>
+    <p class="font-mono text-xs text-slate-500 uppercase tracking-widest mb-2">// BLUE TEAM LABS ONLINE · WRITEUP</p>
+    <h1 class="text-4xl sm:text-5xl font-bold text-slate-100 tracking-tight mb-4">Exposed</h1>
+    <div class="flex flex-wrap gap-2 mb-6 font-mono text-xs font-semibold uppercase">
+        <span class="bg-cyan-950/80 text-cyan-400 border border-cyan-800/80 px-3 py-1 rounded">BLUE TEAM LABS ONLINE</span>
+        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">EASY</span>
+        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">DFIR</span>
+        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">WEB</span>
+        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">RECON</span>
+    </div>
+    <div class="flex flex-wrap items-center gap-3 my-6 font-mono text-xs">
+        <a href="../index.html#writeups" class="inline-flex items-center gap-2 bg-[#092b38] border border-cyan-800 text-cyan-400 hover:bg-cyan-900/50 px-4 py-2 rounded-lg transition-all"><i class="fa-solid fa-arrow-left text-xs"></i> BACK TO PORTFOLIO</a>
+        <a href="https://blueteamlabs.online/achievement/share/172832/86" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-pink-500/40 text-pink-400 hover:bg-pink-500/10 px-3.5 py-1.5 rounded transition-all font-mono text-xs font-semibold uppercase">PROOF OF COMPLETION <i class="fas fa-arrow-right"></i></a>
+    </div>
 
-  <!-- Metadata Badges -->
-  <div class="flex flex-wrap gap-2 mb-6 font-mono text-xs font-semibold uppercase">
-    <span class="bg-cyan-950/80 text-cyan-400 border border-cyan-800/80 px-3 py-1 rounded">BLUE TEAM LABS ONLINE</span>
-    <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">EASY</span>
-    <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">GIT</span>
-    <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">WEB EXPLOITATION</span>
-    <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">NUCLEI</span>
-    <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">WORDPRESS</span>
-  </div>
+    <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Executive Summary & Overview</h2>
+    <p class="text-slate-300 text-sm sm:text-base leading-relaxed space-y-4 mb-8 font-sans">
+        This investigation focuses on identifying and extracting sensitive information from exposed Git repositories associated with two web applications: a Spring Boot application (Website A) and a WordPress site (Website B). The primary objective was to leverage reconnaissance techniques to locate hidden Git directories, dump their contents, and analyze commit history for inadvertently exposed credentials, sensitive files, and other valuable artifacts. This scenario highlights the critical importance of proper Git configuration and the risks associated with publicly accessible version control data. We utilized tools like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">gitdumper.sh</code> and various <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">git log</code> commands to uncover the hidden data.
+    </p>
 
-  <!-- Action Buttons -->
-  <div class="flex flex-wrap items-center gap-3 my-6 font-mono text-xs">
-    <a href="../index.html#writeups" class="inline-flex items-center gap-2 bg-[#092b38] border border-cyan-800 text-cyan-400 hover:bg-cyan-900/50 px-4 py-2 rounded-lg transition-all"><i class="fa-solid fa-arrow-left text-xs"></i> BACK TO PORTFOLIO</a>
-  </div>
+    <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Execution Chain & MITRE ATT&CK Mapping</h2>
+    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-6 shadow-xl space-y-4">
+        <p class="text-slate-300 text-sm font-sans leading-relaxed">
+            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 1 — Initial Reconnaissance:</strong> The first step involved identifying the presence and location of exposed Git repositories on target web applications. This often includes checking common paths like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">/.git</code> or WordPress-specific locations.
+        </p>
+        <p class="text-slate-300 text-sm font-sans leading-relaxed">
+            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 2 — Repository Extraction:</strong> Once an exposed Git directory was identified, tools like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">gitdumper.sh</code> were used to download the entire repository structure, including commit history, to a local machine for offline analysis.
+        </p>
+        <p class="text-slate-300 text-sm font-sans leading-relaxed">
+            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 3 — Local Repository Analysis:</strong> With the repository extracted, standard Git commands such as <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">git log</code> and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">git show</code> were employed to review commit messages, diffs, and file changes. This allowed for the discovery of sensitive information like passwords and private keys that were mistakenly committed.
+        </p>
+    </div>
 
-  <!-- Executive Summary -->
-  <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-4 mt-8 text-slate-100 font-sans">Executive Summary</h2>
-  <div class="text-slate-300 text-sm sm:text-base leading-relaxed space-y-4 mb-8 font-sans">
-    <p>This challenge focused on identifying and exploiting exposed <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">.git</code> directories on web servers to extract sensitive information. We utilized tools like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">gitdumper.sh</code> to clone exposed repositories and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">git log</code> commands to analyze commit history for passwords, sensitive files, and other valuable artifacts. The exercise highlighted the critical importance of properly securing version control repositories, especially in production environments.</p>
-    <p>Key findings included a Spring Boot application password and an SSH private key (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">id_rsa</code>) mistakenly committed to a repository, demonstrating common developer misconfigurations that can lead to significant security vulnerabilities.</p>
-  </div>
+    <div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
+        <table class="w-full text-left border-collapse text-xs font-mono">
+            <thead>
+                <tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider">
+                    <th class="py-3 px-4">STAGE</th>
+                    <th class="py-3 px-4">TECHNIQUE / SUB-TECHNIQUE</th>
+                    <th class="py-3 px-4">MITRE ID</th>
+                    <th class="py-3 px-4">OBSERVED EVIDENCE / IOCs</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Initial Reconnaissance</td>
+                    <td class="py-3 px-4 text-slate-200 font-sans">Gather Victim Host Information: Software</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1592.002</td>
+                    <td class="py-3 px-4 text-slate-300 font-sans break-words">Discovery of exposed <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">.git</code> directories on web servers.</td>
+                </tr>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Repository Extraction</td>
+                    <td class="py-3 px-4 text-slate-200 font-sans">Active Scanning: Vulnerability Scanning</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1595.002</td>
+                    <td class="py-3 px-4 text-slate-300 font-sans break-words">Use of <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">gitdumper.sh</code> to download repository contents.</td>
+                </tr>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Local Repository Analysis</td>
+                    <td class="py-3 px-4 text-slate-200 font-sans">Gather Victim Identity Information: Credentials</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1589.001</td>
+                    <td class="py-3 px-4 text-slate-300 font-sans break-words">Searching <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">git log</code> for passwords in commit history.</td>
+                </tr>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Local Repository Analysis</td>
+                    <td class="py-3 px-4 text-slate-200 font-sans">Gather Victim Identity Information: Organizational Information</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1589.002</td>
+                    <td class="py-3 px-4 text-slate-300 font-sans break-words">Identifying sensitive files like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">id_rsa</code> through <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">git log --name-only</code>.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 
-  <!-- Asset Information Table -->
-  <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Asset Information</h2>
-  <div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
-    <table class="w-full text-left border-collapse text-xs font-mono">
-      <thead>
-        <tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider">
-          <th class="py-3 px-4">HOSTNAME</th>
-          <th class="py-3 px-4">SUMMARY</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-          <td class="py-3 px-4 text-cyan-400 font-semibold break-all">Website A</td>
-          <td class="py-3 px-4 text-slate-300 break-words font-sans">Spring Boot application with an exposed <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">.git</code> directory.</td>
-        </tr>
-        <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-          <td class="py-3 px-4 text-cyan-400 font-semibold break-all">Website B</td>
-          <td class="py-3 px-4 text-slate-300 break-words font-sans">WordPress application with an exposed <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">.git</code> directory within its theme structure.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+    <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Asset Information</h2>
+    <div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
+        <table class="w-full text-left border-collapse text-xs font-mono">
+            <thead>
+                <tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider">
+                    <th class="py-3 px-4">HOSTNAME</th>
+                    <th class="py-3 px-4">SUMMARY</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">Website A</td>
+                    <td class="py-3 px-4 text-slate-300 break-words font-sans">A web application utilizing Spring Boot, found to have an exposed Git repository containing sensitive configuration details.</td>
+                </tr>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">Website B</td>
+                    <td class="py-3 px-4 text-slate-300 break-words font-sans">A WordPress-based website with an exposed Git repository, specifically within its theme directory.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 
-  <!-- Question & Answer Solutions -->
-  <h2 class="text-2xl font-bold text-slate-100 mb-6 font-sans">Question & Answer Solutions</h2>
+    <h2 class="text-2xl font-bold text-slate-100 mb-6 font-sans">Question & Answer Solutions</h2>
+    <p class="text-slate-300 text-sm sm:text-base font-sans mb-6">Let&apos;s walk through each investigation question in order, tracing how each artifact and memory or log clue points to the answer.</p>
 
-  <!-- Q1 -->
-  <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-    <p class="text-slate-200 text-sm font-sans font-medium">1. Use GitTools, where is the git directory located in website A?</p>
-    <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">/.git</p>
-    <p class="text-slate-400 text-xs font-sans">Reasoning: This is the default directory for Git repositories, commonly exposed if not properly secured.</p>
-  </div>
+    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+        <p class="text-slate-200 text-sm font-sans font-medium">1. Use GitTools, where is the git directory located in website A?</p>
+        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Answer: /.git</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: This is the default and most common location for a Git repository's directory on a web server, often exposed if not properly secured.</p>
+    </div>
 
-  <!-- Q2 -->
-  <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-    <p class="text-slate-200 text-sm font-sans font-medium">2. What is the springboot password?</p>
-    <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">noP@sX3211</p>
-    <p class="text-slate-400 text-xs font-sans">Reasoning: The password was discovered by analyzing the Git commit history. Using <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">git log -p -i -S "password"</code> revealed the latest commit containing the password. Further investigation with <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">git log -p -- src/main/resources/application.properties</code> showed the original password within the application properties file.</p>
-  </div>
+    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+        <p class="text-slate-200 text-sm font-sans font-medium">2. What is the springboot password?</p>
+        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Answer: noP@sX3211</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: By using <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">git log -p -i -S "password"</code>, we can search the commit history for changes related to the string "password". This revealed the latest committed password. Further investigation with <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">git log -p -- src/main/resources/application.properties</code> showed the original password within the application's property file.</p>
+    </div>
 
-  <!-- Q3 -->
-  <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-    <p class="text-slate-200 text-sm font-sans font-medium">3. Website B is using Wordpress. Which nuclei template is useful in detecting exposed git directory?</p>
-    <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">wordpress-git-config.yaml</p>
-    <p class="text-slate-400 text-xs font-sans">Reasoning: After using <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">./gitdumper.sh http://wp.sbt/.git/ ~/Desktop/wp_site</code> to extract the repository, a search within the Nuclei templates folder using <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">grep -R "wordpress"</code> helped identify relevant templates, with <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">wordpress-git-config.yaml</code> being the most appropriate for detecting exposed Git configurations in WordPress installations.</p>
-  </div>
+    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+        <p class="text-slate-200 text-sm font-sans font-medium">3. Website B is using Wordpress. Which nuclei template is useful in detecting exposed git directory?</p>
+        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Answer: wordpress-git-config.yaml</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: A search within the Nuclei templates folder using <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">grep -R "wordpress"</code>, combined with online research, pointed to this specific template designed for detecting Git configuration exposures in WordPress environments.</p>
+    </div>
 
-  <!-- Q4 -->
-  <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-    <p class="text-slate-200 text-sm font-sans font-medium">4. Where is the git directory located in website B?</p>
-    <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">/wp-content/themes/.git</p>
-    <p class="text-slate-400 text-xs font-sans">Reasoning: Knowledge of the typical WordPress directory structure, where themes are located in <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">/wp-content/themes/</code>, helped pinpoint the exposed Git repository within a theme's directory.</p>
-  </div>
+    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+        <p class="text-slate-200 text-sm font-sans font-medium">4. Where is the git directory located in website B?</p>
+        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Answer: /wp-content/themes/.git</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: Understanding the typical directory structure of a WordPress installation, especially where themes and their associated development files might reside, was key to locating the exposed Git directory.</p>
+    </div>
 
-  <!-- Q5 -->
-  <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-    <p class="text-slate-200 text-sm font-sans font-medium">5. Commit messages can be interesting sometimes as an attacker. What’s here?</p>
-    <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">rX3dea78sdummY43sZ</p>
-    <p class="text-slate-400 text-xs font-sans">Reasoning: By inspecting individual commit information using <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">git show &lt;commit Number&gt;</code>, a sensitive string was found within a commit message, highlighting the risk of including sensitive data even in commit logs.</p>
-  </div>
+    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+        <p class="text-slate-200 text-sm font-sans font-medium">5. Commit messages can be interesting sometimes as an attacker. What’s here?</p>
+        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Answer: rX3dea78sdummY43sZ</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: Using the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">git show &lt;commit Number&gt;</code> command allowed us to inspect individual commit details, including their messages. This particular commit message contained the requested string.</p>
+    </div>
 
-  <!-- Q6 -->
-  <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-    <p class="text-slate-200 text-sm font-sans font-medium">6. Some sensitive file seems to be mistakenly committed, what is it?</p>
-    <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">id_rsa</p>
-    <p class="text-slate-400 text-xs font-sans">Reasoning: Using the command <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">git log --all --name-only --oneline</code>, which lists all committed files across all branches, the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">id_rsa</code> (SSH private key) file was identified as having been mistakenly committed to the repository.</p>
-  </div>
+    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+        <p class="text-slate-200 text-sm font-sans font-medium">6. Some sensitive file seems to be mistakenly committed, what is it?</p>
+        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Answer: id_rsa</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: The command <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">git log --all --name-only --oneline</code> provides a concise list of all files ever committed across all branches. Reviewing this output quickly revealed the presence of an <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">id_rsa</code> file, which is a private SSH key and highly sensitive.</p>
+    </div>
 
-  <!-- Key Takeaways & Security Insights -->
-  <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Key Takeaways & Security Insights</h2>
-  <ul class="space-y-4 text-sm text-slate-300 font-sans my-4">
-    <li class="flex items-start gap-2">
-      <span class="text-cyan-400 mt-1">•</span>
-      <div>
-        <strong class="text-cyan-400 font-semibold font-mono">Secure Git Directories:</strong> Always ensure that <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">.git</code> directories are not publicly accessible on production web servers. Misconfigurations can lead to full repository disclosure.
-      </div>
-    </li>
-    <li class="flex items-start gap-2">
-      <span class="text-cyan-400 mt-1">•</span>
-      <div>
-        <strong class="text-cyan-400 font-semibold font-mono">Commit Hygiene:</strong> Never commit sensitive information such as passwords, API keys, or private SSH keys (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">id_rsa</code>) to version control, even temporarily. Use environment variables, secret management tools, or <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">.gitignore</code> to prevent accidental commits.
-      </div>
-    </li>
-    <li class="flex items-start gap-2">
-      <span class="text-cyan-400 mt-1">•</span>
-      <div>
-        <strong class="text-cyan-400 font-semibold font-mono">Git Log Analysis:</strong> The <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">git log</code> command with various flags (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">-p</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">-S</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">--name-only</code>) is a powerful tool for forensic analysis, allowing attackers (and defenders) to trace changes and uncover hidden sensitive data.
-      </div>
-    </li>
-    <li class="flex items-start gap-2">
-      <span class="text-cyan-400 mt-1">•</span>
-      <div>
-        <strong class="text-cyan-400 font-semibold font-mono">Default Locations:</strong> Be aware of common default Git directory locations, such as <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">/.git</code> for root repositories and specific paths like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">/wp-content/themes/.git</code> for CMS-specific installations.
-      </div>
-    </li>
-    <li class="flex items-start gap-2">
-      <span class="text-cyan-400 mt-1">•</span>
-      <div>
-        <strong class="text-cyan-400 font-semibold font-mono">Master Log Files:</strong> The master log files are located at <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">/.git/logs/refs/heads/master</code>, which can provide a detailed history of changes to the master branch.
-      </div>
-    </li>
-    <li class="flex items-start gap-2">
-      <span class="text-cyan-400 mt-1">•</span>
-      <div>
-        <strong class="text-cyan-400 font-semibold font-mono">Automated Scanning:</strong> Tools like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">nuclei</code> can be effective for automated detection of exposed Git directories and other common web vulnerabilities, emphasizing the need for proactive security scanning.
-      </div>
-    </li>
-  </ul>
+    <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Key Takeaways & Security Insights</h2>
+    <ul class="space-y-4 text-sm text-slate-300 font-sans my-4">
+        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Git Exposure Risks:</strong> Publicly accessible <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">.git</code> directories can lead to full source code disclosure, including sensitive configuration files, credentials, and private keys.</div></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Importance of <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">.gitignore</code>:</strong> Developers must diligently use <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">.gitignore</code> to prevent sensitive files (e.g., <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">id_rsa</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">application.properties</code> with passwords) from being committed to the repository, even if it's intended to be private.</div></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Commit History Forensics:</strong> Even if sensitive data is later removed, it often remains in the Git commit history. Tools like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">git log</code> and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">git show</code> are powerful for uncovering these historical exposures.</div></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Web Server Configuration:</strong> Web servers should be configured to explicitly deny access to <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">.git</code> directories and other sensitive development artifacts.</div></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Understanding Application Structure:</strong> Knowledge of common application frameworks (e.g., Spring Boot) and CMS platforms (e.g., WordPress) helps in predicting where sensitive files or exposed Git directories might be located.</div></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Master Log Files:</strong> The master log files, located at <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">/.git/logs/refs/heads/master</code>, can be a valuable source of information for understanding repository activity.</div></li>
+    </ul>
 </div>
         </article>
     </main>

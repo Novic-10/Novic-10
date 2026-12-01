@@ -24,100 +24,174 @@
             <div class="max-w-5xl mx-auto px-4 py-8">
     <p class="font-mono text-xs text-slate-500 uppercase tracking-widest mb-2">// BLUE TEAM LABS ONLINE · WRITEUP</p>
     <h1 class="text-4xl sm:text-5xl font-bold text-slate-100 tracking-tight mb-4">Steam</h1>
-
     <div class="flex flex-wrap gap-2 mb-6 font-mono text-xs font-semibold uppercase">
         <span class="bg-cyan-950/80 text-cyan-400 border border-cyan-800/80 px-3 py-1 rounded">BLUE TEAM LABS ONLINE</span>
         <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">MEDIUM</span>
         <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">DIGITAL FORENSICS</span>
         <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">FTKIMAGER</span>
         <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">OSINT</span>
-        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">RETIRED</span>
     </div>
-
     <div class="flex flex-wrap items-center gap-3 my-6 font-mono text-xs">
         <a href="../index.html#writeups" class="inline-flex items-center gap-2 bg-[#092b38] border border-cyan-800 text-cyan-400 hover:bg-cyan-900/50 px-4 py-2 rounded-lg transition-all"><i class="fa-solid fa-arrow-left text-xs"></i> BACK TO PORTFOLIO</a>
+        <a href="https://blueteamlabs.online/achievement/share/172832/151" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-pink-500/40 text-pink-400 hover:bg-pink-500/10 px-3.5 py-1.5 rounded transition-all font-mono text-xs font-semibold uppercase">PROOF OF COMPLETION <i class="fas fa-arrow-right"></i></a>
     </div>
 
-    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-4 mt-8 text-slate-100 font-sans">Executive Summary & Overview</h2>
-    <div class="text-slate-300 text-sm sm:text-base leading-relaxed space-y-4 mb-8 font-sans">
-        <p>This challenge involved a digital forensics investigation into a user's <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Steam</code> installation, which was located in a non-standard directory. The objective was to uncover details about the user's gaming habits, account information, and potential anti-forensic activities, based on the premise that a pet dog might be secretly playing games on the computer. The investigation required analyzing various configuration files and user data within the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Steam</code> directory structure.</p>
-        <p>Key aspects of the challenge included identifying installed games, the primary user account, associated metadata, and evidence of file manipulation within the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Steamapps</code> directory.</p>
+    <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Executive Summary & Overview </h2>
+    <p class="text-slate-300 text-sm sm:text-base leading-relaxed space-y-4 mb-8 font-sans">
+        This investigation focuses on a digital forensics scenario where a content developer suspects unauthorized activity on their workstation, specifically that their dog might be playing games on their computer via <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Steam</code>. The challenge involves analyzing a forensic image, likely acquired using tools like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">FTKImager</code>, to uncover details about the installed games, user accounts, account history, and any attempts at anti-forensics. A key aspect of the challenge is the non-standard installation path of <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Steam</code>, requiring careful navigation of the file system. The investigation aims to identify specific game titles, user persona details, Steam IDs, avatar hashes, and evidence of directory manipulation.
+    </p>
+
+    <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Execution Chain & MITRE ATT&CK Mapping</h2>
+    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-6 shadow-xl space-y-4">
+        <p class="text-slate-300 text-sm font-sans leading-relaxed">
+            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 1 — Initial Access:</strong> The scenario begins with an implied unauthorized access to the content developer's workstation, where a "dog" is suspected of playing games. This suggests a compromised or misused user account on the local system.
+        </p>
+        <p class="text-slate-300 text-sm font-sans leading-relaxed">
+            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 2 — Discovery & Persistence:</strong> The adversary (the "dog") utilizes the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Steam</code> client, which is configured for automatic login, indicating a form of persistence. The non-standard installation path of <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Steam</code> requires discovery of its location.
+        </p>
+        <p class="text-slate-300 text-sm font-sans leading-relaxed">
+            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 3 — Collection:</strong> The adversary engages in typical user activity, installing and playing games, which generates various artifacts within the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Steam</code> user data directories, including game manifests, user profiles, and achievement data.
+        </p>
+        <p class="text-slate-300 text-sm font-sans leading-relaxed">
+            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 4 — Anti-Forensics:</strong> To conceal their activities, the adversary performs anti-forensic actions by deleting a directory associated with <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Steam</code> game installations, specifically the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">steamapps/common</code> directory.
+        </p>
+        <p class="text-slate-300 text-sm font-sans leading-relaxed">
+            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 5 — Exfiltration/Impact (Implied):</strong> While no direct exfiltration is noted, the impact is the unauthorized use of the system and potential data manipulation (game installations, deletions), leading to a need for forensic investigation.
+        </p>
+    </div>
+
+    <div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
+        <table class="w-full text-left border-collapse text-xs font-mono">
+            <thead>
+                <tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider">
+                    <th class="py-3 px-4">STAGE</th>
+                    <th class="py-3 px-4">TECHNIQUE / SUB-TECHNIQUE</th>
+                    <th class="py-3 px-4">MITRE ID</th>
+                    <th class="py-3 px-4">OBSERVED EVIDENCE / IOCs</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Initial Access</td>
+                    <td class="py-3 px-4 text-slate-200 font-sans">Valid Accounts / Local Accounts</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1078.003</td>
+                    <td class="py-3 px-4 text-slate-300 font-sans break-words">Unauthorized use of content developer's workstation.</td>
+                </tr>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Persistence</td>
+                    <td class="py-3 px-4 text-slate-200 font-sans">Boot or Logon Autostart Execution / Logon Script (User)</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1547.001</td>
+                    <td class="py-3 px-4 text-slate-300 font-sans break-words"><code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Steam</code> client configured for automatic user login.</td>
+                </tr>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Discovery</td>
+                    <td class="py-3 px-4 text-slate-200 font-sans">System Information Discovery</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1082</td>
+                    <td class="py-3 px-4 text-slate-300 font-sans break-words">Identification of non-standard <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Steam</code> installation path.</td>
+                </tr>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Collection</td>
+                    <td class="py-3 px-4 text-slate-200 font-sans">Data from Local System</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1005</td>
+                    <td class="py-3 px-4 text-slate-300 font-sans break-words">Installation of games, generation of user profile data, achievement logs.</td>
+                </tr>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Anti-Forensics</td>
+                    <td class="py-3 px-4 text-slate-200 font-sans">File Deletion</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1070.004</td>
+                    <td class="py-3 px-4 text-slate-300 font-sans break-words">Deletion of <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">/home/desi/snap/steam/common/.local/share/Steam/steamapps/common</code> directory.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Asset Information</h2>
+    <div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
+        <table class="w-full text-left border-collapse text-xs font-mono">
+            <thead>
+                <tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider">
+                    <th class="py-3 px-4">HOSTNAME</th>
+                    <th class="py-3 px-4">SUMMARY</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">Content Developer's Workstation</td>
+                    <td class="py-3 px-4 text-slate-300 break-words font-sans">The primary system under investigation, suspected of unauthorized <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Steam</code> game activity. <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Steam</code> is installed in a non-standard location.</td>
+                </tr>
+            </tbody>
+        </table>
     </div>
 
     <h2 class="text-2xl font-bold text-slate-100 mb-6 font-sans">Question & Answer Solutions</h2>
+    <p class="text-slate-300 text-sm sm:text-base font-sans mb-6">Let&apos;s walk through each investigation question in order, tracing how each artifact and memory or log clue points to the answer.</p>
 
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-        <p class="text-slate-200 text-sm font-sans font-medium">1. What are the two games installed by the user? [List in alphabetical order] (Format: AGame, BGame)</p>
+        <p class="text-slate-200 text-sm font-sans font-medium">1. What are the two games installed by the user? (List in alphabetical order)</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">The Button, Quaver</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Identified installed games by examining the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">steamapps/common</code> directory and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">appmanifest_*.acf</code> files.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: By examining the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Steam</code> installation directory, specifically within the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">steamapps</code> folder, the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">appmanifest_*.acf</code> files reveal the installed games. These manifest files contain details about each game, including its name. Sorting the identified game titles alphabetically yields the answer.</p>
     </div>
 
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-        <p class="text-slate-200 text-sm font-sans font-medium">2. What is the username that automatically gets logged in when steam opens? (Format: Username)</p>
+        <p class="text-slate-200 text-sm font-sans font-medium">2. What is the username that automatically gets logged in when steam opens?</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">doglyfie</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Located the auto-login username in the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">config/loginusers.vdf</code> file.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: The auto-login username can typically be found in <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Steam</code> configuration files, such as <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">config.vdf</code> or <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">loginusers.vdf</code>, located within the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Steam</code> installation directory. These files store information about logged-in users and auto-login settings.</p>
     </div>
 
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-        <p class="text-slate-200 text-sm font-sans font-medium">3. This is becoming a bit of a 'psychological horror' knowing that a dog is potentially playing games. How would Valve tag this? (Format: XXXX)</p>
+        <p class="text-slate-200 text-sm font-sans font-medium">3. This is becoming a bit of a 'psychological horror' knowing that a dog is potentially playing games. How would Valve tag this?</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">1721</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Researched Steam store tags for 'psychological horror' to find the corresponding tag ID.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: Valve uses specific numerical tags for game genres and themes. For "Psychological Horror," this tag can be identified by searching <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">SteamDB</code> or similar resources for the corresponding tag ID.</p>
     </div>
 
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-        <p class="text-slate-200 text-sm font-sans font-medium">4. What is the md5 hash of the avatar set for the user and what game is it from? (Format: MD5, game)</p>
+        <p class="text-slate-200 text-sm font-sans font-medium">4. What is the md5 hash of the avatar set for the user and what game is it from?</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">0fa9bd3268de3aa948b9f7a63088afb6, The Button</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Extracted the avatar hash from user data files and identified its association with 'The Button' game.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: User avatar images are stored within the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Steam</code> user data directory, typically under <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">userdata/[SteamID]/config/avatarcache</code>. Identifying the avatar file and calculating its MD5 hash, then cross-referencing with game-related files or online resources, reveals the associated game.</p>
     </div>
 
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-        <p class="text-slate-200 text-sm font-sans font-medium">5. What is the Steam ID for the account? (Format: ID)</p>
+        <p class="text-slate-200 text-sm font-sans font-medium">5. What is the Steam ID for the account?</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">76561199466436896</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Found the Steam ID in <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">~/snap/steam/common/.local/share/Steam/userdata/&lt;SteamID&gt;</code>. Another ID found was <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">STEAM_0:0:753085584</code>.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: The <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">SteamID</code> is a unique identifier for each user account. It can be found in various <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Steam</code> configuration files, particularly as a directory name within <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">~/snap/steam/common/.local/share/Steam/userdata/</code>. The provided <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">STEAM_0:0:753085584</code> format is an older representation that can be converted to the modern 64-bit ID.</p>
     </div>
 
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-        <p class="text-slate-200 text-sm font-sans font-medium">6. What is the persona, city, state, country, and real name for the user? (Format: persona, city, state, country, real name)</p>
+        <p class="text-slate-200 text-sm font-sans font-medium">6. What is the persona, city, state, country, and real name for the user?</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">moxielysi, Canberra, Australian Capital Territory, AU, puppacup</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Utilized OSINT tools and Steam profile data to gather public user information.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: User profile information, including persona (display name), location details, and real name, can be extracted from <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Steam</code> configuration files or by using OSINT tools with the identified <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">SteamID</code> to query public <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Steam</code> profile pages.</p>
     </div>
 
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-        <p class="text-slate-200 text-sm font-sans font-medium">7. What is the previous name of the account? (Format: Name)</p>
+        <p class="text-slate-200 text-sm font-sans font-medium">7. What is the previous name of the account?</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">desi</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Identified previous account names through Steam profile history analysis.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: Previous account names are often logged within <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Steam</code> configuration files or can be discovered through OSINT tools like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">SteamHistory.net</code> by looking up the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">SteamID</code>.</p>
     </div>
 
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-        <p class="text-slate-200 text-sm font-sans font-medium">8. What is the name of the most recent achievement and how is it achieved in the same game from Q4? (Format: AchievementName, yes/no)</p>
+        <p class="text-slate-200 text-sm font-sans font-medium">8. What is the name of the most recent achievement and how is it achieved in the same game from Q4?</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">What's stopping you?, yes</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Investigated game achievements for 'The Button' and determined the method of achievement.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: Achievement data is stored within the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Steam</code> user data directory, often in files related to specific games. Identifying the most recent achievement and its associated game (from Q4, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">The Button</code>) allows for verification of its completion status.</p>
     </div>
 
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-        <p class="text-slate-200 text-sm font-sans font-medium">9. It looks like the dog tried to hide what she was playing. Which directory did she perform anti-forensics on and what action did she do (select from MOVE|DELETE|COPY OVER|ADD FILES)? (Format: /full/directory/path, ACTION)</p>
+        <p class="text-slate-200 text-sm font-sans font-medium">9. It looks like the dog tried to hide what she was playing. Which directory did she perform anti-forensics on and what action did she do (select from MOVE|DELETE|COPY OVER|ADD FILES)?</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">/home/desi/snap/steam/common/.local/share/Steam/steamapps/common, DELETE</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Analyzed file system changes and logs to identify the directory <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">/home/desi/snap/steam/common/.local/share/Steam/steamapps/common</code> and the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DELETE</code> action performed.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: Evidence of anti-forensic activity, such as directory deletion, can be found by analyzing file system journals, unallocated space, or specific <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Steam</code> logs. The specified path is where <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Steam</code> typically stores game installation folders, making its deletion a clear attempt to hide activity.</p>
     </div>
 
-    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-4 mt-8 text-slate-100 font-sans">Key Takeaways & Security Insights</h2>
+    <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Key Takeaways & Security Insights</h2>
     <ul class="space-y-4 text-sm text-slate-300 font-sans my-4">
         <li class="flex items-start gap-2">
             <span class="text-cyan-400 mt-1">•</span>
             <div>
-                <strong class="text-cyan-400 font-semibold font-mono">OSINT for User Profiling:</strong> Publicly available information on platforms like Steam can reveal extensive details about a user, including their persona, real name, location, and gaming history. Tools like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">steamcommunity.com/profiles</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">steamhistory.net</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">steamid.io</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">steamladder.com</code>, and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">steamdb.info</code> are invaluable for gathering such intelligence.
+                <strong class="text-cyan-400 font-semibold font-mono">Virtual Hard Disk Formats:</strong> Understanding different virtual hard disk formats like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">VMDK</code> (VMware) and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">VHD/VHDX</code> (Microsoft) is crucial in forensic investigations. While not directly applied in this <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Steam</code> challenge, it highlights the importance of knowing the underlying storage technologies when dealing with virtualized environments. These formats encapsulate a VM's complete filesystem and require specific tools for analysis.
             </div>
         </li>
         <li class="flex items-start gap-2">
             <span class="text-cyan-400 mt-1">•</span>
             <div>
-                <strong class="text-cyan-400 font-semibold font-mono">Forensic Value of Application Data:</strong> Even non-standard application installations, like Steam in this case, contain a wealth of forensic artifacts. Configuration files (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">.vdf</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">.acf</code>), user data directories, and cached information can reveal installed software, user accounts, activity logs, and attempts at anti-forensics.
-            </div>
-        </li>
-        <li class="flex items-start gap-2">
-            <span class="text-cyan-400 mt-1">•</span>
-            <div>
-                <strong class="text-cyan-400 font-semibold font-mono">Detecting Anti-Forensics:</strong> Identifying deleted files or modified directories within application data paths is crucial for detecting attempts to hide activity. Tools capable of file system journaling analysis or carving deleted data can help reconstruct such events.
+                <strong class="text-cyan-400 font-semibold font-mono">OSINT for Account Analysis:</strong> Open-Source Intelligence (OSINT) plays a significant role in enriching forensic findings. Websites like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">steamcommunity.com</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">steamhistory.net</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">steamid.io</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">steamladder.com</code>, and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">steamdb.info</code> are invaluable for looking up <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">SteamIDs</code>, tracking account name changes, viewing game libraries, and gathering public profile information, which can corroborate or expand upon data found in local forensic images.
             </div>
         </li>
     </ul>

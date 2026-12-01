@@ -22,127 +22,174 @@
         </a>
         <article class="prose prose-invert max-w-none space-y-6">
             <div class="max-w-5xl mx-auto px-4 py-8">
-  <!-- Header Section -->
-  <p class="font-mono text-xs text-slate-500 uppercase tracking-widest mb-2">// BLUE TEAM LABS ONLINE · WRITEUP</p>
-  <h1 class="text-4xl sm:text-5xl font-bold text-slate-100 tracking-tight mb-4">Piggy</h1>
+    <p class="font-mono text-xs text-slate-500 uppercase tracking-widest mb-2">// BLUE TEAM LABS ONLINE · WRITEUP</p>
+    <h1 class="text-4xl sm:text-5xl font-bold text-slate-100 tracking-tight mb-4">Piggy</h1>
+    <div class="flex flex-wrap gap-2 mb-6 font-mono text-xs font-semibold uppercase">
+        <span class="bg-cyan-950/80 text-cyan-400 border border-cyan-800/80 px-3 py-1 rounded">BLUE TEAM LABS ONLINE</span>
+        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">EASY</span>
+        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">SECURITY OPERATIONS</span>
+        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">WIRESHARK</span>
+        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">OSINT</span>
+    </div>
+    <div class="flex flex-wrap items-center gap-3 my-6 font-mono text-xs">
+        <a href="../index.html#writeups" class="inline-flex items-center gap-2 bg-[#092b38] border border-cyan-800 text-cyan-400 hover:bg-cyan-900/50 px-4 py-2 rounded-lg transition-all"><i class="fa-solid fa-arrow-left text-xs"></i> BACK TO PORTFOLIO</a>
+        <a href="https://blueteamlabs.online/achievement/share/172832/66" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-pink-500/40 text-pink-400 hover:bg-pink-500/10 px-3.5 py-1.5 rounded transition-all font-mono text-xs font-semibold uppercase">PROOF OF COMPLETION <i class="fas fa-arrow-right"></i></a>
+    </div>
 
-  <!-- Metadata Badges -->
-  <div class="flex flex-wrap gap-2 mb-6 font-mono text-xs font-semibold uppercase">
-    <span class="bg-cyan-950/80 text-cyan-400 border border-cyan-800/80 px-3 py-1 rounded">BLUE TEAM LABS ONLINE</span>
-    <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">EASY</span>
-    <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">SECURITY OPERATIONS</span>
-    <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">WIRESHARK</span>
-    <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">OSINT</span>
-    <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">RETIRED</span>
-  </div>
-
-  <!-- Action Buttons -->
-  <div class="flex flex-wrap items-center gap-3 my-6 font-mono text-xs">
-    <a href="../index.html#writeups" class="inline-flex items-center gap-2 bg-[#092b38] border border-cyan-800 text-cyan-400 hover:bg-cyan-900/50 px-4 py-2 rounded-lg transition-all"><i class="fa-solid fa-arrow-left text-xs"></i> BACK TO PORTFOLIO</a>
-  </div>
-
-  <!-- Executive Summary & Overview -->
-  <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-4 mt-8 text-slate-100 font-sans">Executive Summary & Overview</h2>
-  <div class="text-slate-300 text-sm sm:text-base leading-relaxed space-y-4 mb-8 font-sans">
-    <p>
-      This challenge involved investigating network activity using <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Wireshark</code> to identify suspicious communications, malware families, and associated MITRE ATT&CK techniques. The analysis focused on four distinct <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">PCAP</code> files, each presenting a unique scenario ranging from SSH data transfers to DNS exfiltration attempts. Key tasks included identifying remote IP addresses, calculating data transfer volumes, performing OSINT on suspicious IPs to uncover malware infrastructure, and mapping observed activities to specific ATT&CK techniques and sub-techniques.
+    <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Executive Summary & Overview</h2>
+    <p class="text-slate-300 text-sm sm:text-base leading-relaxed space-y-4 mb-8 font-sans">
+        This challenge involved a deep dive into network traffic analysis using <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Wireshark</code> to investigate various suspicious activities across multiple Packet Capture (PCAP) files. The investigation aimed to identify remote IP addresses involved in data transfers, quantify data exfiltration, pinpoint malware command and control (C2) infrastructure, and uncover resource hijacking activities. By leveraging network forensics and Open-Source Intelligence (OSINT), we traced the execution chain of an attack, mapped observed behaviors to MITRE ATT&CK techniques, and extracted critical indicators of compromise (IOCs) such as malicious IPs, ASN numbers, and specific malware families like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Trickbot</code> and cryptocurrency miners.
     </p>
-  </div>
 
-  <!-- Question & Answer Solutions -->
-  <h2 class="text-2xl font-bold text-slate-100 mb-6 font-sans">Question & Answer Solutions</h2>
+    <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Execution Chain & MITRE ATT&CK Mapping</h2>
+    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-6 shadow-xl space-y-4">
+        <p class="text-slate-300 text-sm font-sans leading-relaxed">
+            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 1 — Initial Data Transfer:</strong> The initial phase involved data transfer over <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">SSH</code> to a remote IP address, indicating potential unauthorized access and data movement.
+        </p>
+        <p class="text-slate-300 text-sm font-sans leading-relaxed">
+            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 2 — Malware Communication:</strong> Subsequent network activity revealed communications with an IP address tied to known malware infrastructure, specifically identified as <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Trickbot</code>. This suggests a compromised system engaging in C2 communications.
+        </p>
+        <p class="text-slate-300 text-sm font-sans leading-relaxed">
+            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 3 — Resource Hijacking:</strong> Further analysis uncovered unusual port communications between several IPs, which, through OSINT, were historically attributed to cryptocurrency miner activity. This points to the unauthorized use of system resources for illicit mining operations.
+        </p>
+        <p class="text-slate-300 text-sm font-sans leading-relaxed">
+            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 4 — Data Exfiltration via DNS:</strong> The final stage observed involved queries for <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">TXT</code> records over <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DNS</code>, a common technique for masking data exfiltration by embedding data within legitimate-looking DNS traffic.
+        </p>
+    </div>
 
-  <!-- Q1 Card -->
-  <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-    <p class="text-slate-200 text-sm font-sans font-medium">1. PCAP One) What remote IP address was used to transfer data over SSH? (Format: X.X.X.X)</p>
-    <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">35.211.33.16</p>
-    <p class="text-slate-400 text-xs font-sans">Reasoning: Filtered <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">PCAP One</code> for <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">SSH</code> traffic and identified the remote IP.</p>
-  </div>
+    <div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
+        <table class="w-full text-left border-collapse text-xs font-mono">
+            <thead>
+                <tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider">
+                    <th class="py-3 px-4">STAGE</th>
+                    <th class="py-3 px-4">TECHNIQUE / SUB-TECHNIQUE</th>
+                    <th class="py-3 px-4">MITRE ID</th>
+                    <th class="py-3 px-4">OBSERVED EVIDENCE / IOCs</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Initial Data Transfer</td>
+                    <td class="py-3 px-4 text-slate-200 font-sans">Exfiltration Over Unencrypted/Obfuscated Non-C2 Protocol: SSH</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1048.003</td>
+                    <td class="py-3 px-4 text-slate-300 font-sans break-words">SSH traffic to <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">35.211.33.16</code>, total <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">1131 MB</code> transferred.</td>
+                </tr>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Malware Communication</td>
+                    <td class="py-3 px-4 text-slate-200 font-sans">Application Layer Protocol: Web Protocols (C2)</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1071.001</td>
+                    <td class="py-3 px-4 text-slate-300 font-sans break-words">Communication with <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">188.120.241.27</code>, identified as <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Trickbot</code> C2.</td>
+                </tr>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Resource Hijacking</td>
+                    <td class="py-3 px-4 text-slate-200 font-sans">Resource Hijacking</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1496</td>
+                    <td class="py-3 px-4 text-slate-300 font-sans break-words">Unusual port communications between <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">104.236.57.24</code> (ASN <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">14061</code>) and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">194.233.171.171</code> (ASN <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">63949</code>), linked to miner activity.</td>
+                </tr>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Data Exfiltration</td>
+                    <td class="py-3 px-4 text-slate-200 font-sans">Application Layer Protocol: DNS</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1071.004</td>
+                    <td class="py-3 px-4 text-slate-300 font-sans break-words">First <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">TXT</code> record query at <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">8.527712125</code> seconds into capture.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 
-  <!-- Q2 Card -->
-  <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-    <p class="text-slate-200 text-sm font-sans font-medium">2. PCAP One) How much data was transferred in total? (Format: XXXX M)</p>
-    <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">1131</p>
-    <p class="text-slate-400 text-xs font-sans">Reasoning: Checked <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">PCAP One</code> capture file properties, filtering for <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ip.addr == 35.211.33.16</code> to display total bytes transferred.</p>
-  </div>
+    <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Asset Information</h2>
+    <div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
+        <table class="w-full text-left border-collapse text-xs font-mono">
+            <thead>
+                <tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider">
+                    <th class="py-3 px-4">HOSTNAME / IP ADDRESS</th>
+                    <th class="py-3 px-4">SUMMARY</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">35.211.33.16</td>
+                    <td class="py-3 px-4 text-slate-300 break-words font-sans">Remote IP address involved in SSH data transfer.</td>
+                </tr>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">188.120.241.27</td>
+                    <td class="py-3 px-4 text-slate-300 break-words font-sans">Command and Control (C2) server for <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Trickbot</code> malware.</td>
+                </tr>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">104.236.57.24</td>
+                    <td class="py-3 px-4 text-slate-300 break-words font-sans">IP address associated with unusual port communication and historically linked to miner activity (ASN <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">14061</code>, DigitalOcean, LLC).</td>
+                </tr>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">194.233.171.171</td>
+                    <td class="py-3 px-4 text-slate-300 break-words font-sans">IP address associated with unusual port communication and historically linked to miner activity (ASN <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">63949</code>, Outernet, Inc.).</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 
-  <!-- Q3 Card -->
-  <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-    <p class="text-slate-200 text-sm font-sans font-medium">3. PCAP Two) Review the IPs the infected system has communicated with. Perform OSINT searches to identify the malware family tied to this infrastructure (Format: MalwareName)</p>
-    <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">trickbot</p>
-    <p class="text-slate-400 text-xs font-sans">Reasoning: OSINT on the communicating IPs in <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">PCAP Two</code> revealed associations with the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Trickbot</code> malware family.</p>
-  </div>
+    <h2 class="text-2xl font-bold text-slate-100 mb-6 font-sans">Question & Answer Solutions</h2>
+    <p class="text-slate-300 text-sm sm:text-base font-sans mb-6">Let&apos;s walk through each investigation question in order, tracing how each artifact and memory or log clue points to the answer.</p>
 
-  <!-- Q4 Card -->
-  <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-    <p class="text-slate-200 text-sm font-sans font-medium">4. PCAP Three) Review the two IPs that are communicating on an unusual port. What are the two ASN numbers these IPs belong to? (Format: ASN, ASN)</p>
-    <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">14061, 63949</p>
-    <p class="text-slate-400 text-xs font-sans">Reasoning: Identified unusual port communications in <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">PCAP Three</code>. Performed OSINT on the IPs <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">194.233.171.171</code> (ASN <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">63949</code>, Outernet, Inc.) and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">104.236.57.24</code> (ASN <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">14061</code>, DigitalOcean, LLC).</p>
-  </div>
+    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+        <p class="text-slate-200 text-sm font-sans font-medium">1. PCAP One) What remote IP address was used to transfer data over SSH? (Format: X.X.X.X)</p>
+        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">35.211.33.16</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: By filtering the first PCAP for <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">SSH</code> traffic, the remote IP address involved in the data transfer was identified.</p>
+    </div>
 
-  <!-- Q5 Card -->
-  <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-    <p class="text-slate-200 text-sm font-sans font-medium">5. PCAP Three) Perform OSINT checks. What malware category have these IPs been attributed to historically? (Format: MalwareType)</p>
-    <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">miner</p>
-    <p class="text-slate-400 text-xs font-sans">Reasoning: OSINT via services like VirusTotal showed historical attribution of these IPs to <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">miner</code> malware.</p>
-  </div>
+    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+        <p class="text-slate-200 text-sm font-sans font-medium">2. PCAP One) How much data was transferred in total? (Format: XXXX M)</p>
+        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">1131</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: In <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Wireshark</code>, after filtering for the specific IP address <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">35.211.33.16</code>, the "Capture File Properties" or "Statistics > Conversations" can be used to determine the total bytes transferred, which was then converted to megabytes.</p>
+    </div>
 
-  <!-- Q6 Card -->
-  <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-    <p class="text-slate-200 text-sm font-sans font-medium">6. PCAP Three) What ATT&CK technique is most closely related to this activity? (Format: TXXXX)</p>
-    <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">T1496</p>
-    <p class="text-slate-400 text-xs font-sans">Reasoning: The activity aligns with the MITRE ATT&CK technique <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">T1496</code>, Resource Hijacking, commonly associated with cryptocurrency mining.</p>
-  </div>
+    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+        <p class="text-slate-200 text-sm font-sans font-medium">3. PCAP Two) Review the IPs the infected system has communicated with. Perform OSINT searches to identify the malware family tied to this infrastructure (Format: MalwareName)</p>
+        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">trickbot</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: Analyzing the communications in the second PCAP and performing OSINT searches on the identified IP addresses revealed associations with the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Trickbot</code> malware family.</p>
+    </div>
 
-  <!-- Q7 Card -->
-  <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-    <p class="text-slate-200 text-sm font-sans font-medium">7. PCAP Four) Go to View > Time Display Format > Seconds Since Beginning of Capture. How long into the capture was the first TXT record query made? (Use the default time, which is seconds since the packet capture started) (Format: X.xxxxxx)</p>
-    <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">8.527712125</p>
-    <p class="text-slate-400 text-xs font-sans">Reasoning: Adjusted <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Wireshark</code> time display to "Seconds Since Beginning of Capture" and located the first <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">TXT</code> record query in <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">PCAP Four</code>.</p>
-  </div>
+    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+        <p class="text-slate-200 text-sm font-sans font-medium">4. PCAP Three) Review the two IPs that are communicating on an unusual port. What are the two ASN numbers these IPs belong to? (Format: ASN, ASN)</p>
+        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">14061, 63949</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: The PCAP showed unusual communications between <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">104.236.57.24</code> (on source port <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">58651</code>) and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">194.233.171.171</code> (on source port <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">3825</code>). OSINT lookups for these IPs revealed ASN <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">14061</code> (DigitalOcean, LLC) and ASN <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">63949</code> (Outernet, Inc.) respectively.</p>
+    </div>
 
-  <!-- Q8 Card -->
-  <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-    <p class="text-slate-200 text-sm font-sans font-medium">8. PCAP Four) Go to View > Time Display Format > UTC Date and Time of Day. What is the date and timestamp? (Format: YYYY-MM-DD HH:MM:SS)</p>
-    <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">2024-05-24 10:08:50</p>
-    <p class="text-slate-400 text-xs font-sans">Reasoning: Changed <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Wireshark</code> time display to "UTC Date and Time of Day" and noted the timestamp of the first <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">TXT</code> record query.</p>
-  </div>
+    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+        <p class="text-slate-200 text-sm font-sans font-medium">5. PCAP Three) Perform OSINT checks. What malware category have these IPs been attributed to historically? (Format: MalwareType)</p>
+        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">miner</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: OSINT checks, particularly using services like VirusTotal, on the identified IPs (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">104.236.57.24</code> and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">194.233.171.171</code>) showed historical attribution to cryptocurrency <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">miner</code> malware.</p>
+    </div>
 
-  <!-- Q9 Card -->
-  <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-    <p class="text-slate-200 text-sm font-sans font-medium">9. PCAP Four) What is the ATT&CK subtechnique relating to this activity? (Format: TXXXX.xxx)</p>
-    <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">T1071.004</p>
-    <p class="text-slate-400 text-xs font-sans">Reasoning: The activity in <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">PCAP Four</code> involves using <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DNS</code> traffic to mask data exfiltration, which directly corresponds to the MITRE ATT&CK sub-technique <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">T1071.004</code>, Application Layer Protocol: <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DNS</code>.</p>
-  </div>
+    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+        <p class="text-slate-200 text-sm font-sans font-medium">6. PCAP Three) What ATT&CK technique is most closely related to this activity? (Format: TXXXX)</p>
+        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">T1496</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: The activity of unauthorized cryptocurrency mining directly correlates with the MITRE ATT&CK technique <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">T1496</code>, which is "Resource Hijacking".</p>
+    </div>
 
-  <!-- Key Takeaways & Security Insights -->
-  <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-4 mt-8 text-slate-100 font-sans">Key Takeaways & Security Insights</h2>
-  <ul class="space-y-4 text-sm text-slate-300 font-sans my-4">
-    <li class="flex items-start gap-2">
-      <span class="text-cyan-400 mt-1">•</span>
-      <div>
-        <strong class="text-cyan-400 font-semibold font-mono">Importance of ASN Mapping:</strong> Identifying Autonomous System Numbers (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ASN</code>s) for IP addresses is crucial. While an IP address provides a location, the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ASN</code> reveals the organization or entity that owns the IP range, offering valuable context for threat intelligence and attribution.
-      </div>
-    </li>
-    <li class="flex items-start gap-2">
-      <span class="text-cyan-400 mt-1">•</span>
-      <div>
-        <strong class="text-cyan-400 font-semibold font-mono">OSINT for Threat Intelligence:</strong> Leveraging Open-Source Intelligence (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">OSINT</code>) tools and databases (e.g., VirusTotal, IP reputation services) is essential for correlating suspicious IPs with known malware families (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Trickbot</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">miner</code>) and historical attack campaigns.
-      </div>
-    </li>
-    <li class="flex items-start gap-2">
-      <span class="text-cyan-400 mt-1">•</span>
-      <div>
-        <strong class="text-cyan-400 font-semibold font-mono">MITRE ATT&CK Framework:</strong> The <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">MITRE ATT&CK</code> framework provides a standardized taxonomy for describing adversary tactics and techniques. Mapping observed network activity to specific techniques like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">T1496</code> (Resource Hijacking) or sub-techniques like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">T1071.004</code> (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DNS</code> for Command and Control) is vital for understanding adversary behavior and developing effective defenses.
-      </div>
-    </li>
-    <li class="flex items-start gap-2">
-      <span class="text-cyan-400 mt-1">•</span>
-      <div>
-        <strong class="text-cyan-400 font-semibold font-mono">Network Traffic Analysis with Wireshark:</strong> <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Wireshark</code> remains an indispensable tool for deep packet inspection, allowing analysts to identify unusual ports, protocols, data transfer volumes, and timing anomalies that can indicate malicious activity.
-      </div>
-    </li>
-  </ul>
+    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+        <p class="text-slate-200 text-sm font-sans font-medium">7. PCAP Four) Go to View > Time Display Format > Seconds Since Beginning of Capture. How long into the capture was the first TXT record query made? (Use the default time, which is seconds since the packet capture started) (Format: X.xxxxxx)</p>
+        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">8.527712</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: In <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Wireshark</code>, by setting the time display format to "Seconds Since Beginning of Capture" and filtering for <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DNS TXT</code> queries, the timestamp of the first such query was observed.</p>
+    </div>
+
+    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+        <p class="text-slate-200 text-sm font-sans font-medium">8. PCAP Four) Go to View > Time Display Format > UTC Date and Time of Day. What is the date and timestamp? (Format: YYYY-MM-DD HH:MM:SS)</p>
+        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">2024-05-24 10:08:50</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: By changing the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Wireshark</code> time display format to "UTC Date and Time of Day", the exact date and timestamp of the first relevant event (e.g., the first packet or the first TXT query) was recorded.</p>
+    </div>
+
+    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+        <p class="text-slate-200 text-sm font-sans font-medium">9. PCAP Four) What is the ATT&CK subtechnique relating to this activity? (Format: TXXXX.xxx)</p>
+        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">T1071.004</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: The use of <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DNS TXT</code> records for data exfiltration is a classic example of using <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DNS</code> as an application layer protocol for C2 or exfiltration, which maps to MITRE ATT&CK sub-technique <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">T1071.004</code>, "Application Layer Protocol: DNS".</p>
+    </div>
+
+    <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Key Takeaways & Security Insights</h2>
+    <ul class="space-y-4 text-sm text-slate-300 font-sans my-4">
+        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Importance of ASN Mapping:</strong> Identifying Autonomous System Numbers (ASNs) for IP addresses is crucial for threat intelligence. While an IP address provides a location, an ASN identifies the organization or entity that owns that IP range, offering valuable context for attribution and understanding the nature of the network traffic.</div></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Malware C2 Identification:</strong> The detection of <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Trickbot</code> C2 communication at <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">188.120.241.27</code> highlights the need for continuous monitoring and up-to-date threat intelligence feeds to identify and block known malicious infrastructure.</div></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Detecting Resource Hijacking:</strong> Unusual port activity and OSINT correlation with historical data can effectively uncover resource hijacking attempts, such as cryptocurrency mining, which can severely impact system performance and incur financial costs.</div></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">DNS as an Exfiltration Channel:</strong> The use of <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DNS TXT</code> records for data exfiltration demonstrates how attackers can leverage legitimate protocols to blend in with normal network traffic. This emphasizes the importance of deep packet inspection and behavioral analysis of DNS queries.</div></li>
+    </ul>
 </div>
         </article>
     </main>
