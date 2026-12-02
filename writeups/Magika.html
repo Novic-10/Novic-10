@@ -22,32 +22,41 @@
         </a>
         <article class="prose prose-invert max-w-none space-y-6">
             <div class="max-w-5xl mx-auto px-4 py-8">
+    <!-- Header Section -->
     <p class="font-mono text-xs text-slate-500 uppercase tracking-widest mb-2">// BLUE TEAM LABS ONLINE · WRITEUP</p>
     <h1 class="text-4xl sm:text-5xl font-bold text-slate-100 tracking-tight mb-4">Magika</h1>
     <div class="flex flex-wrap gap-2 mb-6 font-mono text-xs font-semibold uppercase">
         <span class="bg-cyan-950/80 text-cyan-400 border border-cyan-800/80 px-3 py-1 rounded">BLUE TEAM LABS ONLINE</span>
         <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">EASY</span>
         <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">DFIR</span>
-        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">FILE ANALYSIS</span>
         <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">MALWARE ANALYSIS</span>
     </div>
     <div class="flex flex-wrap items-center gap-3 my-6 font-mono text-xs">
         <a href="../index.html#writeups" class="inline-flex items-center gap-2 bg-[#092b38] border border-cyan-800 text-cyan-400 hover:bg-cyan-900/50 px-4 py-2 rounded-lg transition-all"><i class="fa-solid fa-arrow-left text-xs"></i> BACK TO PORTFOLIO</a>
-        <a href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-pink-500/40 text-pink-400 hover:bg-pink-500/10 px-3.5 py-1.5 rounded transition-all font-mono text-xs font-semibold uppercase">PROOF OF COMPLETION <i class="fas fa-arrow-right"></i></a>
+        <a href="https://blueteamlabs.online/achievement/share/172832/213" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-pink-500/40 text-pink-400 hover:bg-pink-500/10 px-3.5 py-1.5 rounded transition-all font-mono text-xs font-semibold uppercase">PROOF OF COMPLETION <i class="fas fa-arrow-right"></i></a>
     </div>
 
+    <!-- Executive Summary & Overview -->
     <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Executive Summary & Overview</h2>
-    <div class="text-slate-300 text-sm sm:text-base leading-relaxed space-y-4 mb-8 font-sans">
-        <p>This challenge involved a comprehensive forensic analysis of a collection of suspicious files. The primary objective was to identify various attributes of these files, including their MD5, SHA1, and SSDEEP hashes, file types, operating system compatibility, and whether they were packed using tools like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">UPX</code>. The investigation required utilizing standard command-line utilities such as <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">md5sum</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">file</code>, and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ssdeep</code>, along with specialized tools like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">UPX</code> for unpacking and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">HxD</code> for hex analysis. This exercise provided practical experience in initial file triage and deeper static analysis techniques crucial for malware analysis and incident response.</p>
-    </div>
+    <p class="text-slate-300 text-sm sm:text-base leading-relaxed space-y-4 mb-8 font-sans">
+        This challenge involved a comprehensive static analysis of a collection of suspicious files. The primary objective was to identify various attributes of these files, including their MD5, SHA1, and ssdeep hashes, file types, operating system compatibility, and whether they were packed using tools like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">UPX</code>. The investigation required leveraging standard forensic tools such as <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">md5sum</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ssdeep</code>, and the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">file</code> command, along with specialized unpacking utilities. The goal was to systematically categorize and extract key identifiers from each file to understand its nature and potential malicious intent.
+    </p>
 
+    <!-- Execution Chain & MITRE ATT&CK Mapping -->
     <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Execution Chain & MITRE ATT&CK Mapping</h2>
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-6 shadow-xl space-y-4">
-        <p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 1 — Initial File Triage:</strong> The first step involved calculating MD5 hashes for all files to identify them uniquely and quickly. This helped in answering questions related to specific hash endings and file names.</p>
-        <p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 2 — File Type Identification:</strong> The <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">file</code> command was used extensively to determine the type of each file, including its operating system compatibility (Windows, Linux) and specific executable formats (ELF). This stage also helped in identifying non-standard files like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">.DS_Store</code>.</p>
-        <p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 3 — Packed Executable Detection & Unpacking:</strong> Files were inspected for signs of packing, specifically <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">UPX</code>. This involved string searching for the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">UPX</code> signature and then using the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">upx -d</code> command to decompress them. Post-unpacking, new hashes were calculated to identify the original executables.</p>
-        <p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 4 — Fuzzy Hashing for Similarity:</strong> <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ssdeep</code> was employed to generate fuzzy hashes for all files. This technique is crucial for identifying files that are similar but not identical, often used to detect variants of known malware.</p>
-        <p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 5 — Header Analysis for File Type Verification:</strong> For specific file types, like ZIP archives, direct inspection of file headers using a hex editor (e.g., <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">HxD</code>) was performed to confirm magic bytes and identify the file type accurately.</p>
+        <p class="text-slate-300 text-sm font-sans leading-relaxed">
+            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 1 — Initial File Enumeration & Hashing:</strong> The first step involved enumerating all files in the provided directory and calculating their MD5 and ssdeep hashes. This allowed for quick identification of known files or variants and provided unique identifiers for each sample.
+        </p>
+        <p class="text-slate-300 text-sm font-sans leading-relaxed">
+            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 2 — File Type Identification:</strong> The <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">file</code> command was used to determine the file type and target operating system for each sample, distinguishing between Windows executables, Linux ELF binaries, and other data types.
+        </p>
+        <p class="text-slate-300 text-sm font-sans leading-relaxed">
+            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 3 — Packed Executable Detection & Unpacking:</strong> Files were scanned for indicators of packing, specifically <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">UPX</code>. For identified packed executables, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">UPX</code> was used to unpack them, allowing for analysis of the original, unobfuscated binary and recalculation of its hashes.
+        </p>
+        <p class="text-slate-300 text-sm font-sans leading-relaxed">
+            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 4 — Header Analysis:</strong> For specific questions, direct examination of file headers (magic bytes) was performed to confirm file types, such as identifying a <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ZIP</code> archive header.
+        </p>
     </div>
 
     <div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
@@ -62,133 +71,165 @@
             </thead>
             <tbody>
                 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Initial File Triage</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">1. Enumeration & Hashing</td>
                     <td class="py-3 px-4 text-slate-200 font-sans">File and Directory Discovery</td>
                     <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1083</td>
-                    <td class="py-3 px-4 text-slate-300 font-sans break-words">Calculation of MD5 hashes for all collected files.</td>
+                    <td class="py-3 px-4 text-slate-300 font-sans break-words">Use of <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">md5sum</code> and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ssdeep</code> to identify files by hash.</td>
                 </tr>
                 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">File Type Identification</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">2. File Type Identification</td>
                     <td class="py-3 px-4 text-slate-200 font-sans">System Information Discovery</td>
                     <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1082</td>
-                    <td class="py-3 px-4 text-slate-300 font-sans break-words">Identification of file types (e.g., ELF, PE32) and target OS (Linux, Windows).</td>
+                    <td class="py-3 px-4 text-slate-300 font-sans break-words">Using <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">file</code> command to determine OS and binary type (ELF, PE32).</td>
                 </tr>
                 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Packed Executable Detection & Unpacking</td>
-                    <td class="py-3 px-4 text-slate-200 font-sans">Software Packing</td>
-                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1027.002</td>
-                    <td class="py-3 px-4 text-slate-300 font-sans break-words">Detection and unpacking of UPX-packed executables; recalculation of hashes.</td>
-                </tr>
-                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Fuzzy Hashing for Similarity</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">3. Packed Executable Analysis</td>
                     <td class="py-3 px-4 text-slate-200 font-sans">Obfuscated Files or Information</td>
                     <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1027</td>
-                    <td class="py-3 px-4 text-slate-300 font-sans break-words">Use of ssdeep to identify files with similar structures, potentially malware variants.</td>
+                    <td class="py-3 px-4 text-slate-300 font-sans break-words">Detection of <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">UPX</code> packing and subsequent unpacking using <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">upx -d</code>.</td>
                 </tr>
-                <tr class="hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Header Analysis for File Type Verification</td>
-                    <td class="py-3 px-4 text-slate-200 font-sans">Data Encoding</td>
-                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1132</td>
-                    <td class="py-3 px-4 text-slate-300 font-sans break-words">Identification of ZIP file header (0x504B) indicating compressed data.</td>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">4. Header Analysis</td>
+                    <td class="py-3 px-4 text-slate-200 font-sans">Data from Local System</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1005</td>
+                    <td class="py-3 px-4 text-slate-300 font-sans break-words">Identifying file types by magic bytes, e.g., <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">0x504B</code> for ZIP.</td>
                 </tr>
             </tbody>
         </table>
     </div>
 
+    <!-- Asset Information Table -->
     <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Asset Information</h2>
     <div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
         <table class="w-full text-left border-collapse text-xs font-mono">
             <thead>
                 <tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider">
-                    <th class="py-3 px-4">HOSTNAME</th>
+                    <th class="py-3 px-4">FILENAME</th>
                     <th class="py-3 px-4">SUMMARY</th>
                 </tr>
             </thead>
             <tbody>
                 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">Collected Files</td>
-                    <td class="py-3 px-4 text-slate-300 break-words font-sans">A directory containing various suspicious files, including executables, archives, and miscellaneous data, requiring forensic analysis.</td>
+                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">wire.bin</td>
+                    <td class="py-3 px-4 text-slate-300 break-words font-sans">A binary file identified by its MD5 hash ending in "56e".</td>
+                </tr>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">DROP_B~1.bin</td>
+                    <td class="py-3 px-4 text-slate-300 break-words font-sans">A binary file with a specific MD5 hash of f7d236c4a75f9e0111f0a2d53b7cbc2e.</td>
+                </tr>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">psamples1.bin</td>
+                    <td class="py-3 px-4 text-slate-300 break-words font-sans">An UPX-packed executable, which, once restored, has an MD5 hash ending in "348".</td>
+                </tr>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">712.bin</td>
+                    <td class="py-3 px-4 text-slate-300 break-words font-sans">An UPX-packed executable, which, once restored, has an SHA1 hash ending in "80e".</td>
+                </tr>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">Ardamax</td>
+                    <td class="py-3 px-4 text-slate-300 break-words font-sans">A file identified by its ssdeep hash ending in "12qW/". Likely a keylogger.</td>
+                </tr>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">.DS_Store</td>
+                    <td class="py-3 px-4 text-slate-300 break-words font-sans">A macOS metadata file identified by its ssdeep hash ending in "nV6V".</td>
+                </tr>
+                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">an-sample.bin</td>
+                    <td class="py-3 px-4 text-slate-300 break-words font-sans">A binary file containing a ZIP archive header (magic bytes 0x504B).</td>
                 </tr>
             </tbody>
         </table>
     </div>
 
+    <!-- Question & Answer Solutions -->
     <h2 class="text-2xl font-bold text-slate-100 mb-6 font-sans">Question & Answer Solutions</h2>
     <p class="text-slate-300 text-sm sm:text-base font-sans mb-6">Let&apos;s walk through each investigation question in order, tracing how each artifact and memory or log clue points to the answer.</p>
 
+    <!-- Q1 -->
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
         <p class="text-slate-200 text-sm font-sans font-medium">1. What is the name of the file that its md5 hash ends with "56e"? (Format: file.ext)</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">wire.bin</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Executed <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">md5sum ./*</code> to list all MD5 hashes. Identified the file with a hash ending in <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">56e</code>. The <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">file</code> command revealed it was a binary, so <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">.bin</code> was appended as a common extension for generic binaries.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: Executed <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">md5sum ./*</code> to list all MD5 hashes and their corresponding filenames. Identified the file whose hash ended with <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">56e</code>. The <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">file</code> command helped confirm its type, and a <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">.bin</code> extension was inferred for the generic binary.</p>
     </div>
 
+    <!-- Q2 -->
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
         <p class="text-slate-200 text-sm font-sans font-medium">2. What is the md5 hash value of the file named "DROP_B~1.bin"? (Format: MD5)</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">f7d236c4a75f9e0111f0a2d53b7cbc2e</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Used <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">md5sum ./*</code> again and filtered the output for the specified filename to retrieve its full MD5 hash.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: Using the same <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">md5sum ./*</code> command, the hash for <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DROP_B~1.bin</code> was directly extracted from the output.</p>
     </div>
 
+    <!-- Q3 -->
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
         <p class="text-slate-200 text-sm font-sans font-medium">3. What is the file type of the file that its md5 ends with "318"? and what OS does this file run? (Format: Type, OS)</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">ELF, Linux</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: First, identified the file with an MD5 hash ending in <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">318</code> using <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">md5sum</code>. Then, used the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">file</code> command on that specific file to determine its type and target operating system.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: First, identified the file with an MD5 hash ending in <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">318</code> using <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">md5sum</code>. Then, used the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">file</code> command on that specific file to determine its type and target operating system, which indicated it was an <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ELF</code> executable for <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Linux</code>.</p>
     </div>
 
+    <!-- Q4 -->
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
         <p class="text-slate-200 text-sm font-sans font-medium">4. How many of the files are identified to run in Windows Systems? (Format: Number)</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">5</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Executed <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">file ./*</code> and counted the entries that indicated compatibility with "Windows" or "PE32 executable".</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: Executed <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">file ./*</code> on all files and counted the entries identified as <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">PE32 executable (GUI) Intel 80386, for MS Windows</code> or similar Windows-specific types.</p>
     </div>
 
+    <!-- Q5 -->
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
         <p class="text-slate-200 text-sm font-sans font-medium">5. How many of the files are identified to run in Linux Systems? (Format: Number)</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">2</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Similar to the previous question, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">file ./*</code> was used, and entries indicating "ELF" or "Linux" executables were counted.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: Similar to Q4, used <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">file ./*</code> and counted the entries identified as <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ELF 32-bit LSB executable, Intel 80386, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux.so.2, for GNU/Linux 2.6.32</code> or similar Linux-specific types.</p>
     </div>
 
+    <!-- Q6 -->
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
         <p class="text-slate-200 text-sm font-sans font-medium">6. How many files are upx packed? (Format: Number)</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">4</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Used a hex editor (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">HxD</code>) to search for the string "UPX" within the files, which is a common indicator of UPX packing. Alternatively, running <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">upx -t</code> on each file would also reveal this.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: Inspected the files for the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">UPX!</code> string, which is a common indicator of <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">UPX</code> packing. This was done by string searching within the files, potentially using a hex editor like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">HxD</code> or a command-line utility like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">strings</code> and filtering for "UPX".</p>
     </div>
 
+    <!-- Q7 -->
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
         <p class="text-slate-200 text-sm font-sans font-medium">7. What is the name of the original executable file that, once restored and verified, has an MD5 hash ending with “348”? (Format: file.ext)</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">psamples1.bin</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: For each UPX-packed file identified, the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">upx.exe -d [filename]</code> command was used to unpack it. After unpacking, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">md5sum</code> was run on the restored files to find the one whose hash ended with <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">348</code>.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: For each identified <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">UPX</code> packed file, the command <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">upx.exe -d [filename]</code> was used to unpack it. After unpacking, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">md5sum</code> was run on the restored file to find the one whose hash ended with <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">348</code>.</p>
     </div>
 
+    <!-- Q8 -->
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
         <p class="text-slate-200 text-sm font-sans font-medium">8. What is the name of the original executable file that, once restored and verified, has an SHA1 hash ending with “80e”? (Format: file.ext)</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">712.bin</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Following the same process as Q7, UPX-packed files were unpacked. Then, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">sha1sum</code> was used on the restored files to identify the one with a hash ending in <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">80e</code>.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: Following the same process as Q7, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">UPX</code> packed files were unpacked. Then, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">sha1sum</code> (or equivalent) was used on the restored files to identify the one with an SHA1 hash ending in <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">80e</code>.</p>
     </div>
 
+    <!-- Q9 -->
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
         <p class="text-slate-200 text-sm font-sans font-medium">9. What is the name of the file that its ssdeep hash ends with "12qW/"? (Format: String)</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Ardamax</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: The <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ssdeep ./*</code> command was executed to generate fuzzy hashes for all files. The output was then scanned to find the file whose ssdeep hash ended with <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">12qW/</code>.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: The <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ssdeep ./*</code> command was executed to generate fuzzy hashes for all files. The output was then filtered to find the filename associated with an ssdeep hash ending in <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">12qW/</code>.</p>
     </div>
 
+    <!-- Q10 -->
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
         <p class="text-slate-200 text-sm font-sans font-medium">10. What is the name of the file that its ssdeep hash value ends with "nV6V"? (Format: .something)</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">.DS_Store</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Similar to Q9, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ssdeep ./*</code> was run, and the file with an ssdeep hash ending in <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">nV6V</code> was identified.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: Similar to Q9, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ssdeep ./*</code> was used to find the file whose fuzzy hash ended with <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">nV6V</code>. This revealed a common macOS metadata file.</p>
     </div>
 
+    <!-- Q11 -->
     <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
         <p class="text-slate-200 text-sm font-sans font-medium">11. What file contains a zip header? what is the hex that represents this file type? In hexadecimal format (Format: file.ext, 0x....)</p>
         <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">an-sample.bin, 0x504B</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Used the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">file</code> command to identify files that are recognized as ZIP archives. For confirmation, a hex editor was used to inspect the beginning of the identified file (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">an-sample.bin</code>), confirming the magic bytes <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">0x504B</code> (PK) which signify a ZIP file header.</p>
+        <p class="text-slate-400 text-xs font-sans">Reasoning: Examined the initial bytes (magic bytes) of the files using a hex editor or a command like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">xxd</code> or <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">hexdump</code>. The hexadecimal sequence <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">0x504B</code> (PK) is the signature for a <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ZIP</code> archive header. The file <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">an-sample.bin</code> was found to contain this header.</p>
     </div>
 
+    <!-- Key Takeaways & Security Insights -->
     <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Key Takeaways & Security Insights</h2>
     <ul class="space-y-4 text-sm text-slate-300 font-sans my-4">
-        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Importance of Hashing:</strong> Cryptographic hashes (MD5, SHA1) are fundamental for unique file identification and integrity verification. They are critical for tracking known malicious files and confirming changes.</div></li>
-        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">File Type Identification:</strong> Understanding the true file type, regardless of extension, is crucial. Tools like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">file</code> and hex editors help reveal the actual nature of a file, preventing execution of disguised malware.</div></li>
-        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Unpacking Executables:</strong> Adversaries often use packers like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">UPX</code> to obfuscate malicious code and evade detection. The ability to unpack these executables is vital for static analysis and extracting true indicators of compromise (IOCs).</div></li>
-        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Fuzzy Hashing for Malware Variants:</strong> <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ssdeep</code> is an invaluable tool for identifying similar files, even if they have minor modifications. This is particularly useful in tracking malware families and their evolving forms.</div></li>
-        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Cross-Platform Analysis:</strong> Recognizing files designed for different operating systems (Windows PE, Linux ELF) helps in understanding the potential scope and target environment of a threat.</div></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Comprehensive Hashing:</strong> Utilizing multiple hashing algorithms like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">MD5</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">SHA1</code>, and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ssdeep</code> is crucial for file identification. While cryptographic hashes (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">MD5</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">SHA1</code>) provide unique identifiers for exact matches, fuzzy hashes (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ssdeep</code>) are invaluable for identifying similar files or variants, even after minor modifications.</div></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">File Type Identification:</strong> The <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">file</code> command is a fundamental tool for initial triage, quickly revealing a file's type, encoding, and target operating system based on its magic bytes and internal structure. This helps prioritize analysis efforts and determine necessary tools.</div></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Dealing with Packed Executables:</strong> Malware often uses packers like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">UPX</code> to obfuscate its true nature and evade detection. Identifying and unpacking these executables is a critical step in static analysis to reveal the original code and extract meaningful indicators of compromise.</div></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Magic Bytes and File Headers:</strong> Understanding common file headers and magic bytes (e.g., <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">0x504B</code> for ZIP) is essential for accurate file type identification, especially when extensions are missing or misleading. This low-level analysis can uncover hidden data or disguised file formats.</div></li>
+        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Cross-Platform Considerations:</strong> The presence of both Windows and Linux executables, as well as macOS metadata files (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">.DS_Store</code>), highlights the need for analysts to be prepared for multi-platform threats and artifacts.</div></li>
     </ul>
 </div>
         </article>
