@@ -10,140 +10,165 @@
     <meta name="ctf-difficulty" content="Easy">
     <meta name="ctf-category" content="Incident Response">
     <meta name="ctf-description" content="">
-    <meta name="ctf-tags" content="#NextJS #Splunk">
+    <meta name="ctf-tags" content="#NextJS #Splunk #CICD">
+    <meta name="ctf-tools" content="Splunk">
+    <meta name="ctf-proof" content="https://blueteamlabs.online/achievement/share/172832/259">
+    <meta name="ctf-mitre" content="T1059, T1110, T1210, T1592">
+    <meta name="ctf-date" content="2026-08-18">
+    
     <title>Middle Mayhem</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950">
     <main class="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
-        <a href="../index.html#writeups" class="inline-flex items-center gap-2 text-slate-400 hover:text-cyan-400 text-sm font-mono mb-8 transition-colors">
-            <i class="fa-solid fa-arrow-left text-xs"></i> Back to Portfolio
+        <a href="../writeups.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-cyan-400 text-sm font-mono mb-8 transition-colors">
+            <i class="fa-solid fa-arrow-left text-xs"></i> Back to Writeup Dashboard
         </a>
         <article class="prose prose-invert max-w-none space-y-6">
             <div class="max-w-5xl mx-auto px-4 py-8">
-    <p class="font-mono text-xs text-slate-500 uppercase tracking-widest mb-2">// BLUE TEAM LABS ONLINE · WRITEUP</p>
-    <h1 class="text-4xl sm:text-5xl font-bold text-slate-100 tracking-tight mb-4">Middle Mayhem</h1>
-
-    <div class="flex flex-wrap gap-2 mb-6 font-mono text-xs font-semibold uppercase">
-        <span class="bg-cyan-950/80 text-cyan-400 border border-cyan-800/80 px-3 py-1 rounded">BLUE TEAM LABS ONLINE</span>
-        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">EASY</span>
-        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">WEB RECON</span>
-        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">OSINT</span>
-    </div>
-
-    <div class="flex flex-wrap items-center gap-3 my-6 font-mono text-xs">
-        <a href="../index.html#writeups" class="inline-flex items-center gap-2 bg-[#092b38] border border-cyan-800 text-cyan-400 hover:bg-cyan-900/50 px-4 py-2 rounded-lg transition-all"><i class="fa-solid fa-arrow-left text-xs"></i> BACK TO PORTFOLIO</a>
-        <a href="https://blueteamlabs.online/achievement/share/172832/259" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-pink-500/40 text-pink-400 hover:bg-pink-500/10 px-3.5 py-1.5 rounded transition-all font-mono text-xs font-semibold uppercase">PROOF OF COMPLETION <i class="fas fa-arrow-right"></i></a>
-    </div>
-
-    <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Executive Summary & Overview</h2>
-    <p class="text-slate-300 text-sm sm:text-base leading-relaxed space-y-4 mb-8 font-sans">
-        This challenge focused on the critical initial phase of web application security: reconnaissance. Our objective was to perform frontend footprinting on a target web application, specifically identifying the JavaScript frameworks and their versions in use. This process involved leveraging browser developer tools to inspect global JavaScript objects and analyzing HTTP response headers. The insights gained from this type of reconnaissance are crucial for understanding the application's technology stack, which can then inform subsequent vulnerability assessments and potential exploitation strategies. The primary asset under investigation was the web application hosted on <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">WEB-APP-01</code>.
-    </p>
-
-    <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Execution Chain & MITRE ATT&CK Mapping</h2>
-    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-6 shadow-xl space-y-4">
-        <p class="text-slate-300 text-sm font-sans leading-relaxed">
-            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 1 — Initial Reconnaissance:</strong> The investigation began by accessing the target web application, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">WEB-APP-01</code>, through a standard web browser. This initial access allowed for passive observation of the application's behavior and structure.
-        </p>
-        <p class="text-slate-300 text-sm font-sans leading-relaxed">
-            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 2 — Client-Side Analysis:</strong> Browser developer tools were utilized to inspect the client-side environment. Specifically, the JavaScript console was used to query global objects such as <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">window.next</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">window.Vue</code>, and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">window.jQuery</code> to identify active JavaScript frameworks and their respective versions.
-        </p>
-        <p class="text-slate-300 text-sm font-sans leading-relaxed">
-            <strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 3 — Server-Side Header Analysis:</strong> Concurrently, HTTP response headers were examined using the network tab in developer tools. This step aimed to identify headers like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">X-Powered-By</code>, which often reveal information about the server-side technologies or frameworks in use.
-        </p>
-    </div>
-
-    <div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
-        <table class="w-full text-left border-collapse text-xs font-mono">
-            <thead>
-                <tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider">
-                    <th class="py-3 px-4">STAGE</th>
-                    <th class="py-3 px-4">TECHNIQUE / SUB-TECHNIQUE</th>
-                    <th class="py-3 px-4">MITRE ID</th>
-                    <th class="py-3 px-4">OBSERVED EVIDENCE / IOCs</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Reconnaissance</td>
-                    <td class="py-3 px-4 text-slate-200 font-sans">Gather Victim Host Information: Client Configuration</td>
-                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1592.004</td>
-                    <td class="py-3 px-4 text-slate-300 font-sans break-words">Browser console output, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">window.next.version</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">window.jQuery.fn.jquery</code></td>
-                </tr>
-                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Reconnaissance</td>
-                    <td class="py-3 px-4 text-slate-200 font-sans">Active Scanning: Vulnerability Scanning</td>
-                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1595.002</td>
-                    <td class="py-3 px-4 text-slate-300 font-sans break-words">Identified framework versions (e.g., Next.js 12.3.1, jQuery 3.6.0)</td>
-                </tr>
-                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Reconnaissance</td>
-                    <td class="py-3 px-4 text-slate-200 font-sans">Gather Victim Host Information: Web Server</td>
-                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1592.002</td>
-                    <td class="py-3 px-4 text-slate-300 font-sans break-words">HTTP Response Headers, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">X-Powered-By</code> header value</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-
-    <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Asset Information</h2>
-    <div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
-        <table class="w-full text-left border-collapse text-xs font-mono">
-            <thead>
-                <tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider">
-                    <th class="py-3 px-4">HOSTNAME</th>
-                    <th class="py-3 px-4">SUMMARY</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">WEB-APP-01</td>
-                    <td class="py-3 px-4 text-slate-300 break-words font-sans">The target web application server, hosting the frontend for reconnaissance and analysis.</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-
-    <h2 class="text-2xl font-bold text-slate-100 mb-6 font-sans">Question & Answer Solutions</h2>
-    <p class="text-slate-300 text-sm sm:text-base font-sans mb-6">Let&apos;s walk through each investigation question in order, tracing how each artifact and memory or log clue points to the answer.</p>
-
-    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-        <p class="text-slate-200 text-sm font-sans font-medium">1. What JavaScript framework is used on the main page?</p>
-        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Next.js</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: By opening the browser's developer console and typing <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">window.next.version</code>, a version string was returned, indicating the presence of Next.js.</p>
-    </div>
-
-    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-        <p class="text-slate-200 text-sm font-sans font-medium">2. What is the version of the identified framework?</p>
-        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">12.3.1</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: The command <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">window.next.version</code> in the browser console explicitly returned "12.3.1".</p>
-    </div>
-
-    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-        <p class="text-slate-200 text-sm font-sans font-medium">3. Is jQuery also present on the page? If so, what is its version?</p>
-        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Yes, 3.6.0</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Executing <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">window.jQuery.fn.jquery</code> in the console returned "3.6.0", confirming jQuery's presence and version.</p>
-    </div>
-
-    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-        <p class="text-slate-200 text-sm font-sans font-medium">4. What HTTP response header reveals information about the server-side technology?</p>
-        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">X-Powered-By</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: By inspecting the HTTP response headers in the browser's network tab, the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">X-Powered-By</code> header was identified as providing technology information.</p>
-    </div>
-
-    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-        <p class="text-slate-200 text-sm font-sans font-medium">5. What is the value of that header?</p>
-        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Next.js</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: The value associated with the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">X-Powered-By</code> header was observed to be "Next.js", aligning with the client-side findings.</p>
-    </div>
-
-    <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Key Takeaways & Security Insights</h2>
-    <ul class="space-y-4 text-sm text-slate-300 font-sans my-4">
-        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Identifying JavaScript Frameworks via Console:</strong> Browser developer tools are invaluable for frontend reconnaissance. Specific global JavaScript objects can reveal the presence and version of frameworks. For example, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">window.next.version</code> for Next.js, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">window.Vue.version</code> or <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">window.__VUE__.version</code> for Vue, and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">window.jQuery.fn.jquery</code> for jQuery are direct indicators. For React, the presence of <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">window.__REACT_DEVTOOLS_GLOBAL_HOOK__</code> (often requiring the DevTools extension) can be a clue.</div></li>
-        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Leveraging HTTP Response Headers:</strong> HTTP response headers can provide critical insights into the underlying technologies, both frontend and backend. Headers like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">X-Powered-By</code> are commonly used to advertise frameworks (e.g., <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">X-Powered-By: Next.js</code> or <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">X-Powered-By: Express</code>). Attackers can use this information to identify potential vulnerabilities associated with specific versions of these technologies.</div></li>
-    </ul>
+<p class="font-mono text-xs text-slate-500 uppercase tracking-widest mb-2">// BLUE TEAM LABS ONLINE · WRITEUP</p>
+<h1 class="text-4xl sm:text-5xl font-bold text-slate-100 tracking-tight mb-4">Middle Mayhem</h1>
+<div class="flex flex-wrap gap-2 mb-6 font-mono text-xs font-semibold uppercase">
+<span class="bg-cyan-950/80 text-cyan-400 border border-cyan-800/80 px-3 py-1 rounded">Blue Team Labs Online</span>
+<span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">Easy</span>
+<span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">Incident Response</span>
+<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#NextJS</span>
+<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#Splunk</span>
+<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#CICD</span>
+</div>
+<div class="flex flex-wrap items-center gap-3 my-6 font-mono text-xs">
+<a class="inline-flex items-center gap-2 bg-[#092b38] border border-cyan-800 text-cyan-400 hover:bg-cyan-900/50 px-4 py-2 rounded-lg transition-all" href="../writeups.html"><i class="fa-solid fa-arrow-left text-xs"></i> Back to Writeup Dashboard</a>
+<a class="inline-flex items-center gap-2 border border-pink-500/40 text-pink-400 hover:bg-pink-500/10 px-3.5 py-1.5 rounded transition-all font-mono text-xs font-semibold uppercase" href="https://blueteamlabs.online/achievement/share/172832/259" rel="noopener noreferrer" target="_blank">PROOF OF COMPLETION <i class="fas fa-arrow-right"></i></a>
+</div>
+<h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Executive Summary &amp; Overview</h2>
+<p class="text-slate-300 text-sm sm:text-base leading-relaxed space-y-4 mb-8 font-sans">
+The security team at MiddleMayhem Inc. detected anomalous network traffic directed toward their admin portal. To understand the scope of the potential compromise, our SOC team was provided with SIEM logs from the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">webapp</code> host. Our goal was to investigate the attack pattern, determine how the threat actor fingerprinted the web application, bypassed authorization, achieved remote code execution, and subsequently executed lateral movement across internal servers.
+</p>
+<h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Execution Chain &amp; MITRE ATT&amp;CK Mapping</h2>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-6 shadow-xl space-y-4">
+<p class="text-slate-300 text-sm font-sans leading-relaxed">
+<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 1 — Information Gathering &amp; Fingerprinting:</strong> The attacker probed the target web application, accessing public endpoints and uncovering sensitive relative paths such as <code class="font-mono text-cyan-400">/admin</code> and <code class="font-mono text-cyan-400">/admin/file-upload</code> via <code class="font-mono text-cyan-400">robots.txt</code>, while identifying the underlying framework version <code class="font-mono text-cyan-400">NextJS 15.0.0</code>.
+</p>
+<p class="text-slate-300 text-sm font-sans leading-relaxed">
+<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 2 — Authentication Bypass &amp; Exploitation:</strong> Leveraging known framework vulnerabilities (<code class="font-mono text-cyan-400">CVE-2025-29927</code>), the attacker manipulated specific HTTP headers like <code class="font-mono text-cyan-400">x-middleware-subrequest</code> originating from <code class="font-mono text-cyan-400">218.92.0.204</code> to bypass authorization checks and access restricted endpoints including <code class="font-mono text-cyan-400">/api/upload</code>.
+</p>
+<p class="text-slate-300 text-sm font-sans leading-relaxed">
+<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 3 — Remote Code Execution &amp; Reverse Shell:</strong> Following successful unauthorized access to file upload functionalities, the attacker deployed a reverse shell payload communicating back to external infrastructure (<code class="font-mono text-cyan-400">113.89.232.157:31337</code>).
+</p>
+<p class="text-slate-300 text-sm font-sans leading-relaxed">
+<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 4 — Lateral Movement:</strong> From the compromised web application server, the adversary executed credential brute-forcing via SSH, successfully gaining access under the <code class="font-mono text-cyan-400">dbserv</code> user account.
+</p>
+</div>
+<div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
+<table class="w-full text-left border-collapse text-xs font-mono">
+<thead class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider">
+<tr><th class="py-3 px-4">STAGE</th><th class="py-3 px-4">TECHNIQUE / SUB-TECHNIQUE</th><th class="py-3 px-4">MITRE ID</th><th class="py-3 px-4">OBSERVED EVIDENCE / IOCs</th></tr>
+</thead>
+<tbody>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+<td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Discovery</td>
+<td class="py-3 px-4 text-slate-200 font-sans">Automated Browser / Reconnaissance</td>
+<td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1592</td>
+<td class="py-3 px-4 text-slate-300 font-sans break-words">Identified <code class="font-mono text-cyan-400">NextJS 15.0.0</code> and <code class="font-mono text-cyan-400">robots.txt</code> endpoints.</td>
+</tr>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+<td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Exploitation</td>
+<td class="py-3 px-4 text-slate-200 font-sans">Exploitation for Public-Facing Application</td>
+<td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1210</td>
+<td class="py-3 px-4 text-slate-300 font-sans break-words">Exploited <code class="font-mono text-cyan-400">CVE-2025-29927</code> via <code class="font-mono text-cyan-400">x-middleware-subrequest</code> header.</td>
+</tr>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+<td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Execution</td>
+<td class="py-3 px-4 text-slate-200 font-sans">Command and Scripting Interpreter</td>
+<td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1059</td>
+<td class="py-3 px-4 text-slate-300 font-sans break-words">Reverse shell callback to <code class="font-mono text-cyan-400">113.89.232.157:31337</code>.</td>
+</tr>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+<td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Lateral Movement</td>
+<td class="py-3 px-4 text-slate-200 font-sans">Remote Service Session / Brute Force</td>
+<td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1110</td>
+<td class="py-3 px-4 text-slate-300 font-sans break-words">SSH brute-force activity resulting in access via <code class="font-mono text-cyan-400">dbserv</code>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Asset Information</h2>
+<div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
+<table class="w-full text-left border-collapse text-xs font-mono">
+<thead class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider">
+<tr><th class="py-3 px-4">HOSTNAME</th><th class="py-3 px-4">SUMMARY</th></tr>
+</thead>
+<tbody>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+<td class="py-3 px-4 text-cyan-400 font-semibold break-all">webapp</td>
+<td class="py-3 px-4 text-slate-300 break-words font-sans">Public-facing Next.js web application server targeted by CVE exploitation and reverse shell upload.</td>
+</tr>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+<td class="py-3 px-4 text-cyan-400 font-semibold break-all">dbserv</td>
+<td class="py-3 px-4 text-slate-300 break-words font-sans">Internal database-related server successfully accessed via SSH lateral movement.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 class="text-2xl font-bold text-slate-100 mb-6 font-sans">Question &amp; Answer Solutions</h2>
+<p class="text-slate-300 text-sm sm:text-base font-sans mb-6">Let's walk through each investigation question in order, tracing how each artifact and memory or log clue points to the answer.</p>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+<p class="text-slate-200 text-sm font-sans font-medium">1. Access the Website in the browser, present it in the bookmark, and identify the JavaScript framework and version used.</p>
+<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">NextJS, 15.0.0</p>
+<p class="text-slate-400 text-xs font-sans">Reasoning: Inspected the web application's developer console and queried <code class="font-mono text-cyan-400">window.next.version</code> to verify the exact framework release.</p>
+</div>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+<p class="text-slate-200 text-sm font-sans font-medium">2. Using Splunk, Find the attacker’s IP address</p>
+<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">218.92.0.204</p>
+<p class="text-slate-400 text-xs font-sans">Reasoning: Queried SIEM logs filtering for web requests targeting the <code class="font-mono text-cyan-400">webapp</code> host to isolate external IP sources making requests.</p>
+</div>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+<p class="text-slate-200 text-sm font-sans font-medium">3. Analyze the SIEM logs to determine how many unique URIs were accessed by the attacker.</p>
+<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">9930</p>
+<p class="text-slate-400 text-xs font-sans">Reasoning: Executed a distinct count aggregation over requested URIs associated with the attacker IP <code class="font-mono text-cyan-400">218.92.0.204</code>.</p>
+</div>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+<p class="text-slate-200 text-sm font-sans font-medium">4. Explore the site and identify two specific locations that could reveal internal structures or potential access points not meant for public eyes. Provide the two relative URLs.</p>
+<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">/admin, /admin/file-upload</p>
+<p class="text-slate-400 text-xs font-sans">Reasoning: Inspected the application's <code class="font-mono text-cyan-400">robots.txt</code> and directory structure, revealing restricted administrative panels and upload endpoints.</p>
+</div>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+<p class="text-slate-200 text-sm font-sans font-medium">5. Based on the Framework and Version, what recent CVE could be used to bypass authorization?</p>
+<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">CVE-2025-29927</p>
+<p class="text-slate-400 text-xs font-sans">Reasoning: Correlated the identified <code class="font-mono text-cyan-400">Next.js 15.0.0</code> framework version with vulnerability intelligence databases to identify the matching authorization bypass vulnerability.</p>
+</div>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+<p class="text-slate-200 text-sm font-sans font-medium">6. Find the relevant HTTP header in the SIEM logs that indicates CVE exploitation. Provide the header name.</p>
+<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">x-middleware-subrequest</p>
+<p class="text-slate-400 text-xs font-sans">Reasoning: Searched Splunk logs for specialized request headers leveraged in Next.js middleware authorization flaws, identifying <code class="font-mono text-cyan-400">x-middleware-subrequest</code>.</p>
+</div>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+<p class="text-slate-200 text-sm font-sans font-medium">7. What interesting URI did the attacker access after exploiting the CVE?</p>
+<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">/api/upload</p>
+<p class="text-slate-400 text-xs font-sans">Reasoning: Filtered SIEM logs immediately following the exploit timestamp to trace the specific API endpoint targeted.</p>
+</div>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+<p class="text-slate-200 text-sm font-sans font-medium">8. The attacker tried uploading a reverse shell. Find out the IP and port to which the target would connect once the connection is established.</p>
+<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">113.89.232.157:31337</p>
+<p class="text-slate-400 text-xs font-sans">Reasoning: Inspected TCP source/destination port logs and HTTP POST requests corresponding to payload execution on the web server.</p>
+</div>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+<p class="text-slate-200 text-sm font-sans font-medium">9. After compromising the WebApp server, the attacker attempted lateral movement. Identify the technique used, as recorded in the SIEM logs.</p>
+<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">SSH Bruteforce</p>
+<p class="text-slate-400 text-xs font-sans">Reasoning: Reviewed post-compromise authentication logs indicating repeated automated remote service login attempts against internal hosts.</p>
+</div>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+<p class="text-slate-200 text-sm font-sans font-medium">10. Identify the user account that achieved successful lateral movement to another server.</p>
+<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">dbserv</p>
+<p class="text-slate-400 text-xs font-sans">Reasoning: Filtered successful authentication events in the SIEM to identify the account successfully establishing remote sessions.</p>
+</div>
+<h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Key Takeaways &amp; Security Insights</h2>
+<ul class="space-y-4 text-sm text-slate-300 font-sans my-4">
+<li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Framework Version Fingerprinting:</strong> Threat actors routinely inspect JavaScript runtime variables (e.g., <code class="font-mono text-cyan-400">window.next.version</code>) or HTTP headers to identify vulnerable third-party components. Regular software inventory and patch management are critical.</div></li>
+<li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Middleware Header Validation:</strong> Framework-specific routing and authorization bypasses often abuse custom internal request headers such as <code class="font-mono text-cyan-400">x-middleware-subrequest</code>. Web Application Firewalls (WAFs) should inspect and sanitize incoming proxy and middleware headers.</div></li>
+<li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Post-Exploitation Lateral Movement:</strong> Compromising a public-facing web server can serve as a stepping stone for credential attacks against internal assets. Monitoring inter-segment SSH authentication and brute-force patterns is essential for early detection.</div></li>
+</ul>
 </div>
         </article>
     </main>

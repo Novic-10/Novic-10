@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="ctf-title" content="Deep Blue">
+    <meta name="ctf-status" content="Retired">
+    <meta name="ctf-pass-hash" content="">
+    <meta name="ctf-platform" content="Blue Team Labs Online">
+    <meta name="ctf-difficulty" content="Easy">
+    <meta name="ctf-category" content="Incident Response">
+    <meta name="ctf-description" content="">
+    <meta name="ctf-tags" content="#DeepBlueCLi #Powershell #EventViewer">
+    <meta name="ctf-tools" content="Deepblue, Powershell, EventViewer">
+    <meta name="ctf-proof" content="https://blueteamlabs.online/achievement/share/172832/32">
+    <meta name="ctf-mitre" content="T1055.012, T1115, T1218, T1548.002">
+    <meta name="ctf-date" content="2026-09-13">
+    
+    <title>Deep Blue</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950">
+    <main class="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
+        <a href="../writeups.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-cyan-400 text-sm font-mono mb-8 transition-colors">
+            <i class="fa-solid fa-arrow-left text-xs"></i> Back to Writeup Dashboard
+        </a>
+        <article class="prose prose-invert max-w-none space-y-6">
+            <div class="max-w-5xl mx-auto px-4 py-8">
+<p class="font-mono text-xs text-slate-500 uppercase tracking-widest mb-2">// BLUE TEAM LABS ONLINE · WRITEUP</p>
+<h1 class="text-4xl sm:text-5xl font-bold text-slate-100 tracking-tight mb-4">Deep Blue</h1>
+<div class="flex flex-wrap gap-2 mb-6 font-mono text-xs font-semibold uppercase">
+<span class="bg-cyan-950/80 text-cyan-400 border border-cyan-800/80 px-3 py-1 rounded">Blue Team Labs Online</span>
+<span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">MEDIUM</span>
+<span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">Endpoint Security</span>
+<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#LOLBAS</span>
+<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#DFIR</span>
+<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#ThreatHunting</span>
+</div>
+<div class="flex flex-wrap items-center gap-3 my-6 font-mono text-xs">
+<a class="inline-flex items-center gap-2 bg-[#092b38] border border-cyan-800 text-cyan-400 hover:bg-cyan-900/50 px-4 py-2 rounded-lg transition-all" href="../writeups.html"><i class="fa-solid fa-arrow-left text-xs"></i> Back to Writeup Dashboard</a>
+<a class="inline-flex items-center gap-2 border border-pink-500/40 text-pink-400 hover:bg-pink-500/10 px-3.5 py-1.5 rounded transition-all font-mono text-xs font-semibold uppercase" href="https://blueteamlabs.online/achievement/share/172832/32" rel="noopener noreferrer" target="_blank">PROOF OF COMPLETION <i class="fas fa-arrow-right"></i></a>
+</div>
+<h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Executive Summary &amp; Overview</h2>
+<p class="text-slate-300 text-sm sm:text-base leading-relaxed space-y-4 mb-8 font-sans">
+Living Off the Land Binaries and Scripts (LOLBAS) represent legitimate, signed operating system utilities that adversaries frequently abuse to perform malicious actions while evading security detection mechanisms. This investigation focuses on analyzing several core Windows binaries—including <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">cvtres.exe</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">consent.exe</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">wuauclt.exe</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">wermgr.exe</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">rdpclip.exe</code>, and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">slui.exe</code>—to identify abnormal execution patterns, process injection targets, and privilege escalation vectors.
+</p>
+<h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Execution Chain &amp; MITRE ATT&amp;CK Mapping</h2>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-6 shadow-xl space-y-4">
+<p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 1 — Discovery &amp; Execution Verification:</strong> The analyst inspects baseline process telemetry on compromised endpoints to identify unexpected child-parent relationships or anomalous file paths associated with signed binaries.</p>
+<p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 2 — Privilege Escalation Abuse:</strong> Attackers target auto-elevating binaries like <code class="font-mono text-cyan-400">slui.exe</code> or exploit UAC interfaces such as <code class="font-mono text-cyan-400">consent.exe</code> to achieve silent administrative privilege elevation via registry hijacking.</p>
+<p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 3 — Defense Evasion &amp; Injection:</strong> Threat actors abuse network-enabled utilities like <code class="font-mono text-cyan-400">wermgr.exe</code> for process hollowing, masking malicious command-and-control beaconing behind legitimate diagnostic traffic.</p>
+</div>
+<div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
+<table class="w-full text-left border-collapse text-xs font-mono">
+<thead>
+<tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider">
+<th class="py-3 px-4">STAGE</th>
+<th class="py-3 px-4">TECHNIQUE / SUB-TECHNIQUE</th>
+<th class="py-3 px-4">MITRE ID</th>
+<th class="py-3 px-4">OBSERVED EVIDENCE / IOCs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+<td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Privilege Escalation</td>
+<td class="py-3 px-4 text-slate-200 font-sans">Abuse Elevation Control Mechanism: Bypass User Access Control</td>
+<td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1548.002</td>
+<td class="py-3 px-4 text-slate-300 font-sans break-words">Hijacking registry keys linked to auto-elevating binaries like <code class="font-mono text-cyan-400">slui.exe</code>.</td>
+</tr>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+<td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Defense Evasion</td>
+<td class="py-3 px-4 text-slate-200 font-sans">Process Injection: Process Hollowing</td>
+<td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1055.012</td>
+<td class="py-3 px-4 text-slate-300 font-sans break-words">Suspended instance creation and memory replacement within <code class="font-mono text-cyan-400">wermgr.exe</code>.</td>
+</tr>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+<td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Collection</td>
+<td class="py-3 px-4 text-slate-200 font-sans">Clipboard Data</td>
+<td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1115</td>
+<td class="py-3 px-4 text-slate-300 font-sans break-words">Dumping or hooking memory of <code class="font-mono text-cyan-400">rdpclip.exe</code> to harvest credentials.</td>
+</tr>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+<td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Execution</td>
+<td class="py-3 px-4 text-slate-200 font-sans">Signed Binary Proxy Execution</td>
+<td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1218</td>
+<td class="py-3 px-4 text-slate-300 font-sans break-words">Executing utilities from temporary directories (e.g., <code class="font-mono text-cyan-400">cvtres.exe</code> out of AppData).</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Asset Information</h2>
+<div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
+<table class="w-full text-left border-collapse text-xs font-mono">
+<thead>
+<tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider">
+<th class="py-3 px-4">HOSTNAME</th>
+<th class="py-3 px-4">SUMMARY</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+<td class="py-3 px-4 text-cyan-400 font-semibold break-all">WORKSTATION-01</td>
+<td class="py-3 px-4 text-slate-300 break-words font-sans">Primary endpoint analyzed for LOLBAS execution anomalies, registry hijacking, and process hollowing indicators.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 class="text-2xl font-bold text-slate-100 mb-6 font-sans">Question &amp; Answer Solutions</h2>
+<p class="text-slate-300 text-sm sm:text-base font-sans mb-6">Let's walk through each investigation question in order, tracing how each artifact and memory or log clue points to the answer.</p>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+<p class="text-slate-200 text-sm font-sans font-medium">1. What legitimate binary is responsible for handling application crashes and collecting diagnostic data, which is frequently targeted for process hollowing?</p>
+<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">wermgr.exe</p>
+<p class="text-slate-400 text-xs font-sans">Reasoning: Identified as the Windows Error Reporting manager located at <code class="font-mono text-cyan-400">C:\Windows\System32\wermgr.exe</code>, heavily abused by malware for hiding network beaconing.</p>
+</div>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+<p class="text-slate-200 text-sm font-sans font-medium">2. Which executable manages the shared clipboard between local clients and remote desktop sessions and is targeted for clipboard harvesting?</p>
+<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">rdpclip.exe</p>
+<p class="text-slate-400 text-xs font-sans">Reasoning: Traced to <code class="font-mono text-cyan-400">C:\Windows\System32\rdpclip.exe</code>, which runs during active RDP sessions and is vulnerable to memory dumping.</p>
+</div>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+<p class="text-slate-200 text-sm font-sans font-medium">3. Which Windows utility responsible for licensing activation is known to auto-elevate privileges and can be abused via registry hijacking for UAC bypass?</p>
+<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">slui.exe</p>
+<p class="text-slate-400 text-xs font-sans">Reasoning: <code class="font-mono text-cyan-400">slui.exe</code> auto-elevates privileges, making it a high-value target when attackers hijack registry command strings.</p>
+</div>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+<p class="text-slate-200 text-sm font-sans font-medium">4. What is the name of the executable representing the Windows Update AutoUpdate Client (with an 'L')?</p>
+<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">wuauclt.exe</p>
+<p class="text-slate-400 text-xs font-sans">Reasoning: Verified as the legitimate client responsible for checking and downloading updates from Microsoft infrastructure.</p>
+</div>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+<p class="text-slate-200 text-sm font-sans font-medium">5. Which legitimate compiler-associated binary is considered suspicious if executed from temporary folders like AppData?</p>
+<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">cvtres.exe</p>
+<p class="text-slate-400 text-xs font-sans">Reasoning: <code class="font-mono text-cyan-400">cvtres.exe</code> running out of <code class="font-mono text-cyan-400">AppData\Local\Temp</code> indicates potential LOLBAS abuse or payload compilation.</p>
+</div>
+<h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Key Takeaways &amp; Security Insights</h2>
+<ul class="space-y-4 text-sm text-slate-300 font-sans my-4">
+<li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Monitor Process Ancestry:</strong> Always inspect parent-child process relationships for trusted system binaries to catch unauthorized execution origins.</div></li>
+<li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Watch for Auto-Elevation Abuse:</strong> Audit registry keys associated with binaries that auto-elevate privileges to prevent stealthy UAC bypass techniques.</div></li>
+<li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Behavioral Evasion Detection:</strong> Look for anomalies such as unexpected outbound connections from error-reporting processes that may signify process hollowing.</div></li>
+</ul>
+</div>
+        </article>
+    </main>
+</body>
+</html>

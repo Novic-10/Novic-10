@@ -7,6 +7,8 @@ import hashlib
 import json
 import base64
 import mimetypes
+from urllib.parse import unquote
+from bs4 import BeautifulSoup
 import argparse
 from pathlib import Path
 from dotenv import load_dotenv
@@ -60,6 +62,35 @@ WRITEUPS_DIR = Path(args.writeups)
 DRAFT_IMAGES = DRAFTS_DIR / "images"
 WRITEUP_IMAGES = WRITEUPS_DIR / "images"
 
+def inline_images(html: str, images_dir: Path) -> str:
+    soup = BeautifulSoup(html, "html.parser")
+    if not images_dir.exists():
+        print(f"[!] Images directory not found: {images_dir}")
+        return html
+
+    available = {p.name.lower(): p for p in images_dir.iterdir() if p.is_file()}
+
+    for img in soup.find_all("img"):
+        src = img.get("src", "").strip()
+        if not src or src.startswith("data:") or src.startswith("http"):
+            continue
+
+        raw_name = unquote(Path(src).name)
+        match = available.get(raw_name.lower())
+
+        if not match:
+            print(f"[!] MISSING IMAGE: '{raw_name}' (from src='{src}') not found in {images_dir}")
+            continue
+
+        mime, _ = mimetypes.guess_type(match.name)
+        mime = mime or "image/png"
+        b64 = base64.b64encode(match.read_bytes()).decode("ascii")
+        img["src"] = f"data:{mime};base64,{b64}"
+        print(f"  [+] Inlined image: {match.name}")
+
+    return str(soup)
+
+# Standard Template for Unlocked (Retired) Writeups
 # Standard Template for Unlocked (Retired) Writeups
 UNLOCKED_HTML_TEMPLATE = """<!DOCTYPE html>
 <html lang="en">
@@ -74,14 +105,19 @@ UNLOCKED_HTML_TEMPLATE = """<!DOCTYPE html>
     <meta name="ctf-category" content="{category}">
     <meta name="ctf-description" content="{description}">
     <meta name="ctf-tags" content="{tags}">
+    <meta name="ctf-tools" content="{tools}">
+    <meta name="ctf-proof" content="{proof}">
+    <meta name="ctf-mitre" content="{mitre}">
+    <meta name="ctf-date" content="{date}">
+    
     <title>{title}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950">
     <main class="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
-        <a href="../index.html#writeups" class="inline-flex items-center gap-2 text-slate-400 hover:text-cyan-400 text-sm font-mono mb-8 transition-colors">
-            <i class="fa-solid fa-arrow-left text-xs"></i> Back to Portfolio
+        <a href="../writeups.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-cyan-400 text-sm font-mono mb-8 transition-colors">
+            <i class="fa-solid fa-arrow-left text-xs"></i> Back to Writeup Dashboard
         </a>
         <article class="prose prose-invert max-w-none space-y-6">
             {content}
@@ -105,6 +141,7 @@ LOCKED_HTML_TEMPLATE = """<!DOCTYPE html>
     <meta name="ctf-category" content="{category}">
     <meta name="ctf-description" content="{description}">
     <meta name="ctf-tags" content="{tags}">
+    <meta name="ctf-tools" content="{tools}">
     <title>{title}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
@@ -115,7 +152,7 @@ LOCKED_HTML_TEMPLATE = """<!DOCTYPE html>
     <!-- Encrypted Content Container (Hidden by default) -->
     <div id="decrypted-wrapper" class="hidden w-full max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
         <a href="../index.html#writeups" class="inline-flex items-center gap-2 text-slate-400 hover:text-cyan-400 text-sm font-mono mb-8 transition-colors">
-            <i class="fa-solid fa-arrow-left text-xs"></i> Back to Portfolio
+            <i class="fa-solid fa-arrow-left text-xs"></i> Back to Writeup Dashboard
         </a>
         <article id="decrypted-content" class="prose prose-invert max-w-none space-y-6">
         </article>
@@ -208,7 +245,7 @@ At the very top of the input Markdown, parse `Key = Value` header lines (case-in
 - `{CATEGORY}` <- `Category` (e.g., "Security Operations")
 - `{TAGS}` <- `Tags` (e.g., "#ELK", split by spaces/commas if multiple)
 - `{STATUS}` <- `Status` (e.g., "Retired")
-- `{PROOF_OF_COMPLETION_URL}` <- `Proof of Completion` (exact URL from the `Proof of Completion` header line; if absent or blank, use `"#"` so the button still renders beside Back to Portfolio)
+- `{PROOF_OF_COMPLETION_URL}` <- `Proof of Completion` (exact URL from the `Proof of Completion` header line; if absent or blank, use `"#"` so the button still renders beside Back to Writeup Dashboard)
 - `{TOOLS}` <- `Tools` header if present (split by commas or spaces); otherwise extract the primary investigation/forensic/security tools mentioned in the notes.
 - `{MITRE_TECHNIQUES}` <- `MITRE_Techniques` / `MITRE Techniques` header if present (split by commas or spaces); otherwise extract MITRE ATT&CK technique IDs (e.g., `T1059.001`, `T1547.001`) from the MITRE table/notes. Ensure there are at least 5 combined Tool + MITRE Technique pills whenever possible.
 Do NOT expose `Password` or sensitive credentials unless explicitly required by a Q&A item.
@@ -228,12 +265,15 @@ REQUIRED INKSEC HEADER STRUCTURE (Top of Writeup):
 - Use strictly the literal title provided in the Raw Notes header without altering, expanding, or appending colon subtitles (e.g., use "Deep Freeze", NOT "DeepFreeze: S3 Data Exfiltration Analysis").
 3. Metadata Pill Badges (Single Line):
 - Wrap in `<div class="flex flex-wrap gap-2 mb-6 font-mono text-xs font-semibold uppercase">`
-- Platform Badge: `<span class="bg-cyan-950/80 text-cyan-400 border border-cyan-800/80 px-3 py-1 rounded">BLUE TEAM LABS ONLINE</span>`
-- Metadata Badges: `<span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">{Difficulty}</span>`, `<span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">{Category}</span>`, etc.
+- Platform Badge: `<span class="bg-cyan-950/80 text-cyan-400 border border-cyan-800/80 px-3 py-1 rounded">{PLATFORM}</span>`
+- Metadata Badges: `<span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">{DIFFICULTY}</span>`, `<span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">{CATEGORY}</span>`
+- Tag / Hashtag Badges: For every item in `{TAGS}` (from the `Tags` header line, splitting on spaces/commas and stripping leading `#`), emit a separate pill badge right after `{CATEGORY}`:
+  `<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#{Tag}</span>`
+  (Do NOT omit, merge, or summarize tags—output one `<span>` per hashtag.)
 4. Action Buttons (Pill Bar):
 - Wrap in `<div class="flex flex-wrap items-center gap-3 my-6 font-mono text-xs">`
 - Back Button:
-`<a href="../index.html#writeups" class="inline-flex items-center gap-2 bg-[#092b38] border border-cyan-800 text-cyan-400 hover:bg-cyan-900/50 px-4 py-2 rounded-lg transition-all"><i class="fa-solid fa-arrow-left text-xs"></i> BACK TO PORTFOLIO</a>`
+`<a href="../writeups.html" class="inline-flex items-center gap-2 bg-[#092b38] border border-cyan-800 text-cyan-400 hover:bg-cyan-900/50 px-4 py-2 rounded-lg transition-all"><i class="fa-solid fa-arrow-left text-xs"></i> Back to Writeup Dashboard</a>`
 - Proof of Completion Button (populate `{PROOF_OF_COMPLETION_URL}` from the `Proof of Completion` header key in `original.md`):
 `<a href="{PROOF_OF_COMPLETION_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-pink-500/40 text-pink-400 hover:bg-pink-500/10 px-3.5 py-1.5 rounded transition-all font-mono text-xs font-semibold uppercase">PROOF OF COMPLETION <i class="fas fa-arrow-right"></i></a>`
 DOCUMENT SECTIONS & EXACT HTML COMPONENT LAYOUT (IN THIS EXACT ORDER):
@@ -343,16 +383,18 @@ def parse_frontmatter_metadata(draft_path, filename):
     header_text = "\n".join(header_lines)
     content_text = "\n".join(body_lines) if body_lines else raw_text
 
-    # Default metadata dictionary
+ # Default metadata dictionary
     meta = {
         "title": filename.replace("-", " ").title(),
         "platform": "CTF",
         "difficulty": "Medium",
         "category": "General",
         "tags": "",
+        "tools": "",
         "status": "Active",
         "password": "",
         "proof": "",
+        "date": "",
         "description": ""
     }
 
@@ -373,16 +415,25 @@ def parse_frontmatter_metadata(draft_path, filename):
         except Exception:
             parsed_meta = {}
 
-    # 3. Fallback to key-value regex matching on the header section if frontmatter yielded nothing
+# 3. Fallback to key-value regex matching on the header section if frontmatter yielded nothing
     if not parsed_meta:
         kv_pattern = re.compile(
-            r"^(Title|Platform|Difficulty|Category|Tags|Status|Password|Proof|Description)\s*[:=]\s*(.+)$",
+            r"^(Title|Platform|Difficulty|Category|Tags|Tools?|Status|Password|Proof(?:\s+of\s+Completion)?|Date(?:\s+Completed)?|Description)\s*[:=]\s*(.+)$",
             re.IGNORECASE | re.MULTILINE
         )
         for match in kv_pattern.finditer(header_text):
             k = match.group(1).lower()
+            if k == "tool":
+                k = "tools"
+            elif k.startswith("proof"):
+                k = "proof"
+            elif k.startswith("date"):
+                k = "date"
             v = sanitize_val(match.group(2))
             parsed_meta[k] = v
+
+    if "tool" in parsed_meta and "tools" not in parsed_meta:
+        parsed_meta["tools"] = parsed_meta["tool"]
 
     # Merge parsed values into metadata dict
     for k, v in parsed_meta.items():
@@ -408,11 +459,13 @@ def parse_frontmatter_metadata(draft_path, filename):
     else:
         print(f"🔓 [Retired Lab] '{filename}' is set to Retired (No Lock Required).")
 
-    meta["pass_hash"] = pass_hash
-    meta["password"] = raw_password if meta["status"] == "Active" else ""
+    meta["pass_hash"] = ""
+    meta["password"] = ""
     meta["content"] = content_text
 
+    
     return meta
+    
     with open(draft_path, "r", encoding="utf-8") as f:
         raw_text = f.read().replace("\r\n", "\n")
 
@@ -458,9 +511,9 @@ def parse_frontmatter_metadata(draft_path, filename):
     else:
         print(f"🔓 [Retired Lab] '{filename}' is set to Retired (No Lock Required).")
 
-    meta["pass_hash"] = pass_hash
-    meta["password"] = raw_password if meta["status"] == "Active" else ""
-    meta["content"] = raw_text
+    # meta["pass_hash"] = pass_hash
+    # meta["password"] = raw_password if meta["status"] == "Active" else ""
+    # meta["content"] = raw_text
 
     return meta
     with open(draft_path, "r", encoding="utf-8") as f:
@@ -630,41 +683,38 @@ def process_drafts():
         )
 
         # Inline local screenshots as Base64 Data URIs BEFORE encryption
-        raw_html_body = inline_local_images(raw_html_body, draft_path)
+        raw_html_body = inline_images(raw_html_body, DRAFT_IMAGES)
 
-        if meta["status"] == "Active":
-            # Encrypt HTML body using AES-256
-            ciphertext_json = encrypt_html_content(raw_html_body, meta["password"])
-            full_html = LOCKED_HTML_TEMPLATE.format(
-                title=meta["title"],
-                status=meta["status"],
-                pass_hash=meta["pass_hash"],
-                platform=meta["platform"],
-                difficulty=meta["difficulty"],
-                category=meta["category"],
-                description=meta["description"],
-                tags=meta["tags"],
-                ciphertext_json=ciphertext_json
-            )
-        else:
-            # Render cleartext HTML body for retired writeups
-            full_html = UNLOCKED_HTML_TEMPLATE.format(
-                title=meta["title"],
-                status=meta["status"],
-                pass_hash=meta["pass_hash"],
-                platform=meta["platform"],
-                difficulty=meta["difficulty"],
-                category=meta["category"],
-                description=meta["description"],
-                tags=meta["tags"],
-                content=raw_html_body
-            )
+        # Extract up to 5 unique MITRE ATT&CK IDs before encryption
+        mitre_ids = sorted(set(re.findall(r"\b(T1\d{3}(?:\.\d{3})?)\b", raw_html_body)))[:5]
+        mitre_str = ", ".join(mitre_ids)
+
+        # Always output unencrypted HTML so build_index.py can index MITRE IDs & tools.
+        # Run scripts/encrypt_writeups.py afterward to lock Active writeups.
+        full_html = UNLOCKED_HTML_TEMPLATE.format(
+            title=meta["title"],
+            status=meta["status"],
+            pass_hash=meta["pass_hash"],
+            platform=meta["platform"],
+            difficulty=meta["difficulty"],
+            category=meta["category"],
+            description=meta["description"],
+            tags=meta["tags"],
+            tools=meta["tools"],
+            proof=meta["proof"],
+            mitre=mitre_str,
+            date=meta.get("date", ""),
+            
+            content=raw_html_body
+        )
+
 
         with open(output_path, "w", encoding="utf-8") as f:
             f.write(full_html)
 
-        status_tag = "🔒 [AES-256 Encrypted]" if meta["status"] == "Active" else "🔓 [Cleartext Unlocked]"
+        status_tag = "🔒 [Pending Encryption]" if meta["status"] == "Active" else "🔓 [Cleartext Unlocked]"
         print(f"[✔] Successfully generated {output_path} {status_tag}")
+    
 
 if __name__ == "__main__":
     process_drafts()
