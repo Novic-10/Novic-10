@@ -23,7 +23,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-3 font-bold text-lg tracking-tight text-white">
         <span class="px-2 py-1 rounded bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-mono text-sm">&lt;/&gt;</span>
-        Novic<span class="text-cyan-400">.10</span>
+        <span>Novic<span class="text-cyan-400">.10</span></span>
       </a>
       <nav class="hidden md:flex items-center gap-6 text-sm text-slate-400">
         <a href="index.html" class="hover:text-white transition">Portfolio</a>
@@ -58,7 +58,7 @@
       <div class="font-mono text-xs space-y-1.5 text-right border-t md:border-t-0 md:border-l border-slate-800 pt-4 md:pt-0 md:pl-6 min-w-[210px]">
         <div class="flex justify-between gap-4"><span class="text-slate-500">LATEST</span><span id="meta-latest" class="text-cyan-400 truncate max-w-[140px]">—</span></div>
         <div class="flex justify-between gap-4"><span class="text-slate-500">UPDATED</span><span id="meta-updated" class="text-slate-200">—</span></div>
-        <div class="flex justify-between gap-4"><span class="text-slate-500">TOP_DOMAIN</span><span id="meta-domain" class="text-slate-200">—</span></div>
+
         <div class="flex justify-between gap-4"><span class="text-slate-500">OPERATOR</span><span class="text-white">Oliver Hersee</span></div>
       </div>
     </section>
@@ -205,7 +205,7 @@
       if (items[0]) {
         document.getElementById("meta-latest").textContent = items[0].title;
         document.getElementById("meta-updated").textContent = items[0].date || "—";
-        document.getElementById("meta-domain").textContent = items[0].category || "—";
+        
       }
     }
 

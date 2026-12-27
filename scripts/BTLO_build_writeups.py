@@ -62,6 +62,7 @@ WRITEUPS_DIR = Path(args.writeups)
 DRAFT_IMAGES = DRAFTS_DIR / "images"
 WRITEUP_IMAGES = WRITEUPS_DIR / "images"
 
+
 def inline_images(html: str, images_dir: Path) -> str:
     soup = BeautifulSoup(html, "html.parser")
     if not images_dir.exists():
