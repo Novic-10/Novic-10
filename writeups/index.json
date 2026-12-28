@@ -1,5 +1,29 @@
 [
   {
+    "title": "AndroidBreach",
+    "file": "writeups/AndroidBreach.html",
+    "proof_url": "https://cyberdefenders.org/blueteam-ctf-challenges/achievements/Novic10/androidbreach/",
+    "platform": "CyberDefenders",
+    "platform_short": "CD",
+    "status": "Retired",
+    "difficulty": "Medium",
+    "category": "Digital Forensics, Reverse Engineering",
+    "date": "2026-12-28",
+    "tools": [
+      "ALEAPP",
+      "Cyberchef",
+      "JADX",
+      "AESDecrypt",
+      "SMTP-exfil",
+      "Keylogger"
+    ],
+    "mitre": [
+      "T1041",
+      "T1406",
+      "T1476"
+    ]
+  },
+  {
     "title": "RetailBreach Lab",
     "file": "writeups/RetailBreach Lab.html",
     "proof_url": "https://cyberdefenders.org/blueteam-ctf-challenges/achievements/Novic10/retailbreach/",
@@ -151,24 +175,6 @@
     ]
   },
   {
-    "title": "Caesar Salad EP 1",
-    "file": "writeups/Caesar Salad EP 1.html",
-    "proof_url": "https://blueteamlabs.online/achievement/share/172832/156",
-    "platform": "Blue Team Labs Online",
-    "platform_short": "BTLO",
-    "status": "Retired",
-    "difficulty": "Easy",
-    "category": "Digital Forensics",
-    "date": "2026-12-23",
-    "tools": [
-      "Cyberchef",
-      "LinuxCLI"
-    ],
-    "mitre": [
-      "T1001.001"
-    ]
-  },
-  {
     "title": "Countdown",
     "file": "writeups/Countdown.html",
     "proof_url": "https://blueteamlabs.online/achievement/share/172832/1",
@@ -246,14 +252,16 @@
     "tools": [
       "Zimmerman",
       "IDA",
-      "Powershell"
+      "Powershell",
+      "AESDecrypt",
+      "ProcessHollowing"
     ],
     "mitre": [
       "T1003.001",
+      "T1005",
       "T1021.001",
-      "T1036",
       "T1041",
-      "T1055"
+      "T1070.004"
     ]
   },
   {
@@ -1177,6 +1185,25 @@
       "T1190",
       "T1204.002",
       "T1505"
+    ]
+  },
+  {
+    "title": "Caesar Salad EP 1",
+    "file": "writeups/Caesar Salad EP 1.html",
+    "proof_url": "https://blueteamlabs.online/achievement/share/172832/156",
+    "platform": "Blue Team Labs Online",
+    "platform_short": "BTLO",
+    "status": "Retired",
+    "difficulty": "Easy",
+    "category": "Digital Forensics",
+    "date": "2026-08-28",
+    "tools": [
+      "Cyberchef",
+      "LinuxCLI",
+      "ROTDecrypt"
+    ],
+    "mitre": [
+      "T1001.001"
     ]
   },
   {

@@ -92,9 +92,8 @@ def inline_images(html: str, images_dir: Path) -> str:
     return str(soup)
 
 # Standard Template for Unlocked (Retired) Writeups
-# Standard Template for Unlocked (Retired) Writeups
 UNLOCKED_HTML_TEMPLATE = """<!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -110,20 +109,156 @@ UNLOCKED_HTML_TEMPLATE = """<!DOCTYPE html>
     <meta name="ctf-proof" content="{proof}">
     <meta name="ctf-mitre" content="{mitre}">
     <meta name="ctf-date" content="{date}">
-    
+
     <title>{title}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950">
-    <main class="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
-        <a href="../writeups.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-cyan-400 text-sm font-mono mb-8 transition-colors">
-            <i class="fa-solid fa-arrow-left text-xs"></i> Back to Writeup Dashboard
+
+    <!-- Top Mobile/Tablet Bar (hidden on large screens) -->
+    <div class="lg:hidden border-b border-slate-800/80 bg-slate-950/95 sticky top-0 z-40 px-4 py-3 flex items-center justify-between">
+        <a href="../writeups.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-cyan-400 text-xs font-mono">
+            <i class="fa-solid fa-arrow-left"></i> Dashboard
         </a>
-        <article class="prose prose-invert max-w-none space-y-6">
-            {content}
-        </article>
-    </main>
+        <span class="font-mono text-xs text-slate-500 truncate max-w-[60%]">{title}</span>
+    </div>
+
+    <div class="max-w-[1400px] mx-auto px-4 py-8 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)_240px] gap-8 items-start">
+
+        <!-- LEFT STICKY SIDEBAR: Profile & Navigation -->
+        <aside class="hidden lg:flex flex-col gap-5 sticky top-8">
+            <div class="bg-[#0B1120] border border-slate-800/80 rounded-2xl p-5 text-center shadow-xl">
+                <img src="../Assets/IMG/Mug_enhanced_smol.jpeg" alt="Oliver Hersee"
+                     class="w-24 h-24 rounded-full mx-auto object-cover border-2 border-cyan-800/70 mb-3 shadow-md"
+                     onerror="this.style.display='none'">
+                <h2 class="text-base font-bold text-slate-100">Oliver Hersee</h2>
+                <p class="font-mono text-xs text-cyan-400">SOC Analyst &amp; DFIR</p>
+            </div>
+
+            <nav class="bg-[#0B1120] border border-slate-800/80 rounded-2xl p-3 space-y-1 font-mono text-xs shadow-xl">
+                <a href="../writeups.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-arrow-left w-4 text-center"></i> Writeup Dashboard
+                </a>
+                <a href="../index.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-house w-4 text-center"></i> Portfolio Home
+                </a>
+                <a href="../index.html#certifications" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-certificate w-4 text-center"></i> Certifications
+                </a>
+                <hr class="border-slate-800/80 my-2">
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-brands fa-linkedin w-4 text-center"></i> LinkedIn
+                </a>
+                <a href="https://blueteamlabs.online/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-shield-halved w-4 text-center"></i> Blue Team Labs Online
+                </a>
+                <button type="button" onclick="window.scrollTo({{top: 0, behavior: 'smooth'}})" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-arrow-up w-4 text-center"></i> Back to Top
+                </button>
+            </nav>
+        </aside>
+
+        <!-- CENTER COLUMN: Main Writeup Content -->
+        <main class="min-w-0">
+            <article class="prose prose-invert max-w-none space-y-6">
+                {content}
+            </article>
+        </main>
+
+        <!-- RIGHT STICKY SIDEBAR: Progress Bar & Section Jump Links -->
+        <aside class="hidden lg:block sticky top-8">
+            <div class="bg-[#0B1120] border border-slate-800/80 rounded-2xl p-4 shadow-xl">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-slate-400">Progress</span>
+                    <span id="read-progress-pct" class="font-mono text-[10px] text-emerald-400">0%</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mb-4">
+                    <div id="read-progress-bar" class="h-full bg-emerald-400 transition-all duration-150" style="width: 0%"></div>
+                </div>
+                <p class="font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-2">On This Page</p>
+                <ul id="toc-list" class="space-y-1 max-h-[65vh] overflow-y-auto pr-1 text-xs font-mono"></ul>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Full-Res Screenshot Lightbox Modal -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-4" onclick="closeLightbox()">
+        <p id="lightbox-caption" class="font-mono text-xs text-slate-300 mb-3"></p>
+        <img id="lightbox-img" src="" alt="" class="max-w-[95vw] max-h-[88vh] object-contain rounded border border-slate-700 shadow-2xl" onclick="event.stopPropagation()" />
+        <button type="button" class="mt-4 font-mono text-xs text-slate-400 hover:text-white border border-slate-700 px-4 py-1.5 rounded" onclick="closeLightbox()">Close (Esc)</button>
+    </div>
+
+    <script>
+        // Lightbox
+        function openLightbox(src, caption) {{
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = caption;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }}
+        function closeLightbox() {{
+            document.getElementById('lightbox-modal').classList.add('hidden');
+            document.getElementById('lightbox-img').src = '';
+        }}
+        document.addEventListener('keydown', (e) => {{ if (e.key === 'Escape') closeLightbox(); }});
+
+        // Auto-build Scroll-Spy TOC (H2 sections + Q&A cards)
+        document.addEventListener('DOMContentLoaded', () => {{
+            const article = document.querySelector('article');
+            const tocList = document.getElementById('toc-list');
+            const progressBar = document.getElementById('read-progress-bar');
+            const progressPct = document.getElementById('read-progress-pct');
+            if (!article || !tocList) return;
+
+            const targets = [];
+            let secIdx = 0;
+
+            article.querySelectorAll('h2, div.rounded-xl > p.font-medium').forEach((el) => {{
+                const text = el.textContent.trim();
+                if (!text) return;
+                const isQuestion = el.tagName === 'P';
+                const id = el.id || `section-${{secIdx++}}`;
+                el.id = id;
+                el.classList.add('scroll-mt-8');
+
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = `#${{id}}`;
+                a.dataset.targetId = id;
+                a.className = isQuestion
+                    ? 'block py-1 pl-4 pr-2 rounded text-[11px] text-slate-500 hover:text-cyan-400 hover:bg-slate-800/40 truncate transition-colors border-l border-slate-800'
+                    : 'block py-1.5 px-2 rounded text-slate-300 hover:text-cyan-400 hover:bg-slate-800/40 truncate transition-colors font-semibold';
+                a.textContent = isQuestion ? text.slice(0, 32) + (text.length > 32 ? '…' : '') : text;
+                a.title = text;
+                li.appendChild(a);
+                tocList.appendChild(li);
+                targets.push({{ el, link: a }});
+            }});
+
+            function updateProgress() {{
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 100;
+                progressBar.style.width = `${{pct}}%`;
+                progressPct.textContent = `${{pct}}%`;
+
+                let active = targets[0];
+                for (const item of targets) {{
+                    if (item.el.getBoundingClientRect().top <= 140) active = item;
+                }}
+                targets.forEach((item) => {{
+                    item.link.classList.remove('text-emerald-400', 'bg-emerald-950/30', 'border-emerald-400');
+                }});
+                if (active) {{
+                    active.link.classList.add('text-emerald-400', 'bg-emerald-950/30', 'border-emerald-400');
+                }}
+            }}
+
+            window.addEventListener('scroll', updateProgress, {{ passive: true }});
+            updateProgress();
+        }});
+    </script>
 </body>
 </html>
 """
@@ -307,8 +442,9 @@ DOCUMENT SECTIONS & EXACT HTML COMPONENT LAYOUT (IN THIS EXACT ORDER):
 - Inside Question Card Structure:
   a) Question Text: `<p class="text-slate-200 text-sm font-sans font-medium">1. What was the username...?</p>`
   b) Extracted Answer: `<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Answer_Value_Here</p>`
-  c) Reasoning: `<p class="text-slate-400 text-xs font-sans">Reasoning: Filtered for <code class="font-mono text-cyan-400">dev_harry</code> ARN...</p>`
-  d) Embedded Images inside Q&A (if present):
+  c) What Didn't Work / Mistakes & Rabbit Holes: (If present in the draft) Preserve wrong filters, false leads, typos, or discarded hypotheses inside `<div class="bg-rose-950/20 border border-rose-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-rose-400 font-mono uppercase">What Didn't Work:</strong> ...</div>`. Do NOT sanitize or omit mistakes.
+  d) What Worked (Investigation Workflow): Step-by-step commands, filters, and reasoning inside `<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> ...</div>`.
+  e) Embedded Images inside Q&A (if present): Do NOT omit image tags; emit the `<figure>` tag as usual—the build script will convert it into a full-resolution lightbox button.
 <figure class="mt-4">
 <img src="images/{filename}" alt="{alt text}" class="rounded-lg border border-slate-700/80 w-full shadow-md" />
 <figcaption class="text-xs text-center text-slate-500 mt-2 font-mono">{alt text}</figcaption>
@@ -384,7 +520,7 @@ def parse_frontmatter_metadata(draft_path, filename):
     header_text = "\n".join(header_lines)
     content_text = "\n".join(body_lines) if body_lines else raw_text
 
- # Default metadata dictionary
+    # Default metadata dictionary
     meta = {
         "title": filename.replace("-", " ").title(),
         "platform": "CTF",
@@ -416,7 +552,7 @@ def parse_frontmatter_metadata(draft_path, filename):
         except Exception:
             parsed_meta = {}
 
-# 3. Fallback to key-value regex matching on the header section if frontmatter yielded nothing
+    # 3. Fallback to key-value regex matching on the header section if frontmatter yielded nothing
     if not parsed_meta:
         kv_pattern = re.compile(
             r"^(Title|Platform|Difficulty|Category|Tags|Tools?|Status|Password|Proof(?:\s+of\s+Completion)?|Date(?:\s+Completed)?|Description)\s*[:=]\s*(.+)$",
@@ -436,10 +572,17 @@ def parse_frontmatter_metadata(draft_path, filename):
     if "tool" in parsed_meta and "tools" not in parsed_meta:
         parsed_meta["tools"] = parsed_meta["tool"]
 
-    # Merge parsed values into metadata dict
+    # Normalize YAML key aliases before merging
+    key_aliases = {
+        "proof of completion": "proof",
+        "proof_of_completion": "proof",
+        "tool": "tools",
+        "date completed": "date",
+    }
     for k, v in parsed_meta.items():
-        if k in meta and v:
-            meta[k] = v
+        norm_k = key_aliases.get(k, k)
+        if norm_k in meta and v:
+            meta[norm_k] = v
 
     # Standardize status casing
     meta["status"] = meta["status"].capitalize()
@@ -463,124 +606,12 @@ def parse_frontmatter_metadata(draft_path, filename):
     meta["pass_hash"] = ""
     meta["password"] = ""
     meta["content"] = content_text
-
-    
-    return meta
-    
-    with open(draft_path, "r", encoding="utf-8") as f:
-        raw_text = f.read().replace("\r\n", "\n")
-
-    # Dictionary defaults
-    meta = {
-        "title": filename.replace("-", " ").title(),
-        "platform": "CTF",
-        "difficulty": "Medium",
-        "category": "General",
-        "tags": "",
-        "status": "Active",
-        "password": "",
-        "proof": "",
-        "description": ""
-    }
-
-    # Match lines formatted as Key = Value or Key: Value
-    key_val_pattern = re.compile(r"^(Title|Platform|Difficulty|Category|Tags|Status|Password|Proof|Description)\s*[:=]\s*(.+)$", re.IGNORECASE | re.MULTILINE)
-    
-    for match in key_val_pattern.finditer(raw_text):
-        key = match.group(1).lower()
-        val = match.group(2).strip()
-        meta[key] = val
-
-    # Clean and derive parameters
-    meta["title"] = meta["title"].strip()
-    meta["status"] = meta["status"].strip().capitalize()
-    
-    raw_password = meta["password"].strip()
-    pass_hash = ""
-    
-    if meta["status"] == "Active":
-        if len(raw_password) < 5:
-            raise ValueError(
-                f"[-] Security Rule Error in '{draft_path}': Active CTF writeups MUST have at least 5 characters. "
-                f"Parsed Password: '{raw_password}' ({len(raw_password)} chars)."
-            )
-        pass_hash = hash_password(raw_password)
-        print(f"🔒 [AES-256 Encrypted] Lock Enforced for '{filename}':")
-        print(f"   ├─ Title             : {meta['title']}")
-        print(f"   ├─ Cleartext Password : {raw_password}")
-        print(f"   └─ SHA-256 Hash      : {pass_hash}")
-    else:
-        print(f"🔓 [Retired Lab] '{filename}' is set to Retired (No Lock Required).")
-
-    # meta["pass_hash"] = pass_hash
-    # meta["password"] = raw_password if meta["status"] == "Active" else ""
-    # meta["content"] = raw_text
+    if not meta["proof"]:
+        m = re.search(r"Proof(?:\s+of\s+Completion)?\s*[:=]\s*\[?(https?://[^\s\])]+)", raw_text, re.IGNORECASE)
+        if m:
+            meta["proof"] = m.group(1).strip()
 
     return meta
-    with open(draft_path, "r", encoding="utf-8") as f:
-        raw_text = f.read().replace("\r\n", "\n")
-
-    post = frontmatter.loads(raw_text)
-    
-    title = str(post.get("Title", filename.replace("-", " ").title())).strip()
-    
-    # Extract 'Status' strictly while handling both YAML strings and Obsidian lists
-    raw_status = post.get("Status")
-    if isinstance(raw_status, list) and len(raw_status) > 0:
-        status_str = str(raw_status[0]).strip()
-    elif isinstance(raw_status, str):
-        status_str = raw_status.strip()
-    else:
-        status_str = "Active"
-
-    status = status_str.capitalize()
-    
-    raw_password = str(post.get("Password") or "").strip()
-    
-    # Helper for handling other potential Obsidian YAML lists (Platform, Category, Difficulty)
-    def extract_single_val(key, default):
-        val = post.get(key, default)
-        if isinstance(val, list) and len(val) > 0:
-            return str(val[0]).strip()
-        return str(val).strip() if val else default
-
-    platform = extract_single_val("Platform", "CTF")
-    difficulty = extract_single_val("Difficulty", "Medium")
-    category = extract_single_val("Category", "General")
-    description = str(post.get("Description", "")).strip()
-    
-    tags_list = post.get("Tags", [])
-    if isinstance(tags_list, list):
-        tags = ",".join(str(t) for t in tags_list)
-    else:
-        tags = str(tags_list).strip()
-
-    pass_hash = ""
-    if status == "Active":
-        if len(raw_password) < 5:
-            raise ValueError(
-                f"[-] Security Rule Error in '{draft_path}': Active CTF writeups MUST have at least 5 characters. "
-                f"Parsed Password: '{raw_password}' ({len(raw_password)} chars)."
-            )
-        pass_hash = hash_password(raw_password)
-        print(f"🔒 [AES-256 Encrypted] Lock Enforced for '{filename}':")
-        print(f"   ├─ Cleartext Password : {raw_password}")
-        print(f"   └─ SHA-256 Hash      : {pass_hash}")
-    else:
-        print(f"🔓 [Retired Lab] '{filename}' is set to Retired (No Lock Required).")
-
-    return {
-        "title": title,
-        "status": status,
-        "password": raw_password if status == "Active" else "",
-        "pass_hash": pass_hash,
-        "platform": platform,
-        "difficulty": difficulty,
-        "category": category,
-        "description": description,
-        "tags": tags,
-        "content": post.content
-    }
 
 def inline_local_images(html_content: str, draft_path: str) -> str:
     """Reads the raw Markdown draft for image tags, ensures they exist in HTML, and embeds them as Base64."""
@@ -623,7 +654,7 @@ def inline_local_images(html_content: str, draft_path: str) -> str:
         return full_tag.replace(src_path, f"data:{mime_type};base64,{b64_data}")
 
     return re.sub(r'<img[^>]+src=["\']([^"\']+)["\'][^>]*>', replace_with_base64, html_content)
-    
+
 def clean_gemini_output(raw_text):
     cleaned = re.sub(r"^```html\s*", "", raw_text, flags=re.MULTILINE)
     cleaned = re.sub(r"^```\s*$", "", cleaned, flags=re.MULTILINE)
@@ -655,10 +686,14 @@ def process_drafts():
     for draft_path in draft_files:
         filename = Path(draft_path).stem
         output_path = WRITEUPS_DIR / f"{filename}.html"
-        
+
         print(f"\nProcessing draft: {Path(draft_path).name} ...")
         meta = parse_frontmatter_metadata(draft_path, filename)
-        
+
+        platform = str(meta.get("platform", "")).strip()
+        if platform.lower() not in ("blue team labs online", "btlo"):
+            print(f"[SKIP] {Path(draft_path).name} (platform='{platform}' is not Blue Team Labs Online)")
+            continue
         if DRY_RUN:
             print(f"[DRY-RUN] Target output: {output_path}\n")
             continue
@@ -671,17 +706,37 @@ def process_drafts():
                 temperature=0.2,
             ),
         )
-        
+
         raw_html_body = clean_gemini_output(response.text)
 
-        # Overwrite whatever H1 title Gemini generates with the exact Title metadata
-        raw_html_body = re.sub(
-            r'<h1[^>]*>.*?</h1>',
-            f'<h1 class="text-4xl sm:text-5xl font-bold text-slate-100 tracking-tight mb-4">{meta["title"]}</h1>',
-            raw_html_body,
-            count=1,
-            flags=re.DOTALL
+        # Build deterministic header directly from metadata
+        tag_items = [t.strip().lstrip("#") for t in re.split(r"[\s,]+", meta["tags"]) if t.strip()]
+        tags_html = "".join(
+            f'<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#{t}</span>'
+            for t in tag_items
         )
+        proof_url = meta["proof"] if meta["proof"] else "#"
+
+        header_html = f"""
+        <p class="font-mono text-xs text-slate-500 uppercase tracking-widest mb-2">// {meta["platform"].upper()} · WRITEUP</p>
+        <h1 class="text-4xl sm:text-5xl font-bold text-slate-100 tracking-tight mb-4">{meta["title"]}</h1>
+        <div class="flex flex-wrap gap-2 mb-6 font-mono text-xs font-semibold uppercase">
+            <span class="bg-cyan-950/80 text-cyan-400 border border-cyan-800/80 px-3 py-1 rounded">{meta["platform"]}</span>
+            <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">{meta["difficulty"]}</span>
+            <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">{meta["category"]}</span>
+            {tags_html}
+        </div>
+        <div class="flex flex-wrap items-center gap-3 my-6 font-mono text-xs">
+            <a href="../writeups.html" class="inline-flex items-center gap-2 bg-[#092b38] border border-cyan-800 text-cyan-400 hover:bg-cyan-900/50 px-4 py-2 rounded-lg transition-all"><i class="fa-solid fa-arrow-left text-xs"></i> Back to Writeup Dashboard</a>
+            <a href="{proof_url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-pink-500/40 text-pink-400 hover:bg-pink-500/10 px-3.5 py-1.5 rounded transition-all font-mono text-xs font-semibold uppercase">PROOF OF COMPLETION <i class="fas fa-arrow-right"></i></a>
+        </div>
+        """
+
+        # Strip Gemini's generated header up to Executive Summary and prepend ours
+        if "<h2" in raw_html_body:
+            raw_html_body = header_html + raw_html_body[raw_html_body.find("<h2"):]
+        else:
+            raw_html_body = header_html + raw_html_body
 
         # Inline local screenshots as Base64 Data URIs BEFORE encryption
         raw_html_body = inline_images(raw_html_body, DRAFT_IMAGES)
@@ -705,17 +760,15 @@ def process_drafts():
             proof=meta["proof"],
             mitre=mitre_str,
             date=meta.get("date", ""),
-            
             content=raw_html_body
         )
-
 
         with open(output_path, "w", encoding="utf-8") as f:
             f.write(full_html)
 
         status_tag = "🔒 [Pending Encryption]" if meta["status"] == "Active" else "🔓 [Cleartext Unlocked]"
         print(f"[✔] Successfully generated {output_path} {status_tag}")
-    
+
 
 if __name__ == "__main__":
     process_drafts()

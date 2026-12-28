@@ -192,9 +192,35 @@
         <div class="bg-rose-400" style="width:${(hard/total)*100}%"></div>
       ` : "";
 
-      const platforms = new Set(items.map(i => i.platform_short));
-      document.getElementById("kpi-platforms-sub").textContent = `${platforms.size} platform(s)`;
-      document.getElementById("bar-platforms").innerHTML = `<div class="bg-cyan-400 w-full"></div>`;
+      const platformCounts = {};
+      items.forEach(i => {
+        const key = i.platform_short || i.platform || "OTHER";
+        platformCounts[key] = (platformCounts[key] || 0) + 1;
+      });
+
+      const platformColors = {
+        BTLO: "bg-cyan-400",
+        CD: "bg-emerald-400",
+        THM: "bg-rose-400",
+        LD: "bg-amber-400",
+        HTB: "bg-lime-400"
+      };
+      const fallbackColors = ["bg-purple-400", "bg-sky-400", "bg-orange-400", "bg-pink-400"];
+
+      const platformEntries = Object.entries(platformCounts).sort((a, b) => b[1] - a[1]);
+
+      document.getElementById("bar-platforms").innerHTML = total
+        ? platformEntries
+            .map(([plat, count], idx) => {
+              const color = platformColors[plat] || fallbackColors[idx % fallbackColors.length];
+              return `<div class="${color}" style="width:${(count / total) * 100}%" title="${plat}: ${count}"></div>`;
+            })
+            .join("")
+        : "";
+
+      document.getElementById("kpi-platforms-sub").textContent = platformEntries.length
+        ? platformEntries.map(([plat, count]) => `${count} ${plat}`).join(" · ")
+        : "0 platforms";
 
       const cats = new Set(items.map(i => i.category));
       document.getElementById("kpi-categories").textContent = cats.size;
@@ -252,7 +278,7 @@
         if (!q) return true;
         const haystack = [
           item.title, item.category, item.difficulty, item.platform,
-          item.platform_short, item.status, ...(item.tools || []), ...(item.mitre || [])
+          item.platform_short, item.status, ...(item.tools || []), ...(item.tags || []), ...(item.mitre || [])
         ].join(" ").toLowerCase();
         return haystack.includes(q);
       });
@@ -273,7 +299,7 @@
           : `<span class="px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-[11px]">● RETIRED</span>`;
 
         const chips = [
-          ...(item.tools || []).slice(0, 3).map(t => `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">${t}</span>`),
+          ...(item.tools || []).map(t => `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">${t}</span>`),
           ...(item.mitre || []).slice(0, 3).map(m => `<span class="px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 font-mono text-[11px]">${m}</span>`)
         ].join("");
 
