@@ -778,14 +778,15 @@
       "ZimmermanTools",
       "DBBrowser",
       "Cyberchef",
-      "Powershell"
+      "Powershell",
+      "ClickFix"
     ],
     "mitre": [
       "T1041",
-      "T1197",
-      "T1218",
+      "T1204.002",
       "T1546.015",
-      "T1555.003"
+      "T1555.003",
+      "T1566.001"
     ]
   },
   {
