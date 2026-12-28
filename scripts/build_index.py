@@ -83,7 +83,10 @@ def main():
     print(f"[*] Scanning {len(html_files)} HTML file(s) in {WRITEUPS_DIR}")
 
     entries = [parse_writeup(p) for p in html_files]
-    entries.sort(key=lambda x: (x.get("date", ""), x.get("title", "").lower()), reverse=True)
+    entries.sort(
+            key=lambda x: (x.get("date", ""), (REPO_ROOT / x["file"]).stat().st_mtime),
+            reverse=True
+    )
     OUTPUT_FILE.write_text(json.dumps(entries, indent=2), encoding="utf-8")
     print(f"[+] Wrote {len(entries)} entries -> {OUTPUT_FILE} (latest: {entries[0]['title'] if entries else 'none'})")
 

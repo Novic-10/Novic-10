@@ -1,5 +1,25 @@
 [
   {
+    "title": "RetailBreach Lab",
+    "file": "writeups/RetailBreach Lab.html",
+    "proof_url": "https://cyberdefenders.org/blueteam-ctf-challenges/achievements/Novic10/retailbreach/",
+    "platform": "CyberDefenders",
+    "platform_short": "CD",
+    "status": "Active",
+    "difficulty": "Easy",
+    "category": "Network Forensics",
+    "date": "2026-12-27",
+    "tools": [
+      "Wireshark"
+    ],
+    "mitre": [
+      "T1003.008",
+      "T1083",
+      "T1189",
+      "T1595"
+    ]
+  },
+  {
     "title": "XXE Infiltration Lab",
     "file": "writeups/XXE Infiltration Lab.html",
     "proof_url": "https://cyberdefenders.org/blueteam-ctf-challenges/achievements/Novic10/xxe-infiltration",
@@ -20,28 +40,6 @@
     ]
   },
   {
-    "title": "DomainNance",
-    "file": "writeups/DomainNance.html",
-    "proof_url": "https://blueteamlabs.online/achievement/share/172832/215",
-    "platform": "Blue Team Labs Online",
-    "platform_short": "BTLO",
-    "status": "Retired",
-    "difficulty": "Medium",
-    "category": "Incident Response",
-    "date": "2026-12-23",
-    "tools": [
-      "Wireshark",
-      "Splunk"
-    ],
-    "mitre": [
-      "T1003.001",
-      "T1003.006",
-      "T1059.003",
-      "T1070.004",
-      "T1083"
-    ]
-  },
-  {
     "title": "Curiosity",
     "file": "writeups/Curiosity.html",
     "proof_url": "https://blueteamlabs.online/achievement/share/172832/298",
@@ -59,45 +57,6 @@
       "T1083",
       "T1560",
       "T1564"
-    ]
-  },
-  {
-    "title": "Countdown",
-    "file": "writeups/Countdown.html",
-    "proof_url": "https://blueteamlabs.online/achievement/share/172832/1",
-    "platform": "Blue Team Labs Online",
-    "platform_short": "BTLO",
-    "status": "Retired",
-    "difficulty": "Medium",
-    "category": "Digital Forensics",
-    "date": "2026-12-23",
-    "tools": [
-      "Autopsy",
-      "ZimmermanTools",
-      "DBBrowser"
-    ],
-    "mitre": [
-      "T1070.004",
-      "T1071.001",
-      "T1566.001"
-    ]
-  },
-  {
-    "title": "Caesar Salad EP 1",
-    "file": "writeups/Caesar Salad EP 1.html",
-    "proof_url": "https://blueteamlabs.online/achievement/share/172832/156",
-    "platform": "Blue Team Labs Online",
-    "platform_short": "BTLO",
-    "status": "Retired",
-    "difficulty": "Easy",
-    "category": "Digital Forensics",
-    "date": "2026-12-23",
-    "tools": [
-      "Cyberchef",
-      "LinuxCLI"
-    ],
-    "mitre": [
-      "T1001.001"
     ]
   },
   {
@@ -125,25 +84,25 @@
     ]
   },
   {
-    "title": "Attacks",
-    "file": "writeups/Attacks.html",
-    "proof_url": "https://blueteamlabs.online/achievement/share/172832/154",
+    "title": "DomainNance",
+    "file": "writeups/DomainNance.html",
+    "proof_url": "https://blueteamlabs.online/achievement/share/172832/215",
     "platform": "Blue Team Labs Online",
     "platform_short": "BTLO",
     "status": "Retired",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "category": "Incident Response",
     "date": "2026-12-23",
     "tools": [
-      "EventViewer",
-      "MITRE"
+      "Wireshark",
+      "Splunk"
     ],
     "mitre": [
-      "T1056",
-      "T1056.001",
-      "T1078",
-      "T1110",
-      "T1136"
+      "T1003.001",
+      "T1003.006",
+      "T1059.003",
+      "T1070.004",
+      "T1083"
     ]
   },
   {
@@ -167,6 +126,67 @@
       "T1071.001",
       "T1098",
       "T1110.003"
+    ]
+  },
+  {
+    "title": "Attacks",
+    "file": "writeups/Attacks.html",
+    "proof_url": "https://blueteamlabs.online/achievement/share/172832/154",
+    "platform": "Blue Team Labs Online",
+    "platform_short": "BTLO",
+    "status": "Retired",
+    "difficulty": "Easy",
+    "category": "Incident Response",
+    "date": "2026-12-23",
+    "tools": [
+      "EventViewer",
+      "MITRE"
+    ],
+    "mitre": [
+      "T1056",
+      "T1056.001",
+      "T1078",
+      "T1110",
+      "T1136"
+    ]
+  },
+  {
+    "title": "Caesar Salad EP 1",
+    "file": "writeups/Caesar Salad EP 1.html",
+    "proof_url": "https://blueteamlabs.online/achievement/share/172832/156",
+    "platform": "Blue Team Labs Online",
+    "platform_short": "BTLO",
+    "status": "Retired",
+    "difficulty": "Easy",
+    "category": "Digital Forensics",
+    "date": "2026-12-23",
+    "tools": [
+      "Cyberchef",
+      "LinuxCLI"
+    ],
+    "mitre": [
+      "T1001.001"
+    ]
+  },
+  {
+    "title": "Countdown",
+    "file": "writeups/Countdown.html",
+    "proof_url": "https://blueteamlabs.online/achievement/share/172832/1",
+    "platform": "Blue Team Labs Online",
+    "platform_short": "BTLO",
+    "status": "Retired",
+    "difficulty": "Medium",
+    "category": "Digital Forensics",
+    "date": "2026-12-23",
+    "tools": [
+      "Autopsy",
+      "ZimmermanTools",
+      "DBBrowser"
+    ],
+    "mitre": [
+      "T1070.004",
+      "T1071.001",
+      "T1566.001"
     ]
   },
   {
@@ -324,29 +344,6 @@
     ]
   },
   {
-    "title": "Pathfinders mark",
-    "file": "writeups/Pathfinders Mark.html",
-    "proof_url": "https://blueteamlabs.online/achievement/share/172832/286",
-    "platform": "Blue Team Labs Online",
-    "platform_short": "BTLO",
-    "status": "Retired",
-    "difficulty": "Medium",
-    "category": "Incident Response",
-    "date": "2026-12-06",
-    "tools": [
-      "ELK",
-      "Zimmerman",
-      "EventViewer"
-    ],
-    "mitre": [
-      "T1047",
-      "T1053.005",
-      "T1055",
-      "T1071.001",
-      "T1098.007"
-    ]
-  },
-  {
     "title": "Invoice",
     "file": "writeups/Invoice.html",
     "proof_url": "https://blueteamlabs.online/achievement/share/172832/10",
@@ -368,6 +365,29 @@
       "T1059.001",
       "T1105",
       "T1566.001"
+    ]
+  },
+  {
+    "title": "Pathfinders mark",
+    "file": "writeups/Pathfinders Mark.html",
+    "proof_url": "https://blueteamlabs.online/achievement/share/172832/286",
+    "platform": "Blue Team Labs Online",
+    "platform_short": "BTLO",
+    "status": "Retired",
+    "difficulty": "Medium",
+    "category": "Incident Response",
+    "date": "2026-12-06",
+    "tools": [
+      "ELK",
+      "Zimmerman",
+      "EventViewer"
+    ],
+    "mitre": [
+      "T1047",
+      "T1053.005",
+      "T1055",
+      "T1071.001",
+      "T1098.007"
     ]
   },
   {
@@ -413,26 +433,6 @@
     ]
   },
   {
-    "title": "SOC Alpha 2",
-    "file": "writeups/SOC Alpha 2.html",
-    "proof_url": "https://blueteamlabs.online/achievement/share/172832/44",
-    "platform": "Blue Team Labs Online",
-    "platform_short": "BTLO",
-    "status": "Retired",
-    "difficulty": "Medium",
-    "category": "Security Operations",
-    "date": "2026-12-01",
-    "tools": [
-      "ELK"
-    ],
-    "mitre": [
-      "T1059.001",
-      "T1071.001",
-      "T1110.003",
-      "T1564.012"
-    ]
-  },
-  {
     "title": "SOC Alpha 1",
     "file": "writeups/SOC Alpha 1.html",
     "proof_url": "https://blueteamlabs.online/achievement/share/172832/43",
@@ -451,6 +451,26 @@
       "T1059.001",
       "T1105",
       "T1547.001"
+    ]
+  },
+  {
+    "title": "SOC Alpha 2",
+    "file": "writeups/SOC Alpha 2.html",
+    "proof_url": "https://blueteamlabs.online/achievement/share/172832/44",
+    "platform": "Blue Team Labs Online",
+    "platform_short": "BTLO",
+    "status": "Retired",
+    "difficulty": "Medium",
+    "category": "Security Operations",
+    "date": "2026-12-01",
+    "tools": [
+      "ELK"
+    ],
+    "mitre": [
+      "T1059.001",
+      "T1071.001",
+      "T1110.003",
+      "T1564.012"
     ]
   },
   {
@@ -672,6 +692,27 @@
     ]
   },
   {
+    "title": "Exposed",
+    "file": "writeups/Exposed.html",
+    "proof_url": "https://blueteamlabs.online/achievement/share/172832/86",
+    "platform": "Blue Team Labs Online",
+    "platform_short": "BTLO",
+    "status": "Retired",
+    "difficulty": "Easy",
+    "category": "Security Operations",
+    "date": "2026-10-14",
+    "tools": [
+      "Gittools",
+      "Nuclei"
+    ],
+    "mitre": [
+      "T1119",
+      "T1190",
+      "T1552.004",
+      "T1552.006"
+    ]
+  },
+  {
     "title": "Ozarks",
     "file": "writeups/Ozarks.html",
     "proof_url": "https://blueteamlabs.online/achievement/share/172832/239",
@@ -691,27 +732,6 @@
       "T1059.001",
       "T1071.001",
       "T1204.002"
-    ]
-  },
-  {
-    "title": "Exposed",
-    "file": "writeups/Exposed.html",
-    "proof_url": "https://blueteamlabs.online/achievement/share/172832/86",
-    "platform": "Blue Team Labs Online",
-    "platform_short": "BTLO",
-    "status": "Retired",
-    "difficulty": "Easy",
-    "category": "Security Operations",
-    "date": "2026-10-14",
-    "tools": [
-      "Gittools",
-      "Nuclei"
-    ],
-    "mitre": [
-      "T1119",
-      "T1190",
-      "T1552.004",
-      "T1552.006"
     ]
   },
   {
@@ -1160,6 +1180,26 @@
     ]
   },
   {
+    "title": "Steam",
+    "file": "writeups/Steam.html",
+    "proof_url": "https://blueteamlabs.online/achievement/share/172832/151",
+    "platform": "Blue Team Labs Online",
+    "platform_short": "BTLO",
+    "status": "Retired",
+    "difficulty": "Medium",
+    "category": "Digital Forensics",
+    "date": "2026-08-28",
+    "tools": [
+      "FTK Imager",
+      "LinuxCLI"
+    ],
+    "mitre": [
+      "T1070",
+      "T1083",
+      "T1589"
+    ]
+  },
+  {
     "title": "Sukana",
     "file": "writeups/Sukana.html",
     "proof_url": "https://blueteamlabs.online/achievement/share/172832/163",
@@ -1182,26 +1222,6 @@
       "T1055",
       "T1204.002",
       "T1566"
-    ]
-  },
-  {
-    "title": "Steam",
-    "file": "writeups/Steam.html",
-    "proof_url": "https://blueteamlabs.online/achievement/share/172832/151",
-    "platform": "Blue Team Labs Online",
-    "platform_short": "BTLO",
-    "status": "Retired",
-    "difficulty": "Medium",
-    "category": "Digital Forensics",
-    "date": "2026-08-28",
-    "tools": [
-      "FTK Imager",
-      "LinuxCLI"
-    ],
-    "mitre": [
-      "T1070",
-      "T1083",
-      "T1589"
     ]
   },
   {
