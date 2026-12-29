@@ -1,5 +1,35 @@
 [
   {
+    "title": "MeteorHit-Indra",
+    "file": "writeups/MeteorHit-Indra.html",
+    "proof_url": "https://cyberdefenders.org/blueteam-ctf-challenges/achievements/Novic10/meteorhit-indra/",
+    "platform": "CyberDefenders",
+    "platform_short": "CD",
+    "status": "Retired",
+    "difficulty": "Medium",
+    "category": "Endpoint Forensics",
+    "date": "2026-12-29",
+    "tools": [
+      "ZIMMERMAN",
+      "OSINT",
+      "POWERSHELL",
+      "TIMELINE-EXPLORER"
+    ],
+    "cardtags": [
+      "ZIMMERMAN",
+      "OSINT",
+      "ACTIVEDIRECTORY",
+      "GPO",
+      "WIPER"
+    ],
+    "mitre": [
+      "T1053.005",
+      "T1484.001",
+      "T1485",
+      "T1562.001"
+    ]
+  },
+  {
     "title": "Android Breach",
     "file": "writeups/Android Breach.html",
     "proof_url": "https://cyberdefenders.org/blueteam-ctf-challenges/achievements/Novic10/androidbreach/",
