@@ -5,20 +5,19 @@
     "proof_url": "https://cyberdefenders.org/blueteam-ctf-challenges/achievements/Novic10/androidbreach/",
     "platform": "CyberDefenders",
     "platform_short": "CD",
-    "status": "Retired",
+    "status": "Active",
     "difficulty": "Medium",
     "category": "Digital Forensics, Reverse Engineering",
     "date": "2026-12-28",
     "tools": [
       "ALEAPP",
+      "DBBrowser",
       "Cyberchef",
       "JADX",
       "AESDecrypt",
-      "SMTP-exfil",
-      "Keylogger"
+      "SMTP-exfil"
     ],
     "mitre": [
-      "T1041",
       "T1406",
       "T1476"
     ]
