@@ -24,26 +24,6 @@
     ]
   },
   {
-    "title": "RetailBreach Lab",
-    "file": "writeups/RetailBreach Lab.html",
-    "proof_url": "https://cyberdefenders.org/blueteam-ctf-challenges/achievements/Novic10/retailbreach/",
-    "platform": "CyberDefenders",
-    "platform_short": "CD",
-    "status": "Active",
-    "difficulty": "Easy",
-    "category": "Network Forensics",
-    "date": "2026-12-27",
-    "tools": [
-      "Wireshark"
-    ],
-    "mitre": [
-      "T1003.008",
-      "T1083",
-      "T1189",
-      "T1595"
-    ]
-  },
-  {
     "title": "XXE Infiltration Lab",
     "file": "writeups/XXE Infiltration Lab.html",
     "proof_url": "https://cyberdefenders.org/blueteam-ctf-challenges/achievements/Novic10/xxe-infiltration",
@@ -61,6 +41,26 @@
       "T1190",
       "T1505.003",
       "T1595.001"
+    ]
+  },
+  {
+    "title": "RetailBreach Lab",
+    "file": "writeups/RetailBreach Lab.html",
+    "proof_url": "https://cyberdefenders.org/blueteam-ctf-challenges/achievements/Novic10/retailbreach/",
+    "platform": "CyberDefenders",
+    "platform_short": "CD",
+    "status": "Active",
+    "difficulty": "Easy",
+    "category": "Network Forensics",
+    "date": "2026-12-27",
+    "tools": [
+      "Wireshark"
+    ],
+    "mitre": [
+      "T1003.008",
+      "T1083",
+      "T1189",
+      "T1595"
     ]
   },
   {
@@ -208,7 +208,9 @@
     "tools": [
       "Splunk",
       "Cyberchef",
-      "Osint"
+      "OSINT",
+      "AWS",
+      "Mimikatz"
     ],
     "mitre": [
       "T1078",
@@ -229,7 +231,8 @@
     "tools": [
       "Wireshark",
       "Cyberchef",
-      "Virustotal"
+      "Virustotal",
+      "SQLi"
     ],
     "mitre": [
       "T1071.004",
@@ -277,7 +280,8 @@
     "tools": [
       "Wireshark",
       "LinuxCLI",
-      "Cyberchef"
+      "Cyberchef",
+      "Nohup"
     ],
     "mitre": [
       "T1083",
@@ -352,6 +356,30 @@
     ]
   },
   {
+    "title": "Pathfinders mark",
+    "file": "writeups/Pathfinders Mark.html",
+    "proof_url": "https://blueteamlabs.online/achievement/share/172832/286",
+    "platform": "Blue Team Labs Online",
+    "platform_short": "BTLO",
+    "status": "Retired",
+    "difficulty": "Medium",
+    "category": "Incident Response",
+    "date": "2026-12-06",
+    "tools": [
+      "ELK",
+      "Zimmerman",
+      "EventViewer",
+      "Telegram"
+    ],
+    "mitre": [
+      "T1047",
+      "T1053.005",
+      "T1055",
+      "T1071.001",
+      "T1098.007"
+    ]
+  },
+  {
     "title": "Invoice",
     "file": "writeups/Invoice.html",
     "proof_url": "https://blueteamlabs.online/achievement/share/172832/10",
@@ -376,29 +404,6 @@
     ]
   },
   {
-    "title": "Pathfinders mark",
-    "file": "writeups/Pathfinders Mark.html",
-    "proof_url": "https://blueteamlabs.online/achievement/share/172832/286",
-    "platform": "Blue Team Labs Online",
-    "platform_short": "BTLO",
-    "status": "Retired",
-    "difficulty": "Medium",
-    "category": "Incident Response",
-    "date": "2026-12-06",
-    "tools": [
-      "ELK",
-      "Zimmerman",
-      "EventViewer"
-    ],
-    "mitre": [
-      "T1047",
-      "T1053.005",
-      "T1055",
-      "T1071.001",
-      "T1098.007"
-    ]
-  },
-  {
     "title": "SOC Alpha 3",
     "file": "writeups/SOC Alpha 3.html",
     "proof_url": "https://blueteamlabs.online/achievement/share/172832/58",
@@ -409,7 +414,9 @@
     "category": "Security Operations",
     "date": "2026-12-02",
     "tools": [
-      "ELK"
+      "ELK",
+      "Runkey",
+      "UACBypass"
     ],
     "mitre": [
       "T1027.015",
@@ -417,6 +424,50 @@
       "T1547.001",
       "T1548.002",
       "T1629.003"
+    ]
+  },
+  {
+    "title": "SOC Alpha 2",
+    "file": "writeups/SOC Alpha 2.html",
+    "proof_url": "https://blueteamlabs.online/achievement/share/172832/44",
+    "platform": "Blue Team Labs Online",
+    "platform_short": "BTLO",
+    "status": "Retired",
+    "difficulty": "Medium",
+    "category": "Security Operations",
+    "date": "2026-12-01",
+    "tools": [
+      "ELK",
+      "Defender",
+      "Mimikatz"
+    ],
+    "mitre": [
+      "T1059.001",
+      "T1071.001",
+      "T1110.003",
+      "T1564.012"
+    ]
+  },
+  {
+    "title": "SOC Alpha 1",
+    "file": "writeups/SOC Alpha 1.html",
+    "proof_url": "https://blueteamlabs.online/achievement/share/172832/43",
+    "platform": "Blue Team Labs Online",
+    "platform_short": "BTLO",
+    "status": "Retired",
+    "difficulty": "Easy",
+    "category": "Security Operations",
+    "date": "2026-12-01",
+    "tools": [
+      "ELK",
+      "Mimikatz"
+    ],
+    "mitre": [
+      "T1003.001",
+      "T1053.005",
+      "T1059.001",
+      "T1105",
+      "T1547.001"
     ]
   },
   {
@@ -438,47 +489,6 @@
       "T1005",
       "T1052.001",
       "T1082"
-    ]
-  },
-  {
-    "title": "SOC Alpha 1",
-    "file": "writeups/SOC Alpha 1.html",
-    "proof_url": "https://blueteamlabs.online/achievement/share/172832/43",
-    "platform": "Blue Team Labs Online",
-    "platform_short": "BTLO",
-    "status": "Retired",
-    "difficulty": "Easy",
-    "category": "Security Operations",
-    "date": "2026-12-01",
-    "tools": [
-      "ELK"
-    ],
-    "mitre": [
-      "T1003.001",
-      "T1053.005",
-      "T1059.001",
-      "T1105",
-      "T1547.001"
-    ]
-  },
-  {
-    "title": "SOC Alpha 2",
-    "file": "writeups/SOC Alpha 2.html",
-    "proof_url": "https://blueteamlabs.online/achievement/share/172832/44",
-    "platform": "Blue Team Labs Online",
-    "platform_short": "BTLO",
-    "status": "Retired",
-    "difficulty": "Medium",
-    "category": "Security Operations",
-    "date": "2026-12-01",
-    "tools": [
-      "ELK"
-    ],
-    "mitre": [
-      "T1059.001",
-      "T1071.001",
-      "T1110.003",
-      "T1564.012"
     ]
   },
   {
@@ -516,7 +526,8 @@
     "tools": [
       "ALEAPP",
       "Cyberchef",
-      "DBBrowser"
+      "DBBrowser",
+      "LokiDecrypt"
     ],
     "mitre": [
       "T1005",
@@ -754,7 +765,8 @@
     "date": "2026-10-13",
     "tools": [
       "Wireshark",
-      "LinuxCLI"
+      "LinuxCLI",
+      "Crontab"
     ],
     "mitre": [
       "T1053.003",
@@ -824,7 +836,9 @@
     "tools": [
       "Splunk",
       "Wireshark",
-      "Cyberchef"
+      "Cyberchef",
+      "EternalBlue",
+      "Mimikatz"
     ],
     "mitre": [
       "T1003",
@@ -936,7 +950,9 @@
     "date": "2026-09-09",
     "tools": [
       "Splunk",
-      "Cyberchef"
+      "Cyberchef",
+      "AWS",
+      "CloudTrail"
     ],
     "mitre": [
       "T1530",
@@ -956,7 +972,8 @@
     "date": "2026-09-08",
     "tools": [
       "NetworkMiner",
-      "Wireshark"
+      "Wireshark",
+      "EternalBlue"
     ],
     "mitre": [
       "T1071",
@@ -980,7 +997,8 @@
       "Volatility",
       "Wireshark",
       "LinuxCLI",
-      "Text Editor"
+      "MSFVenom",
+      "ProcessHollowing"
     ],
     "mitre": [
       "T1003.002",
@@ -1005,7 +1023,8 @@
       "Volatility",
       "Cyberchef",
       "LinuxCLI",
-      "Text Editor"
+      "NamedPipes",
+      "ProcessHollowing"
     ],
     "mitre": [
       "T1055.012",
@@ -1045,7 +1064,8 @@
     "date": "2026-09-04",
     "tools": [
       "Wireshark",
-      "EventViewer"
+      "EventViewer",
+      "NamedPipe"
     ],
     "mitre": [
       "T1068",
@@ -1067,8 +1087,9 @@
     "tools": [
       "Wireshark",
       "Cyberchef",
-      "EventViewer",
-      "Powershell"
+      "ALEAPP",
+      "Powershell",
+      "Mobile"
     ],
     "mitre": [
       "T1027.010",
@@ -1189,45 +1210,6 @@
     ]
   },
   {
-    "title": "Caesar Salad EP 1",
-    "file": "writeups/Caesar Salad EP 1.html",
-    "proof_url": "https://blueteamlabs.online/achievement/share/172832/156",
-    "platform": "Blue Team Labs Online",
-    "platform_short": "BTLO",
-    "status": "Retired",
-    "difficulty": "Easy",
-    "category": "Digital Forensics",
-    "date": "2026-08-28",
-    "tools": [
-      "Cyberchef",
-      "LinuxCLI",
-      "ROTDecrypt"
-    ],
-    "mitre": [
-      "T1001.001"
-    ]
-  },
-  {
-    "title": "Steam",
-    "file": "writeups/Steam.html",
-    "proof_url": "https://blueteamlabs.online/achievement/share/172832/151",
-    "platform": "Blue Team Labs Online",
-    "platform_short": "BTLO",
-    "status": "Retired",
-    "difficulty": "Medium",
-    "category": "Digital Forensics",
-    "date": "2026-08-28",
-    "tools": [
-      "FTK Imager",
-      "LinuxCLI"
-    ],
-    "mitre": [
-      "T1070",
-      "T1083",
-      "T1589"
-    ]
-  },
-  {
     "title": "Sukana",
     "file": "writeups/Sukana.html",
     "proof_url": "https://blueteamlabs.online/achievement/share/172832/163",
@@ -1244,12 +1226,52 @@
       "Cyberchef",
       "Autopsy",
       "Wireshark",
-      "Thunderbird"
+      "PoshC2"
     ],
     "mitre": [
       "T1055",
       "T1204.002",
       "T1566"
+    ]
+  },
+  {
+    "title": "Steam",
+    "file": "writeups/Steam.html",
+    "proof_url": "https://blueteamlabs.online/achievement/share/172832/151",
+    "platform": "Blue Team Labs Online",
+    "platform_short": "BTLO",
+    "status": "Retired",
+    "difficulty": "Medium",
+    "category": "Digital Forensics",
+    "date": "2026-08-28",
+    "tools": [
+      "FTK",
+      "LinuxCLI",
+      "Steam"
+    ],
+    "mitre": [
+      "T1070",
+      "T1083",
+      "T1589"
+    ]
+  },
+  {
+    "title": "Caesar Salad EP 1",
+    "file": "writeups/Caesar Salad EP 1.html",
+    "proof_url": "https://blueteamlabs.online/achievement/share/172832/156",
+    "platform": "Blue Team Labs Online",
+    "platform_short": "BTLO",
+    "status": "Retired",
+    "difficulty": "Easy",
+    "category": "Digital Forensics",
+    "date": "2026-08-28",
+    "tools": [
+      "Cyberchef",
+      "LinuxCLI",
+      "ROTDecrypt"
+    ],
+    "mitre": [
+      "T1001.001"
     ]
   },
   {
@@ -1287,7 +1309,8 @@
     "category": "Incident Response",
     "date": "2026-08-26",
     "tools": [
-      "Wireshark"
+      "Wireshark",
+      "arp-scan"
     ],
     "mitre": [
       "T1046",
@@ -1325,7 +1348,11 @@
     "category": "Incident Response",
     "date": "2026-08-25",
     "tools": [
-      "Splunk"
+      "Splunk",
+      "Mimikatz",
+      "Schtasks",
+      "Powerview",
+      "dcsync"
     ],
     "mitre": [
       "T1003.001",
@@ -1349,7 +1376,9 @@
       "Wireshark",
       "Cyberchef",
       "Zimmerman",
-      "TCPdump"
+      "TCPdump",
+      "SMTP-exfil",
+      "Masquerading"
     ],
     "mitre": [
       "T1048.003",
@@ -1369,7 +1398,8 @@
     "date": "2026-08-21",
     "tools": [
       "Wireshark",
-      "OSINT"
+      "OSINT",
+      "TrickbotC2"
     ],
     "mitre": [
       "T1048",
@@ -1390,7 +1420,9 @@
     "category": "Incident Response",
     "date": "2026-08-18",
     "tools": [
-      "Splunk"
+      "Splunk",
+      "CICD",
+      "NextJS"
     ],
     "mitre": [
       "T1059",
