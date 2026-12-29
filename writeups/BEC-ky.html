@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,66 +10,96 @@
     <meta name="ctf-difficulty" content="Easy">
     <meta name="ctf-category" content="Incident Response">
     <meta name="ctf-description" content="">
-    <meta name="ctf-tags" content="#Phishing, #EmailHeaderAnalysis, #BEC">
+    <meta name="ctf-tags" content="#EmailAnalysisCTF #TimeLineExplorerCTF #BEC">
     <meta name="ctf-tools" content="Cyberchef, Thunderbird, LinuxCLI, Zimmerman">
+    <meta name="ctf-cardtags" content="Cyberchef, Thunderbird, LinuxCLI, Zimmerman">
     <meta name="ctf-proof" content="https://blueteamlabs.online/achievement/share/172832/267">
-    <meta name="ctf-mitre" content="T1070, T1078, T1114.003, T1565, T1566.002">
+    <meta name="ctf-mitre" content="T1070, T1078, T1098.002, T1114, T1566">
     <meta name="ctf-date" content="">
-    
+
     <title>BEC-ky</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950">
-    <main class="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
-        <a href="../writeups.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-cyan-400 text-sm font-mono mb-8 transition-colors">
-            <i class="fa-solid fa-arrow-left text-xs"></i> Back to Writeup Dashboard
+
+    <!-- Top Mobile/Tablet Bar (hidden on large screens) -->
+    <div class="lg:hidden border-b border-slate-800/80 bg-slate-950/95 sticky top-0 z-40 px-4 py-3 flex items-center justify-between">
+        <a href="../writeups.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-cyan-400 text-xs font-mono">
+            <i class="fa-solid fa-arrow-left"></i> Dashboard
         </a>
-        <article class="prose prose-invert max-w-none space-y-6">
-            <div class="max-w-5xl mx-auto px-4 py-8">
+        <span class="font-mono text-xs text-slate-500 truncate max-w-[60%]">BEC-ky</span>
+    </div>
+
+    <div class="max-w-[1400px] mx-auto px-4 py-8 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)_240px] gap-8 items-start">
+
+        <!-- LEFT STICKY SIDEBAR: Profile & Navigation -->
+        <aside class="hidden lg:flex flex-col gap-5 sticky top-8">
+            <div class="bg-[#0B1120] border border-slate-800/80 rounded-2xl p-5 text-center shadow-xl">
+                <img src="../Assets/IMG/Mug_enhanced_smol.jpeg" alt="Oliver Hersee"
+                     class="w-24 h-24 rounded-full mx-auto object-cover border-2 border-cyan-800/70 mb-3 shadow-md"
+                     onerror="this.style.display='none'">
+                <h2 class="text-base font-bold text-slate-100">Oliver Hersee</h2>
+                <p class="font-mono text-xs text-cyan-400">SOC Analyst &amp; DFIR</p>
+            </div>
+
+            <nav class="bg-[#0B1120] border border-slate-800/80 rounded-2xl p-3 space-y-1 font-mono text-xs shadow-xl">
+                <a href="../writeups.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-arrow-left w-4 text-center"></i> Writeup Dashboard
+                </a>
+                <a href="../index.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-house w-4 text-center"></i> Portfolio Home
+                </a>
+                <a href="../index.html#certifications" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-certificate w-4 text-center"></i> Certifications
+                </a>
+                <hr class="border-slate-800/80 my-2">
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-brands fa-linkedin w-4 text-center"></i> LinkedIn
+                </a>
+                <a href="https://blueteamlabs.online/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-shield-halved w-4 text-center"></i> Blue Team Labs Online
+                </a>
+                <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-arrow-up w-4 text-center"></i> Back to Top
+                </button>
+            </nav>
+        </aside>
+
+        <!-- CENTER COLUMN: Main Writeup Content -->
+        <main class="min-w-0">
+            <article class="prose prose-invert max-w-none space-y-6">
+                
 <p class="font-mono text-xs text-slate-500 uppercase tracking-widest mb-2">// BLUE TEAM LABS ONLINE · WRITEUP</p>
 <h1 class="text-4xl sm:text-5xl font-bold text-slate-100 tracking-tight mb-4">BEC-ky</h1>
 <div class="flex flex-wrap gap-2 mb-6 font-mono text-xs font-semibold uppercase">
 <span class="bg-cyan-950/80 text-cyan-400 border border-cyan-800/80 px-3 py-1 rounded">Blue Team Labs Online</span>
-<span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">Medium</span>
-<span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">Security Operations</span>
-<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#BEC</span>
-<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#CloudForensics</span>
-<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#Azure</span>
+<span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">Easy</span>
+<span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">Incident Response</span>
+<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#EmailAnalysisCTF</span><span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#TimeLineExplorerCTF</span><span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#BEC</span>
 </div>
 <div class="flex flex-wrap items-center gap-3 my-6 font-mono text-xs">
 <a class="inline-flex items-center gap-2 bg-[#092b38] border border-cyan-800 text-cyan-400 hover:bg-cyan-900/50 px-4 py-2 rounded-lg transition-all" href="../writeups.html"><i class="fa-solid fa-arrow-left text-xs"></i> Back to Writeup Dashboard</a>
-<a class="inline-flex items-center gap-2 border border-pink-500/40 text-pink-400 hover:bg-pink-500/10 px-3.5 py-1.5 rounded transition-all font-mono text-xs font-semibold uppercase" href=https://blueteamlabs.online/achievement/share/172832/267 rel="noopener noreferrer" target="_blank">PROOF OF COMPLETION <i class="fas fa-arrow-right"></i></a>
+<a class="inline-flex items-center gap-2 border border-pink-500/40 text-pink-400 hover:bg-pink-500/10 px-3.5 py-1.5 rounded transition-all font-mono text-xs font-semibold uppercase" href="https://blueteamlabs.online/achievement/share/172832/267" rel="noopener noreferrer" target="_blank">PROOF OF COMPLETION <i class="fas fa-arrow-right"></i></a>
 </div>
-<div class="space-y-12">
-<!-- Executive Summary & Overview -->
-<section>
 <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Executive Summary &amp; Overview</h2>
-<div class="text-slate-300 text-sm sm:text-base leading-relaxed space-y-4 mb-8 font-sans">
-<p>
-          This investigation centers around a targeted Business Email Compromise (<code class="font-mono text-cyan-400">BEC</code>) attack involving a compromised user account (<code class="font-mono text-cyan-400">becky_lorray@tempestasenergy.com</code>). The threat actor leveraged an initial phishing email originating from <code class="font-mono text-cyan-400">Sabastian@flanaganspensions.co.uk</code> to establish a foothold, subsequently accessing cloud resources and mailboxes via SharePoint and Azure environments.
-        </p>
-<p>
-          Throughout the incident, the attacker executed unauthorized operations including malicious inbox rule creation, covert email deletion, and fraudulent financial transfer communications targeting international banking institutions. This walkthrough covers cloud log analysis, operation code parsing, and the forensic timeline reconstruction required to uncover the scope of the compromise.
-        </p>
-</div>
-</section>
-<!-- Execution Chain & MITRE ATT&CK Mapping -->
-<section>
+<p class="text-slate-300 text-sm sm:text-base leading-relaxed space-y-4 mb-8 font-sans">
+This investigation centers around a Business Email Compromise (BEC) incident targeting cloud-hosted mailboxes. The threat actor leveraged compromised credentials and phishing tactics to gain unauthorized access to corporate email accounts, specifically targeting <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Becky</code>'s mailbox. By analyzing Azure activity logs, operation codes, and email artifacts, the investigation uncovered malicious inbox rules, message deletions, and fraudulent fund transfer attempts involving international wire instructions.
+</p>
 <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Execution Chain &amp; MITRE ATT&amp;CK Mapping</h2>
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-6 shadow-xl space-y-4">
 <p class="text-slate-300 text-sm font-sans leading-relaxed">
-<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 1 — Initial Phishing &amp; Credential Access:</strong> The adversary initiates the attack vector by delivering a phishing email containing a malicious image attachment from <code class="font-mono text-cyan-400">Sabastian@flanaganspensions.co.uk</code>, leading to credential harvesting.
-        </p>
+<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 1 — Initial Phishing &amp; Access:</strong> The threat actor initiates the attack using a source address <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Sabastian@flanaganspensions.co.uk</code> containing phishing content to harvest or compromise user credentials.
+</p>
 <p class="text-slate-300 text-sm font-sans leading-relaxed">
-<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 2 — Unauthorized Access &amp; Reconnaissance:</strong> The threat actor accesses the victim's cloud infrastructure and mailbox from external IP addresses (<code class="font-mono text-cyan-400">159.203.17.81</code> and <code class="font-mono text-cyan-400">95.181.232.30</code>), reviewing communications and identifying financial workflows.
-        </p>
+<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 2 — Unauthorized Authentication:</strong> The adversary accesses the cloud mailbox from external infrastructure, utilizing attacker-controlled IP addresses such as <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">95.181.232.30</code> and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">159.203.17.81</code>.
+</p>
 <p class="text-slate-300 text-sm font-sans leading-relaxed">
-<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 3 — Persistence &amp; Defense Evasion:</strong> The adversary establishes persistence by creating custom inbox rules (such as folder creation named <code class="font-mono text-cyan-400">History</code> and rules targeting keywords like <code class="font-mono text-cyan-400">Withdrawal</code>) to filter and automatically delete incriminating correspondence.
-        </p>
+<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 3 — Persistence &amp; Collection:</strong> The attacker creates custom inbox rules (such as the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">History</code> folder and filtering rules looking for keywords like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Withdrawal</code>) to monitor and redirect communications while deleting tracks.
+</p>
 <p class="text-slate-300 text-sm font-sans leading-relaxed">
-<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 4 — Financial Fraud &amp; Exfiltration:</strong> The attacker attempts fraudulent wire transfers, sending SWIFT/BIC instructions directing funds to <code class="font-mono text-cyan-400">FIRST BANK OF NIGERIA LTD</code>.
-        </p>
+<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 4 — Financial Fraud:</strong> The threat actor attempts fraudulent wire instructions, directing funds to an overseas account mapped to <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">FIRST BANK OF NIGERIA LTD</code>.
+</p>
 </div>
 <div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
 <table class="w-full text-left border-collapse text-xs font-mono">
@@ -84,40 +114,25 @@
 <tbody>
 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
 <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Initial Access</td>
-<td class="py-3 px-4 text-slate-200 font-sans">Phishing: External Email</td>
-<td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1566.002</td>
-<td class="py-3 px-4 text-slate-300 font-sans break-words">Email from Sabastian@flanaganspensions.co.uk containing image.png</td>
-</tr>
-<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-<td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Credential Access</td>
-<td class="py-3 px-4 text-slate-200 font-sans">Brute Force / Valid Accounts</td>
-<td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1078</td>
-<td class="py-3 px-4 text-slate-300 font-sans break-words">Failed and successful logins from 159.203.17.81 and 95.181.232.30</td>
+<td class="py-3 px-4 text-slate-200 font-sans">Phishing / External Remote Services</td>
+<td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1566 / T1078</td>
+<td class="py-3 px-4 text-slate-300 font-sans break-words">Phishing email originating from Sabastian@flanaganspensions.co.uk</td>
 </tr>
 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
 <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Persistence</td>
-<td class="py-3 px-4 text-slate-200 font-sans">Email Collection / Inbox Rule</td>
-<td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1114.003</td>
-<td class="py-3 px-4 text-slate-300 font-sans break-words">New-InboxRule created with "History" folder and keyword "Withdrawal"</td>
+<td class="py-3 px-4 text-slate-200 font-sans">Email Collection / Mailbox Rule</td>
+<td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1114 / T1098.002</td>
+<td class="py-3 px-4 text-slate-300 font-sans break-words">Creation of custom inbox rules and folders like "History"</td>
 </tr>
 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
 <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Defense Evasion</td>
-<td class="py-3 px-4 text-slate-200 font-sans">Indicator Removal: Clear Mailbox Logs</td>
+<td class="py-3 px-4 text-slate-200 font-sans">Indicator Removal on Host</td>
 <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1070</td>
-<td class="py-3 px-4 text-slate-300 font-sans break-words">DeleteMessage execution via client IP 95.181.232.30</td>
-</tr>
-<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-<td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Impact</td>
-<td class="py-3 px-4 text-slate-200 font-sans">Data Manipulation / Financial Theft</td>
-<td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1565</td>
-<td class="py-3 px-4 text-slate-300 font-sans break-words">Wire transfer instructions sent to FIRST BANK OF NIGERIA LTD</td>
+<td class="py-3 px-4 text-slate-300 font-sans break-words">Automated deletion of messages matching keywords ("Withdrawal")</td>
 </tr>
 </tbody>
 </table>
 </div>
-</section>
-<!-- Asset Information Table -->
-<section>
 <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Asset Information</h2>
 <div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
 <table class="w-full text-left border-collapse text-xs font-mono">
@@ -130,72 +145,160 @@
 <tbody>
 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
 <td class="py-3 px-4 text-cyan-400 font-semibold break-all">tempestasenergyoutlook-my.sharepoint.com</td>
-<td class="py-3 px-4 text-slate-300 break-words font-sans">SharePoint and Exchange Online personal environment accessed by Becky Lorray (IPs: 20.68.123.31, 20.77.248.66, 52.108.224.1)</td>
+<td class="py-3 px-4 text-slate-300 break-words font-sans">SharePoint and Exchange Online tenant housing compromised user Becky Lorray's mailbox logs and communications.</td>
 </tr>
 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-<td class="py-3 px-4 text-cyan-400 font-semibold break-all">External Infrastructure (TA)</td>
-<td class="py-3 px-4 text-slate-300 break-words font-sans">Threat actor external access IPs utilized for mailbox compromise and rule management: <code class="font-mono text-cyan-400">159.203.17.81</code> and <code class="font-mono text-cyan-400">95.181.232.30</code></td>
+<td class="py-3 px-4 text-cyan-400 font-semibold break-all">External Threat Infrastructure</td>
+<td class="py-3 px-4 text-slate-300 break-words font-sans">Attacker IP addresses utilized during unauthorized logins and rule manipulations (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">159.203.17.81</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">95.181.232.30</code>).</td>
 </tr>
 </tbody>
 </table>
 </div>
-</section>
-<!-- Question & Answer Solutions -->
-<section>
 <h2 class="text-2xl font-bold text-slate-100 mb-6 font-sans">Question &amp; Answer Solutions</h2>
 <p class="text-slate-300 text-sm sm:text-base font-sans mb-6">Let's walk through each investigation question in order, tracing how each artifact and memory or log clue points to the answer.</p>
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">1. What is the source address of the initial phishing email?</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Sabastian@flanaganspensions.co.uk</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Identified by analyzing the initial phishing artifact containing <code class="font-mono text-cyan-400">image.png</code> sent to the victim organization.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans">
+<strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Inspected the email headers and initial communication artifacts within the tenant to identify the external sender address delivering the phishing payload.
+</div>
 </div>
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">2. What type of compromise is this?</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">BEC</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: The attack patterns, unauthorized mailbox rule modifications, and fraudulent wire transfer requests conclusively categorize this incident as a Business Email Compromise (<code class="font-mono text-cyan-400">BEC</code>).</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans">
+<strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Recognized the attack pattern involving compromised corporate email accounts used to orchestrate fraudulent wire transfers and financial transactions, characteristic of Business Email Compromise.
+</div>
 </div>
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">3. What are the two IPs utilised by the TA?</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">159.203.17.81, 95.181.232.30</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Extracted from Azure CSV logs. The first IP was located under the <code class="font-mono text-cyan-400">UserLoggedIn</code> operation code with key <code class="font-mono text-cyan-400">ClientIp</code>. The second IP was identified under <code class="font-mono text-cyan-400">New-InboxRule</code> operations.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans">
+<strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Read the Azure CSV logs. The first IP was located under the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">UserLoggedIn</code> event with the key-value pair <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ClientIp</code>. The second IP was found under the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">New-InboxRule</code> operation logs associated with client IP activity.
+</div>
 </div>
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">4. Which bank is the transaction sent to?</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">FIRST BANK OF NIGERIA LTD</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Discovered by inspecting email correspondence containing SWIFT/BIC routing information, which mapped directly to this international financial institution.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans">
+<strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Reviewed the contents of fraudulent emails containing SWIFT/BIC information and performed a lookup on the routing codes to identify the Nigerian bank destination.
+</div>
 </div>
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">5. What is the name of the Inbox folder created during the compromise?</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">History</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Identified by filtering and reviewing the <code class="font-mono text-cyan-400">FolderCreated</code> operation codes within the mailbox audit logs.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans">
+<strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Searched and filtered the audit logs specifically for the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">FolderCreated</code> operation code to identify newly instantiated folders within the victim's mailbox.
+</div>
 </div>
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">6. What word is the first inbox rule created looking for, within the subject or body, prior to deleting the email?</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Withdrawal</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Extracted from the parsing of the <code class="font-mono text-cyan-400">New-InboxRule</code> parameters where filter criteria targeted specific financial keywords before automated deletion.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans">
+<strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Analyzed the parameters of the newly created inbox rules (`New-InboxRule`) to determine the specific keyword filters used by the attacker to identify and purge sensitive confirmation or notification emails.
 </div>
-</section>
-<!-- Key Takeaways & Security Insights -->
-<section>
+</div>
 <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Key Takeaways &amp; Security Insights</h2>
 <ul class="space-y-4 text-sm text-slate-300 font-sans my-4">
-<li class="flex items-start gap-2">
-<span class="text-cyan-400 mt-1">•</span>
-<div><strong class="text-cyan-400 font-semibold font-mono">Event Correlation:</strong> Once an initial malicious action is uncovered, investigators must cross-reference timestamps with previous login records to establish the exact window of compromise.</div>
-</li>
-<li class="flex items-start gap-2">
-<span class="text-cyan-400 mt-1">•</span>
-<div><strong class="text-cyan-400 font-semibold font-mono">Operation Code Mastery:</strong> Mastering cloud audit log operation codes (such as <code class="font-mono text-cyan-400">UserLoggedIn</code>, <code class="font-mono text-cyan-400">New-InboxRule</code>, and <code class="font-mono text-cyan-400">DeleteMessage</code>) is critical for rapidly tracing threat actor actions in SaaS environments.</div>
-</li>
-<li class="flex items-start gap-2">
-<span class="text-cyan-400 mt-1">•</span>
-<div><strong class="text-cyan-400 font-semibold font-mono">Proactive Rule Auditing:</strong> Regular auditing of mailbox inbox rules and forwarding configurations can prevent persistent data collection and stealthy financial fraud in BEC scenarios.</div>
-</li>
+<li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Log Correlation:</strong> Once the first malicious action is discovered, correlating it with previous login timestamps is critical to establishing the exact timeline of unauthorized access.</div></li>
+<li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Operation Codes:</strong> Understanding and parsing Azure/Exchange operation codes (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">FolderCreated</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">New-InboxRule</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">UserLoggedIn</code>) is essential for rapid cloud forensic investigations.</div></li>
 </ul>
-</section>
-</div>
-</div>
-        </article>
-    </main>
+
+            </article>
+        </main>
+
+        <!-- RIGHT STICKY SIDEBAR: Progress Bar & Section Jump Links -->
+        <aside class="hidden lg:block sticky top-8">
+            <div class="bg-[#0B1120] border border-slate-800/80 rounded-2xl p-4 shadow-xl">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-slate-400">Progress</span>
+                    <span id="read-progress-pct" class="font-mono text-[10px] text-emerald-400">0%</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mb-4">
+                    <div id="read-progress-bar" class="h-full bg-emerald-400 transition-all duration-150" style="width: 0%"></div>
+                </div>
+                <p class="font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-2">On This Page</p>
+                <ul id="toc-list" class="space-y-1 max-h-[65vh] overflow-y-auto pr-1 text-xs font-mono"></ul>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Full-Res Screenshot Lightbox Modal -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-4" onclick="closeLightbox()">
+        <p id="lightbox-caption" class="font-mono text-xs text-slate-300 mb-3"></p>
+        <img id="lightbox-img" src="" alt="" class="max-w-[95vw] max-h-[88vh] object-contain rounded border border-slate-700 shadow-2xl" onclick="event.stopPropagation()" />
+        <button type="button" class="mt-4 font-mono text-xs text-slate-400 hover:text-white border border-slate-700 px-4 py-1.5 rounded" onclick="closeLightbox()">Close (Esc)</button>
+    </div>
+
+    <script>
+        // Lightbox
+        function openLightbox(src, caption) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = caption;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+            document.getElementById('lightbox-img').src = '';
+        }
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+        // Auto-build Scroll-Spy TOC (H2 sections + Q&A cards)
+        document.addEventListener('DOMContentLoaded', () => {
+            const article = document.querySelector('article');
+            const tocList = document.getElementById('toc-list');
+            const progressBar = document.getElementById('read-progress-bar');
+            const progressPct = document.getElementById('read-progress-pct');
+            if (!article || !tocList) return;
+
+            const targets = [];
+            let secIdx = 0;
+
+            article.querySelectorAll('h2, div.rounded-xl > p.font-medium').forEach((el) => {
+                const text = el.textContent.trim();
+                if (!text) return;
+                const isQuestion = el.tagName === 'P';
+                const id = el.id || `section-${secIdx++}`;
+                el.id = id;
+                el.classList.add('scroll-mt-8');
+
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = `#${id}`;
+                a.dataset.targetId = id;
+                a.className = isQuestion
+                    ? 'block py-1 pl-4 pr-2 rounded text-[11px] text-slate-500 hover:text-cyan-400 hover:bg-slate-800/40 truncate transition-colors border-l border-slate-800'
+                    : 'block py-1.5 px-2 rounded text-slate-300 hover:text-cyan-400 hover:bg-slate-800/40 truncate transition-colors font-semibold';
+                a.textContent = isQuestion ? text.slice(0, 32) + (text.length > 32 ? '…' : '') : text;
+                a.title = text;
+                li.appendChild(a);
+                tocList.appendChild(li);
+                targets.push({ el, link: a });
+            });
+
+            function updateProgress() {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 100;
+                progressBar.style.width = `${pct}%`;
+                progressPct.textContent = `${pct}%`;
+
+                let active = targets[0];
+                for (const item of targets) {
+                    if (item.el.getBoundingClientRect().top <= 140) active = item;
+                }
+                targets.forEach((item) => {
+                    item.link.classList.remove('text-emerald-400', 'bg-emerald-950/30', 'border-emerald-400');
+                });
+                if (active) {
+                    active.link.classList.add('text-emerald-400', 'bg-emerald-950/30', 'border-emerald-400');
+                }
+            }
+
+            window.addEventListener('scroll', updateProgress, { passive: true });
+            updateProgress();
+        });
+    </script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,32 +10,73 @@
     <meta name="ctf-difficulty" content="Easy">
     <meta name="ctf-category" content="Security Operations">
     <meta name="ctf-description" content="">
-    <meta name="ctf-tags" content="#Wireshark #OSINT #trickbot">
-    <meta name="ctf-tools" content="Wireshark, OSINT, TrickbotC2">
+    <meta name="ctf-tags" content="#Wirehsark #OSINT #trickbot">
+    <meta name="ctf-tools" content="Wireshark, OSINT">
+    <meta name="ctf-cardtags" content="Wirehsark, OSINT, trickbot-c2">
     <meta name="ctf-proof" content="https://blueteamlabs.online/achievement/share/172832/66">
-    <meta name="ctf-mitre" content="T1048, T1071.004, T1219, T1496, T1573">
+    <meta name="ctf-mitre" content="T1021.004, T1071, T1071.004, T1496">
     <meta name="ctf-date" content="2026-08-21">
-    
+
     <title>Piggy</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950">
-    <main class="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
-        <a href="../writeups.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-cyan-400 text-sm font-mono mb-8 transition-colors">
-            <i class="fa-solid fa-arrow-left text-xs"></i> Back to Writeup Dashboard
+
+    <!-- Top Mobile/Tablet Bar (hidden on large screens) -->
+    <div class="lg:hidden border-b border-slate-800/80 bg-slate-950/95 sticky top-0 z-40 px-4 py-3 flex items-center justify-between">
+        <a href="../writeups.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-cyan-400 text-xs font-mono">
+            <i class="fa-solid fa-arrow-left"></i> Dashboard
         </a>
-        <article class="prose prose-invert max-w-none space-y-6">
-            <div class="max-w-5xl mx-auto px-4 py-8">
-<p class="font-mono text-xs text-slate-500 uppercase tracking-widest mb-2">// Blue Team Labs Online · WRITEUP</p>
+        <span class="font-mono text-xs text-slate-500 truncate max-w-[60%]">Piggy</span>
+    </div>
+
+    <div class="max-w-[1400px] mx-auto px-4 py-8 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)_240px] gap-8 items-start">
+
+        <!-- LEFT STICKY SIDEBAR: Profile & Navigation -->
+        <aside class="hidden lg:flex flex-col gap-5 sticky top-8">
+            <div class="bg-[#0B1120] border border-slate-800/80 rounded-2xl p-5 text-center shadow-xl">
+                <img src="../Assets/IMG/Mug_enhanced_smol.jpeg" alt="Oliver Hersee"
+                     class="w-24 h-24 rounded-full mx-auto object-cover border-2 border-cyan-800/70 mb-3 shadow-md"
+                     onerror="this.style.display='none'">
+                <h2 class="text-base font-bold text-slate-100">Oliver Hersee</h2>
+                <p class="font-mono text-xs text-cyan-400">SOC Analyst &amp; DFIR</p>
+            </div>
+
+            <nav class="bg-[#0B1120] border border-slate-800/80 rounded-2xl p-3 space-y-1 font-mono text-xs shadow-xl">
+                <a href="../writeups.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-arrow-left w-4 text-center"></i> Writeup Dashboard
+                </a>
+                <a href="../index.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-house w-4 text-center"></i> Portfolio Home
+                </a>
+                <a href="../index.html#certifications" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-certificate w-4 text-center"></i> Certifications
+                </a>
+                <hr class="border-slate-800/80 my-2">
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-brands fa-linkedin w-4 text-center"></i> LinkedIn
+                </a>
+                <a href="https://blueteamlabs.online/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-shield-halved w-4 text-center"></i> Blue Team Labs Online
+                </a>
+                <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-arrow-up w-4 text-center"></i> Back to Top
+                </button>
+            </nav>
+        </aside>
+
+        <!-- CENTER COLUMN: Main Writeup Content -->
+        <main class="min-w-0">
+            <article class="prose prose-invert max-w-none space-y-6">
+                
+<p class="font-mono text-xs text-slate-500 uppercase tracking-widest mb-2">// BLUE TEAM LABS ONLINE · WRITEUP</p>
 <h1 class="text-4xl sm:text-5xl font-bold text-slate-100 tracking-tight mb-4">Piggy</h1>
 <div class="flex flex-wrap gap-2 mb-6 font-mono text-xs font-semibold uppercase">
 <span class="bg-cyan-950/80 text-cyan-400 border border-cyan-800/80 px-3 py-1 rounded">Blue Team Labs Online</span>
 <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">Easy</span>
 <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">Security Operations</span>
-<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#Wirehsark</span>
-<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#OSINT</span>
-<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#trickbot</span>
+<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#Wirehsark</span><span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#OSINT</span><span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#trickbot</span>
 </div>
 <div class="flex flex-wrap items-center gap-3 my-6 font-mono text-xs">
 <a class="inline-flex items-center gap-2 bg-[#092b38] border border-cyan-800 text-cyan-400 hover:bg-cyan-900/50 px-4 py-2 rounded-lg transition-all" href="../writeups.html"><i class="fa-solid fa-arrow-left text-xs"></i> Back to Writeup Dashboard</a>
@@ -43,97 +84,190 @@
 </div>
 <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Executive Summary &amp; Overview</h2>
 <p class="text-slate-300 text-sm sm:text-base leading-relaxed space-y-4 mb-8 font-sans">
-The <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Piggy</code> investigation centers around analyzing multiple packet capture files (<code class="font-mono text-cyan-400">PCAP One</code> through <code class="font-mono text-cyan-400">PCAP Four</code>) located on the desktop. The analysis requires leveraging <code class="font-mono text-cyan-400">Wireshark</code> and open-source intelligence (<code class="font-mono text-cyan-400">OSINT</code>) platforms such as VirusTotal to track suspicious SSH data transfers, uncover Command and Control (C2) infrastructure associated with <code class="font-mono text-cyan-400">trickbot</code>, investigate cryptomining activity, and examine DNS-based tunneling and exfiltration techniques.
+The <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Piggy</code> investigation centers around analyzing multiple packet capture (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">PCAP</code>) files using <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Wireshark</code> and open-source intelligence (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">OSINT</code>) techniques. Across four distinct packet captures located on the Desktop, we examine remote data transfers, identify malicious infrastructure associated with malware families such as <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">trickbot</code>, investigate cryptomining traffic and associated Autonomous System Numbers (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ASNs</code>), and track DNS-based tunneling or exfiltration activities.
 </p>
 <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Execution Chain &amp; MITRE ATT&amp;CK Mapping</h2>
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-6 shadow-xl space-y-4">
-<p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 1 — Remote Administration &amp; Data Transfer:</strong> An external host <code class="font-mono text-cyan-400">35.211.33.16</code> interacted via SSH, transferring over a thousand megabytes of data.</p>
-<p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 2 — Malware C2 Communication:</strong> Infected workstations communicated with malicious infrastructure tied to known banking trojans and botnets like <code class="font-mono text-cyan-400">trickbot</code>.</p>
-<p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 3 — Resource Hijacking / Cryptomining:</strong> Connections over non-standard ports to hosting providers like DigitalOcean indicated resource hijacking and cryptomining (<code class="font-mono text-cyan-400">T1496</code>).</p>
-<p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 4 — DNS Exfiltration:</strong> Attackers leveraged DNS TXT record queries (<code class="font-mono text-cyan-400">T1071.004</code>) to mask data exfiltration.</p>
+<p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 1 — Remote Administration &amp; File Transfer:</strong> Analysis of PCAP One revealed SSH communication transferring files with external remote IP addresses.</p>
+<p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 2 — Malware Infrastructure Identification:</strong> PCAP Two exposed communication between an infected host and known command and control (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">C2</code>) infrastructure tied to the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">trickbot</code> malware family.</p>
+<p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 3 — Cryptomining Activity:</strong> PCAP Three exhibited network streams connecting to unusual ports hosted on specific ASNs, attributed via threat intelligence to cryptomining (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">miner</code>) activities (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">T1496</code>).</p>
+<p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 4 — DNS Exfiltration:</strong> PCAP Four demonstrated data exfiltration and tunneling disguised as routine DNS TXT record queries (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">T1071.004</code>).</p>
 </div>
 <div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
 <table class="w-full text-left border-collapse text-xs font-mono">
-<thead class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider">
-<tr><th class="py-3 px-4">STAGE</th><th class="py-3 px-4">TECHNIQUE / SUB-TECHNIQUE</th><th class="py-3 px-4">MITRE ID</th><th class="py-3 px-4">OBSERVED EVIDENCE / IOCs</th></tr>
+<thead>
+<tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider"><th class="py-3 px-4">STAGE</th><th class="py-3 px-4">TECHNIQUE / SUB-TECHNIQUE</th><th class="py-3 px-4">MITRE ID</th><th class="py-3 px-4">OBSERVED EVIDENCE / IOCs</th></tr>
 </thead>
 <tbody>
-<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Command and Control</td><td class="py-3 px-4 text-slate-200 font-sans">Application Layer Protocol: DNS</td><td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1071.004</td><td class="py-3 px-4 text-slate-300 font-sans break-words">Frequent DNS TXT record queries masking exfiltrated payload data.</td></tr>
-<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Impact</td><td class="py-3 px-4 text-slate-200 font-sans">Resource Hijacking</td><td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1496</td><td class="py-3 px-4 text-slate-300 font-sans break-words">Communication with miner-associated IPs on external hosting ASNs.</td></tr>
-<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Command and Control</td><td class="py-3 px-4 text-slate-200 font-sans">Remote Access Software</td><td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1219</td><td class="py-3 px-4 text-slate-300 font-sans break-words">SSH data transfers with <code class="font-mono text-cyan-400">35.211.33.16</code>.</td></tr>
-<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Command and Control</td><td class="py-3 px-4 text-slate-200 font-sans">Encrypted Channel</td><td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1573</td><td class="py-3 px-4 text-slate-300 font-sans break-words">Trickbot C2 infrastructure communication at <code class="font-mono text-cyan-400">188.120.241.27</code>.</td></tr>
-<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Exfiltration</td><td class="py-3 px-4 text-slate-200 font-sans">Exfiltration Over Alternative Protocol</td><td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1048</td><td class="py-3 px-4 text-slate-300 font-sans break-words">Unusual TXT record query timing and volume patterns.</td></tr>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Remote Access</td><td class="py-3 px-4 text-slate-200 font-sans">Remote Service / SSH</td><td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1021.004</td><td class="py-3 px-4 text-slate-300 font-sans break-words">IP <code class="font-mono text-cyan-400">35.211.33.16</code> transferring data</td></tr>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Command &amp; Control</td><td class="py-3 px-4 text-slate-200 font-sans">Application Layer Protocol</td><td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1071</td><td class="py-3 px-4 text-slate-300 font-sans break-words"><code class="font-mono text-cyan-400">trickbot</code> C2 IP <code class="font-mono text-cyan-400">188.120.241.27</code></td></tr>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Impact</td><td class="py-3 px-4 text-slate-200 font-sans">Resource Hijacking</td><td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1496</td><td class="py-3 px-4 text-slate-300 font-sans break-words">Cryptomining traffic over ASNs <code class="font-mono text-cyan-400">14061</code>, <code class="font-mono text-cyan-400">63949</code></td></tr>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Exfiltration</td><td class="py-3 px-4 text-slate-200 font-sans">Application Layer Protocol: DNS</td><td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1071.004</td><td class="py-3 px-4 text-slate-300 font-sans break-words">TXT record queries hiding exfiltrated payloads</td></tr>
 </tbody>
 </table>
 </div>
 <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Asset Information</h2>
 <div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
 <table class="w-full text-left border-collapse text-xs font-mono">
-<thead class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider">
-<tr><th class="py-3 px-4">HOSTNAME</th><th class="py-3 px-4">SUMMARY</th></tr>
+<thead>
+<tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider"><th class="py-3 px-4">HOSTNAME</th><th class="py-3 px-4">SUMMARY</th></tr>
 </thead>
 <tbody>
-<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold break-all">35.211.33.16</td><td class="py-3 px-4 text-slate-300 break-words font-sans">Remote IP address used to transfer large volumes of data over SSH in PCAP One.</td></tr>
-<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold break-all">188.120.241.27</td><td class="py-3 px-4 text-slate-300 break-words font-sans">Trickbot C2 infrastructure IP identified during PCAP Two review.</td></tr>
-<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold break-all">104.236.57.24 / 194.233.171.171</td><td class="py-3 px-4 text-slate-300 break-words font-sans">External IPs communicating on unusual ports (DigitalOcean ASN <code class="font-mono text-cyan-400">14061</code> and Outernet ASN <code class="font-mono text-cyan-400">63949</code>) tied to cryptomining activity.</td></tr>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3. px-4 text-cyan-400 font-semibold break-all">35.211.33.16</td><td class="py-3 px-4 text-slate-300 break-words font-sans">Remote IP address used for SSH data transfer in PCAP One.</td></tr>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold break-all">188.120.241.27</td><td class="py-3 px-4 text-slate-300 break-words font-sans">Trickbot C2 infrastructure identified in PCAP Two.</td></tr>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold break-all">104.236.57.24 / 194.233.171.171</td><td class="py-3 px-4 text-slate-300 break-words font-sans">External IPs communicating on unusual ports associated with miner activity in PCAP Three.</td></tr>
 </tbody>
 </table>
 </div>
 <h2 class="text-2xl font-bold text-slate-100 mb-6 font-sans">Question &amp; Answer Solutions</h2>
-<p class="text-slate-300 text-sm sm:text-base font-sans mb-6">Let's walk through each investigation question in order, tracing how each artifact and memory or log clue points to the answer.</p>
+<p class="text-slate-300 text-sm sm:text-base font-sans mb-6">Let's walk through each investigation question in order, tracing how each artifact and packet log clue points to the answer.</p>
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">1. PCAP One) What remote IP address was used to transfer data over SSH? (Format: X.X.X.X)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">35.211.33.16</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Filtered PCAP One traffic for SSH protocol streams and identified the external peer communicating with the local host.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Filter the capture for SSH traffic or inspect conversations to isolate the external endpoint involved in the data transfer.</div>
 </div>
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">2. PCAP One) How much data was transferred in total? (Format: XXXX M)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">1131</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Checked capture file statistics and properties with display filter <code class="font-mono text-cyan-400">ip.addr == 35.211.33.16</code> under Wireshark summary statistics to determine total bytes transferred.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Checked capture file properties with <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ip.addr == 35.211.33.16</code> under display filters to review total bytes transferred.</div>
 </div>
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">3. PCAP Two) Review the IPs the infected system has communicated with. Perform OSINT searches to identify the malware family tied to this infrastructure (Format: MalwareName)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">trickbot</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Cross-referenced contacted IPs (such as <code class="font-mono text-cyan-400">188.120.241.27</code>) via threat intelligence databases and OSINT platforms to tie them directly to the Trickbot banking trojan.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Extracted communicating IP addresses from PCAP Two (such as <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">188.120.241.27</code>) and performed threat intelligence lookups pointing to Trickbot C2 activity.</div>
 </div>
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">4. PCAP Three) Review the two IPs that are communicating on an unusual port. What are the two ASN numbers these IPs belong to? (Format: ASN, ASN)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">14061, 63949</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Analyzed source ports and IP addresses (<code class="font-mono text-cyan-400">194.233.171.171</code> on port 3825 belonging to ASN <code class="font-mono text-cyan-400">63949</code>, and <code class="font-mono text-cyan-400">104.236.57.24</code> on port 58651 belonging to DigitalOcean ASN <code class="font-mono text-cyan-400">14061</code>).</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Analyzed packet streams and identified IP <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">194.233.171.171</code> on port 3825 (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ASN 63949</code>, Outernet, Inc.) and IP <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">104.236.57.24</code> on port 58651 (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ASN 14061</code>, DigitalOcean, LLC).</div>
 </div>
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">5. PCAP Three) Perform OSINT checks. What malware category have these IPs been attributed to historically? (Format: MalwareType)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">miner</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Queried VirusTotal threat reputation reports for the communicating IPs to identify historical tagging associated with cryptocurrency mining activity.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Queried VirusTotal and associated threat intelligence databases to identify malware categories linked with the target IPs.</div>
 </div>
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">6. PCAP Three) What ATT&amp;CK technique is most closely related to this activity? (Format: TXXXX)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">T1496</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Mapped cryptocurrency mining indicators to MITRE ATT&amp;CK technique <code class="font-mono text-cyan-400">T1496</code> (Resource Hijacking).</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Referenced MITRE ATT&amp;CK for resource hijacking and cryptomining techniques corresponding to miner traffic.</div>
 </div>
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">7. PCAP Four) Go to View &gt; Time Display Format &gt; Seconds Since Beginning of Capture. How long into the capture was the first TXT record query made? (Use the default time, which is seconds since the packet capture started) (Format: X.xxxxxx)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">8.527712125</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Adjusted Wireshark time display format to seconds since the beginning of the capture and located the exact timestamp of the initial DNS TXT query packet.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Adjusted Wireshark time display format to seconds since beginning of capture and filtered for DNS TXT queries to pinpoint the exact timestamp.</div>
 </div>
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">8. PCAP Four) Go to View &gt; Time Display Format &gt; UTC Date and Time of Day. What is the date and timestamp? (Format: YYYY-MM-DD HH:MM:SS)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">2024-05-24 10:08:50</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Switched Wireshark time display format to UTC Date and Time of Day to extract the absolute UTC timestamp of the packet event.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Switched time display format in Wireshark to UTC Date and Time of Day to read the absolute timestamp of the packet.</div>
 </div>
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">9. PCAP Four) What is the ATT&amp;CK subtechnique relating to this activity? (Format: TXXXX.xxx)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">T1071.004</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: The attacker used DNS traffic and TXT record queries to masquerade exfiltrated data as standard DNS lookups, corresponding to <code class="font-mono text-cyan-400">T1071.004</code> (Application Layer Protocol: DNS).</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Recognized that the attacker utilized DNS traffic to mask data exfiltration mimicking standard DNS query/response structures.</div>
 </div>
 <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Key Takeaways &amp; Security Insights</h2>
 <ul class="space-y-4 text-sm text-slate-300 font-sans my-4">
-<li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">ASN Mapping Value:</strong> An IP address alone offers limited context without identifying its owner. Autonomous System Names map corporate or user infrastructure to IP ranges, immediately revealing hosting providers like DigitalOcean (<code class="font-mono text-cyan-400">14061</code>) or Outernet (<code class="font-mono text-cyan-400">63949</code>).</div></li>
-<li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">DNS Tunneling Detection:</strong> Attackers frequently abuse DNS protocols (such as TXT records) for command and control or data exfiltration because DNS queries are rarely blocked by default corporate firewalls.</div></li>
-<li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Cryptomining Indicators:</strong> Unfamiliar outbound connections on non-standard ports directed toward commercial cloud providers often signify illicit cryptomining (<code class="font-mono text-cyan-400">T1496</code>) consuming internal compute resources.</div></li>
+<li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">ASN Mapping Value:</strong> An IP address alone provides limited context; mapping IP ranges to Autonomous System Names (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ASNs</code>) immediately identifies the hosting provider or organization associated with suspicious external infrastructure.</div></li>
+<li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">DNS Exfiltration Detection:</strong> Attackers frequently abuse application layer protocols like DNS (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">T1071.004</code>) via TXT queries to smuggle data past perimeter defenses unnoticed.</div></li>
+<li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Wireshark Time Formats:</strong> Familiarity with adjusting Wireshark's relative and absolute time display formats is critical for accurate incident reconstruction and timeline correlation.</div></li>
 </ul>
-</div>
-        </article>
-    </main>
+
+            </article>
+        </main>
+
+        <!-- RIGHT STICKY SIDEBAR: Progress Bar & Section Jump Links -->
+        <aside class="hidden lg:block sticky top-8">
+            <div class="bg-[#0B1120] border border-slate-800/80 rounded-2xl p-4 shadow-xl">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-slate-400">Progress</span>
+                    <span id="read-progress-pct" class="font-mono text-[10px] text-emerald-400">0%</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mb-4">
+                    <div id="read-progress-bar" class="h-full bg-emerald-400 transition-all duration-150" style="width: 0%"></div>
+                </div>
+                <p class="font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-2">On This Page</p>
+                <ul id="toc-list" class="space-y-1 max-h-[65vh] overflow-y-auto pr-1 text-xs font-mono"></ul>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Full-Res Screenshot Lightbox Modal -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-4" onclick="closeLightbox()">
+        <p id="lightbox-caption" class="font-mono text-xs text-slate-300 mb-3"></p>
+        <img id="lightbox-img" src="" alt="" class="max-w-[95vw] max-h-[88vh] object-contain rounded border border-slate-700 shadow-2xl" onclick="event.stopPropagation()" />
+        <button type="button" class="mt-4 font-mono text-xs text-slate-400 hover:text-white border border-slate-700 px-4 py-1.5 rounded" onclick="closeLightbox()">Close (Esc)</button>
+    </div>
+
+    <script>
+        // Lightbox
+        function openLightbox(src, caption) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = caption;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+            document.getElementById('lightbox-img').src = '';
+        }
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+        // Auto-build Scroll-Spy TOC (H2 sections + Q&A cards)
+        document.addEventListener('DOMContentLoaded', () => {
+            const article = document.querySelector('article');
+            const tocList = document.getElementById('toc-list');
+            const progressBar = document.getElementById('read-progress-bar');
+            const progressPct = document.getElementById('read-progress-pct');
+            if (!article || !tocList) return;
+
+            const targets = [];
+            let secIdx = 0;
+
+            article.querySelectorAll('h2, div.rounded-xl > p.font-medium').forEach((el) => {
+                const text = el.textContent.trim();
+                if (!text) return;
+                const isQuestion = el.tagName === 'P';
+                const id = el.id || `section-${secIdx++}`;
+                el.id = id;
+                el.classList.add('scroll-mt-8');
+
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = `#${id}`;
+                a.dataset.targetId = id;
+                a.className = isQuestion
+                    ? 'block py-1 pl-4 pr-2 rounded text-[11px] text-slate-500 hover:text-cyan-400 hover:bg-slate-800/40 truncate transition-colors border-l border-slate-800'
+                    : 'block py-1.5 px-2 rounded text-slate-300 hover:text-cyan-400 hover:bg-slate-800/40 truncate transition-colors font-semibold';
+                a.textContent = isQuestion ? text.slice(0, 32) + (text.length > 32 ? '…' : '') : text;
+                a.title = text;
+                li.appendChild(a);
+                tocList.appendChild(li);
+                targets.push({ el, link: a });
+            });
+
+            function updateProgress() {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 100;
+                progressBar.style.width = `${pct}%`;
+                progressPct.textContent = `${pct}%`;
+
+                let active = targets[0];
+                for (const item of targets) {
+                    if (item.el.getBoundingClientRect().top <= 140) active = item;
+                }
+                targets.forEach((item) => {
+                    item.link.classList.remove('text-emerald-400', 'bg-emerald-950/30', 'border-emerald-400');
+                });
+                if (active) {
+                    active.link.classList.add('text-emerald-400', 'bg-emerald-950/30', 'border-emerald-400');
+                }
+            }
+
+            window.addEventListener('scroll', updateProgress, { passive: true });
+            updateProgress();
+        });
+    </script>
 </body>
 </html>

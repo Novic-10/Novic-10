@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,22 +11,65 @@
     <meta name="ctf-category" content="Reverse Engineering">
     <meta name="ctf-description" content="">
     <meta name="ctf-tags" content="#Cyberchef #Zimmerman #DetectItEasy">
-    <meta name="ctf-tools" content="Sysinternals, Cyberchef, DetectItEasy">
+    <meta name="ctf-tools" content="Cyberchef, Zimmerman, DetectItEasy, Virustotal, Powershell">
+    <meta name="ctf-cardtags" content="Cyberchef, Zimmerman, DetectItEasy, Virustotal, Password Attack">
     <meta name="ctf-proof" content="https://blueteamlabs.online/achievement/share/172832/203">
-    <meta name="ctf-mitre" content="T1059.001, T1070.001, T1071.001, T1098, T1110.003">
-    <meta name="ctf-date" content="">
-    
+    <meta name="ctf-mitre" content="T1036, T1071, T1098, T1110.003">
+    <meta name="ctf-date" content="2026-08-24">
+
     <title>Anakus</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950">
-    <main class="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
-        <a href="../writeups.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-cyan-400 text-sm font-mono mb-8 transition-colors">
-            <i class="fa-solid fa-arrow-left text-xs"></i> Back to Writeups Dashboard
+
+    <!-- Top Mobile/Tablet Bar (hidden on large screens) -->
+    <div class="lg:hidden border-b border-slate-800/80 bg-slate-950/95 sticky top-0 z-40 px-4 py-3 flex items-center justify-between">
+        <a href="../writeups.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-cyan-400 text-xs font-mono">
+            <i class="fa-solid fa-arrow-left"></i> Dashboard
         </a>
-        <article class="prose prose-invert max-w-none space-y-6">
-            <div class="max-w-5xl mx-auto px-4 py-8">
+        <span class="font-mono text-xs text-slate-500 truncate max-w-[60%]">Anakus</span>
+    </div>
+
+    <div class="max-w-[1400px] mx-auto px-4 py-8 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)_240px] gap-8 items-start">
+
+        <!-- LEFT STICKY SIDEBAR: Profile & Navigation -->
+        <aside class="hidden lg:flex flex-col gap-5 sticky top-8">
+            <div class="bg-[#0B1120] border border-slate-800/80 rounded-2xl p-5 text-center shadow-xl">
+                <img src="../Assets/IMG/Mug_enhanced_smol.jpeg" alt="Oliver Hersee"
+                     class="w-24 h-24 rounded-full mx-auto object-cover border-2 border-cyan-800/70 mb-3 shadow-md"
+                     onerror="this.style.display='none'">
+                <h2 class="text-base font-bold text-slate-100">Oliver Hersee</h2>
+                <p class="font-mono text-xs text-cyan-400">SOC Analyst &amp; DFIR</p>
+            </div>
+
+            <nav class="bg-[#0B1120] border border-slate-800/80 rounded-2xl p-3 space-y-1 font-mono text-xs shadow-xl">
+                <a href="../writeups.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-arrow-left w-4 text-center"></i> Writeup Dashboard
+                </a>
+                <a href="../index.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-house w-4 text-center"></i> Portfolio Home
+                </a>
+                <a href="../index.html#certifications" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-certificate w-4 text-center"></i> Certifications
+                </a>
+                <hr class="border-slate-800/80 my-2">
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-brands fa-linkedin w-4 text-center"></i> LinkedIn
+                </a>
+                <a href="https://blueteamlabs.online/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-shield-halved w-4 text-center"></i> Blue Team Labs Online
+                </a>
+                <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-arrow-up w-4 text-center"></i> Back to Top
+                </button>
+            </nav>
+        </aside>
+
+        <!-- CENTER COLUMN: Main Writeup Content -->
+        <main class="min-w-0">
+            <article class="prose prose-invert max-w-none space-y-6">
+                
 <p class="font-mono text-xs text-slate-500 uppercase tracking-widest mb-2">// BLUE TEAM LABS ONLINE · WRITEUP</p>
 <h1 class="text-4xl sm:text-5xl font-bold text-slate-100 tracking-tight mb-4">Anakus</h1>
 <div class="flex flex-wrap gap-2 mb-6 font-mono text-xs font-semibold uppercase">
@@ -36,134 +79,209 @@
 <span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#Cyberchef</span><span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#Zimmerman</span><span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#DetectItEasy</span>
 </div>
 <div class="flex flex-wrap items-center gap-3 my-6 font-mono text-xs">
-<a href="../writeups.html" class="inline-flex items-center gap-2 bg-[#092b38] border border-cyan-800 text-cyan-400 hover:bg-cyan-900/50 px-4 py-2 rounded-lg transition-all"><i class="fa-solid fa-arrow-left text-xs"></i> BACK TO WRITEUPS DASHBOARD</a>
-<a href="https://blueteamlabs.online/achievement/share/172832/203" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-pink-500/40 text-pink-400 hover:bg-pink-500/10 px-3.5 py-1.5 rounded transition-all font-mono text-xs font-semibold uppercase">PROOF OF COMPLETION <i class="fas fa-arrow-right"></i></a>
+<a class="inline-flex items-center gap-2 bg-[#092b38] border border-cyan-800 text-cyan-400 hover:bg-cyan-900/50 px-4 py-2 rounded-lg transition-all" href="../writeups.html"><i class="fa-solid fa-arrow-left text-xs"></i> Back to Writeup Dashboard</a>
+<a class="inline-flex items-center gap-2 border border-pink-500/40 text-pink-400 hover:bg-pink-500/10 px-3.5 py-1.5 rounded transition-all font-mono text-xs font-semibold uppercase" href="https://blueteamlabs.online/achievement/share/172832/203" rel="noopener noreferrer" target="_blank">PROOF OF COMPLETION <i class="fas fa-arrow-right"></i></a>
 </div>
-
-<h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Executive Summary & Overview</h2>
+<h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Executive Summary &amp; Overview</h2>
 <p class="text-slate-300 text-sm sm:text-base leading-relaxed space-y-4 mb-8 font-sans">
-Loda Sukana is diving into the cybersecurity industry through a practical operational assessment (OA) at Tesserent, aiming to secure a Malware Analyst role with the referral of her senior DFIR analyst brother, Desi. The investigation challenges us to analyze threat logs, investigate packed DLL samples like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">lnrvmp.dll</code>, and examine payloads like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">hataker.exe</code> to uncover C2 connectivity, privilege escalation activity, and malicious PowerShell execution routines.
+The <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Anakus</code> investigation puts analysts in the shoes of a junior malware analyst candidate evaluating a set of suspicious artifacts and security logs. The investigation centers around two core binaries located on the analysis workstation: <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">hataker.exe</code> and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">lnrvmp.dll</code>. By leveraging tools such as <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Detect It Easy</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">SigCheck</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">TCPView</code>, and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Timeline Explorer</code>, we dissect the samples, evaluate file entropy and code-signing properties, identify C2 communications, and parse high-risk and medium-risk threat log telemetry.
 </p>
-
-<h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Execution Chain & MITRE ATT&CK Mapping</h2>
+<h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Execution Chain &amp; MITRE ATT&amp;CK Mapping</h2>
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-6 shadow-xl space-y-4">
-<p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 1 — Discovery & Analysis:</strong> The analyst inspects <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">lnrvmp.dll</code> using Detect It Easy and VirusTotal to evaluate file hashes, language properties, and high-entropy packed sections.</p>
-<p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 2 — Masquerading & Metadata Check:</strong> SigCheck is utilized to review code-signing certificates and uncover product name impersonation mimicking security vendors like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Sophos Anti-Virus</code>.</p>
-<p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 3 — Execution & C2 Channel:</strong> The alleged malware executable <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">hataker.exe</code> is executed in a controlled environment with Windows Defender enabled to trigger trojan identification and map outbound reverse shell activity via TCPview.</p>
-<p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 4 — Log Triage & Lateral Investigation:</strong> Threat logs are parsed using Timeline Explorer to enumerate high-risk and medium-risk alerts, identifying password spraying functions, log clearing actions, and administrative group modifications.</p>
+<p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 1 — Binary Analysis &amp; Disguise:</strong> The adversary deployed a packed DLL file (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">lnrvmp.dll</code>) that impersonates legitimate security software (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Sophos Anti-Virus</code>) to evade scrutiny, utilizing an unsigned image and highly entropic sections.</p>
+<p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 2 — Execution &amp; Meterpreter Payload:</strong> The accompanying executable <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">hataker.exe</code> was executed, triggering Windows Defender heuristics to identify it as a Meterpreter reverse shell payload.</p>
+<p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 3 — Command and Control Establishment:</strong> The malware established an outbound connection back to an external C2 relay using dynamic tunneling infrastructure via <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ngrok</code>.</p>
+<p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 4 — Lateral Movement &amp; Credential Access:</strong> Threat telemetry reveals credential harvesting attempts using specialized PowerShell functions alongside service termination and log clearing activities.</p>
 </div>
-
 <div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
 <table class="w-full text-left border-collapse text-xs font-mono">
-<thead class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider">
+<thead>
 <tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider"><th class="py-3 px-4">STAGE</th><th class="py-3 px-4">TECHNIQUE / SUB-TECHNIQUE</th><th class="py-3 px-4">MITRE ID</th><th class="py-3 px-4">OBSERVED EVIDENCE / IOCs</th></tr>
 </thead>
 <tbody>
-<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Execution</td><td class="py-3 px-4 text-slate-200 font-sans">Command and Scripting Interpreter: PowerShell</td><td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1059.001</td><td class="py-3 px-4 text-slate-300 font-sans break-words">457 instances of Potentially Malicious PwSh alerts</td></tr>
-<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Credential Access</td><td class="py-3 px-4 text-slate-200 font-sans">Brute Force: Password Spraying</td><td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1110.003</td><td class="py-3 px-4 text-slate-300 font-sans break-words">Execution of Invoke-LocalPasswordSpray function</td></tr>
-<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Command and Control</td><td class="py-3 px-4 text-slate-200 font-sans">Application Layer Protocol: Web Protocols</td><td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1071.001</td><td class="py-3 px-4 text-slate-300 font-sans break-words">Outbound connections to 0.tcp.ngrok.io</td></tr>
-<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Defense Evasion</td><td class="py-3 px-4 text-slate-200 font-sans">Indicator Removal on Host: Clear Windows Event Logs</td><td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1070.001</td><td class="py-3 px-4 text-slate-300 font-sans break-words">Important Log File Cleared alert entries</td></tr>
-<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Persistence</td><td class="py-3 px-4 text-slate-200 font-sans">Account Manipulation: Domain or Local Account Modification</td><td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1098</td><td class="py-3 px-4 text-slate-300 font-sans break-words">User added to local administrators group</td></tr>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Defense Evasion</td><td class="py-3 px-4 text-slate-200 font-sans">Masquerading</td><td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1036</td><td class="py-3 px-4 text-slate-300 font-sans break-words"><code class="font-mono text-cyan-400">lnrvmp.dll</code> impersonating Sophos Anti-Virus</td></tr>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Command and Control</td><td class="py-3 px-4 text-slate-200 font-sans">Application Layer Protocol</td><td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1071</td><td class="py-3 px-4 text-slate-300 font-sans break-words"><code class="font-mono text-cyan-400">0.tcp.ngrok.io</code> outbound tunnel</td></tr>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Credential Access</td><td class="py-3 px-4 text-slate-200 font-sans">Brute Force: Password Spraying</td><td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1110.003</td><td class="py-3 px-4 text-slate-300 font-sans break-words"><code class="font-mono text-cyan-400">Invoke-LocalPasswordSpray</code> function</td></tr>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Persistence</td><td class="py-3 px-4 text-slate-200 font-sans">Account Manipulation</td><td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1098</td><td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1098</td><td class="py-3 px-4 text-slate-300 font-sans break-words">User added to local group (<code class="font-mono text-cyan-400">Administrators</code>)</td></tr>
 </tbody>
 </table>
 </div>
-
 <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Asset Information</h2>
 <div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
 <table class="w-full text-left border-collapse text-xs font-mono">
-<thead class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider">
+<thead>
 <tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider"><th class="py-3 px-4">HOSTNAME</th><th class="py-3 px-4">SUMMARY</th></tr>
 </thead>
 <tbody>
-<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold break-all">Investigation VM</td><td class="py-3 px-4 text-slate-300 break-words font-sans">Analysis workstation containing investigation binaries, threat logs, and security tools.</td></tr>
-<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold break-all">C2 Endpoint (Ngrok)</td><td class="py-3 px-4 text-slate-300 break-words font-sans">External tunneling relay target <code class="font-mono text-cyan-400">0.tcp.ngrok.io</code> utilized by <code class="font-mono text-cyan-400">hataker.exe</code>.</td></tr>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold break-all">C:\Users\BTLOTest\Desktop\Investigation\Malware\hataker.exe</td><td class="py-3 px-4 text-slate-300 break-words font-sans">Suspicious executable identified as a Meterpreter reverse shell payload (SHA256: <code class="font-mono text-cyan-400">4CF89D9EA959A91B8D8253A6A9F7B375963C953135EE9AB3CF336E5CE0DABC49</code>).</td></tr>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold break-all">C:\Users\BTLOTest\Desktop\Investigation\Malware\lnrvmp.dll</td><td class="py-3 px-4 text-slate-300 break-words font-sans">Packed DLL sample impersonating Sophos Anti-Virus (SHA256: <code class="font-mono text-cyan-400">FB20FC4E474369E6D8626BE3EF6E79027C2DB3BA0A46F7B68C6981D6859D6D32</code>).</td></tr>
 </tbody>
 </table>
 </div>
-
-<h2 class="text-2xl font-bold text-slate-100 mb-6 font-sans">Question & Answer Solutions</h2>
-<p class="text-slate-300 text-sm sm:text-base font-sans mb-6">Let&apos;s walk through each investigation question in order, tracing how each artifact and memory or log clue points to the answer.</p>
-
+<h2 class="text-2xl font-bold text-slate-100 mb-6 font-sans">Question &amp; Answer Solutions</h2>
+<p class="text-slate-300 text-sm sm:text-base font-sans mb-6">Let's walk through each investigation question in order, tracing how each artifact and memory or log clue points to the answer.</p>
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-<p class="text-slate-200 text-sm font-sans font-medium">1. Using Detect it Easy, what is the SHA256 hash of the malware in question (lnrvmp.dll), and what language was it written in? Feel free to utilize VirusTotal to garner more information (Format: SHA256, Language)</p>
+<p class="text-slate-200 text-sm font-sans font-medium">1. Using Detect it Easy, what is the SHA256 hash of the malware in question (lnrvmp.dll), and what language was it written in? (Format: SHA256, Language)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">fb20fc4e474369e6d8626be3ef6e79027c2db3ba0a46f7b68c6981d6859d6d32, C/C++</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Computed using <code class="font-mono text-cyan-400">Get-FileHash -path $dll -Algorithm SHA256</code> and cross-referenced with Detect It Easy analysis.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Ran <code class="font-mono text-cyan-400">Get-FileHash -path $dll -Algorithm SHA2ensible</code> in PowerShell to compute the SHA256 hash, and inspected the binary properties in Detect It Easy to determine the compilation language.</div>
 </div>
-
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">2. The total entropy value in Detect it Easy gives us a general indication of the randomness across the entire file, but the presence of a highly entropic-packed section indicates a portion of the file containing data that has been compressed—packed. Usually, an entropy above 7.2 is considered malicious, what is the name of this section in question? (Format: .xxxx)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">.rsrc</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Inspected VirusTotal under Sections to identify the section exhibiting an entropy value exceeding 7.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Checked VirusTotal under the Sections tab to identify which section exhibited an abnormally high entropy level exceeding the threshold.</div>
 </div>
-
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">3. Given the file’s entropy level, reputation on VirusTotal, and weird characteristics, it is clear that is malicious. However, attackers will sometimes use the names of security companies in their malware to bypass detection. In this case, what product name is this malware impersonating? (Format: Product Name)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Sophos Anti-Virus</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Executed <code class="font-mono text-cyan-400">.\sigcheck.exe -a $dll</code> to examine embedded metadata and discover the impersonated product name.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Executed <code class="font-mono text-cyan-400">.\sigcheck.exe -a $dll</code> to extract embedded metadata and product naming information.</div>
 </div>
-
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-<p class="text-slate-200 text-sm font-sans font-medium">4. Using SigCheck, let&apos;s see if the file has been signed with a code-signing certificate—proving its validity. Include the “Verified” status and “Signing date” also known as Link Date (Format: Status, X:XX PM X/X/XXXX)</p>
+<p class="text-slate-200 text-sm font-sans font-medium">4. Using SigCheck, let's see if the file has been signed with a code-signing certificate—proving its validity. Include the “Verified” status and “Signing date” also known as Link Date (Format: Status, X:XX PM X/X/XXXX)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Unsigned, 4:59 PM 9/1/2022</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: SigCheck analysis confirmed the binary lacked a valid digital signature and extracted the link date.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Parsed the output of <code class="font-mono text-cyan-400">.\sigcheck.exe -a $dll</code> to review signature validity and link timestamp.</div>
 </div>
-
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">5. Let’s look at the alleged malware “hataker.exe”. Judging from its hash, it is not apparent on most malware platforms—albeit, it does not exclude its maliciousness. Turn on Windows Defender and run the malware until it picks it up. What is the name given to this alleged, malicious trojan-type program? (Format: Trojan:full name)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Trojan:Win32/Meterpreter.RPZ!MTB</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Enabled Windows Defender threat protection in system settings and executed <code class="font-mono text-cyan-400">hataker.exe</code> to trigger quarantine detection.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Enabled virus &amp; threat protection within system settings and executed <code class="font-mono text-cyan-400">hataker.exe</code> to trigger Windows Defender heuristics and capture the threat name.</div>
 </div>
-
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">6. Interestingly, now knowing the trojan type for the “hataker.exe”, we can safely assume the attacker was planning to initiate a connection from the victim’s endpoint to its command and control server. What is this method called? (Format: Xxxxxxx Xxxxx)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Reverse Shell</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Meterpreter payloads typically establish an outbound communication channel back to the listener interface.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Correlated the Meterpreter payload characteristics with standard post-exploitation connection mechanisms.</div>
 </div>
-
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">7. Sticking to the same context, let’s dissect the malware further. What dynamic domain is the malware “hataker.exe” using to establish a connection back to the attacker’s system? (Format: Domain name)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">0.tcp.ngrok.io</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Inspected active network connections using TCPview during execution and resolved the destination IP against VirusTotal.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Ran <code class="font-mono text-cyan-400">TCPView</code> to observe active connections generated by the malware, then checked destination IPs against VirusTotal to resolve the dynamic tunneling domain.</div>
 </div>
-
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">8. Using Timeline Explorer, look at the “Threat Logs” from the incident, how many high-risk alerts were tracked? (Format: Count)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">6</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Parsed <code class="font-mono text-cyan-400">Log_threat.csv</code> in Timeline Explorer and filtered for high-risk alert levels.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Opened <code class="font-mono text-cyan-400">Log_threat.csv</code> in Timeline Explorer and filtered or grouped by alert risk level.</div>
 </div>
-
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">9. What are the two “Rule Titles” with the highest count under the high-risk alerts level group—in respective order? (Format: Rule Title 1, Rule Title 2)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Important Log File Cleared, Important Windows Service Terminated With Error</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Grouped and sorted high-risk alert rule titles within Timeline Explorer.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Analyzed the high-risk category in Timeline Explorer to tally rule frequency.</div>
 </div>
-
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">10. Examine the last “Rule Title” for the high-risk alerts level group: what MITRE ID does this correspond to and what is the TgtGrp in question? (Format: TechniqueID, TgtGrp)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">T1098, Administrators</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Identified the &quot;User added to local group&quot; rule indicating target group <code class="font-mono text-cyan-400">Administrators</code>, mapped to MITRE ATT&CK <code class="font-mono text-cyan-400">T1098</code>.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Inspected the "User added to local group" rule entry in Timeline Explorer to identify the target group (<code class="font-mono text-cyan-400">Administrators</code>) and mapped it to MITRE ATT&amp;CK <code class="font-mono text-cyan-400">T1098</code>.</div>
 </div>
-
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">11. Looking at the medium-risk level alerts, what is the “Rule Title” and count of the popular alert group? (Format: Rule Title, Count)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Potentially Malicious PwSh, 457</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Filtered threat logs by medium-risk level to locate PowerShell execution frequency.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Filtered medium-risk telemetry in Timeline Explorer to find the most frequent alert rule.</div>
 </div>
-
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">12. What function was used for the password spray attack? Lists its MITRE ID for this type of attack as well (Format: powershell-function, TXXXX.xxx)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Invoke-LocalPasswordSpray, T1110.003</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Correlated script block and command-line logging to extract the password spraying function name and its corresponding MITRE sub-technique.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Searched PowerShell logs and investigation artifacts for password attack functions and mapped them to the corresponding MITRE ATT&amp;CK sub-technique.</div>
 </div>
-
-<h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Key Takeaways & Security Insights</h2>
+<h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Key Takeaways &amp; Security Insights</h2>
 <ul class="space-y-4 text-sm text-slate-300 font-sans my-4">
-<li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Packed Binaries & Masquerading:</strong> Malicious samples often employ high-entropy sections and vendor metadata impersonation to evade basic static detection.</div></li>
-<li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Tunneling Services:</strong> Attackers frequently leverage dynamic DNS and tunneling platforms like Ngrok (<code class="font-mono text-cyan-400">0.tcp.ngrok.io</code>) to proxy reverse shells past network perimeters.</div></li>
-<li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Log Triage Efficiency:</strong> Tools like Timeline Explorer are essential for structuring and pivoting through CSV-based threat logs to uncover brute-force routines and administrative account manipulations.</div></li>
+<li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Binary Masquerading:</strong> Attackers frequently leverage legitimate product names (such as <code class="font-mono text-cyan-400">Sophos Anti-Virus</code>) and unsigned binaries to blend in with normal administrative or security software.</div></li>
+<li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Dynamic Tunneling &amp; C2:</strong> Utilization of services like <code class="font-mono text-cyan-400">ngrok</code> allows adversaries to rapidly establish outbound reverse shell tunnels while masking true destination infrastructure.</div></li>
+<li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Log Telemetry Correlation:</strong> Structured timeline tools such as <code class="font-mono text-cyan-400">Timeline Explorer</code> are essential for quickly surfacing high-risk events, service terminations, and account manipulations during incident response.</div></li>
 </ul>
-</div>
-        </article>
-    </main>
+
+            </article>
+        </main>
+
+        <!-- RIGHT STICKY SIDEBAR: Progress Bar & Section Jump Links -->
+        <aside class="hidden lg:block sticky top-8">
+            <div class="bg-[#0B1120] border border-slate-800/80 rounded-2xl p-4 shadow-xl">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-slate-400">Progress</span>
+                    <span id="read-progress-pct" class="font-mono text-[10px] text-emerald-400">0%</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mb-4">
+                    <div id="read-progress-bar" class="h-full bg-emerald-400 transition-all duration-150" style="width: 0%"></div>
+                </div>
+                <p class="font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-2">On This Page</p>
+                <ul id="toc-list" class="space-y-1 max-h-[65vh] overflow-y-auto pr-1 text-xs font-mono"></ul>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Full-Res Screenshot Lightbox Modal -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-4" onclick="closeLightbox()">
+        <p id="lightbox-caption" class="font-mono text-xs text-slate-300 mb-3"></p>
+        <img id="lightbox-img" src="" alt="" class="max-w-[95vw] max-h-[88vh] object-contain rounded border border-slate-700 shadow-2xl" onclick="event.stopPropagation()" />
+        <button type="button" class="mt-4 font-mono text-xs text-slate-400 hover:text-white border border-slate-700 px-4 py-1.5 rounded" onclick="closeLightbox()">Close (Esc)</button>
+    </div>
+
+    <script>
+        // Lightbox
+        function openLightbox(src, caption) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = caption;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+            document.getElementById('lightbox-img').src = '';
+        }
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+        // Auto-build Scroll-Spy TOC (H2 sections + Q&A cards)
+        document.addEventListener('DOMContentLoaded', () => {
+            const article = document.querySelector('article');
+            const tocList = document.getElementById('toc-list');
+            const progressBar = document.getElementById('read-progress-bar');
+            const progressPct = document.getElementById('read-progress-pct');
+            if (!article || !tocList) return;
+
+            const targets = [];
+            let secIdx = 0;
+
+            article.querySelectorAll('h2, div.rounded-xl > p.font-medium').forEach((el) => {
+                const text = el.textContent.trim();
+                if (!text) return;
+                const isQuestion = el.tagName === 'P';
+                const id = el.id || `section-${secIdx++}`;
+                el.id = id;
+                el.classList.add('scroll-mt-8');
+
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = `#${id}`;
+                a.dataset.targetId = id;
+                a.className = isQuestion
+                    ? 'block py-1 pl-4 pr-2 rounded text-[11px] text-slate-500 hover:text-cyan-400 hover:bg-slate-800/40 truncate transition-colors border-l border-slate-800'
+                    : 'block py-1.5 px-2 rounded text-slate-300 hover:text-cyan-400 hover:bg-slate-800/40 truncate transition-colors font-semibold';
+                a.textContent = isQuestion ? text.slice(0, 32) + (text.length > 32 ? '…' : '') : text;
+                a.title = text;
+                li.appendChild(a);
+                tocList.appendChild(li);
+                targets.push({ el, link: a });
+            });
+
+            function updateProgress() {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 100;
+                progressBar.style.width = `${pct}%`;
+                progressPct.textContent = `${pct}%`;
+
+                let active = targets[0];
+                for (const item of targets) {
+                    if (item.el.getBoundingClientRect().top <= 140) active = item;
+                }
+                targets.forEach((item) => {
+                    item.link.classList.remove('text-emerald-400', 'bg-emerald-950/30', 'border-emerald-400');
+                });
+                if (active) {
+                    active.link.classList.add('text-emerald-400', 'bg-emerald-950/30', 'border-emerald-400');
+                }
+            }
+
+            window.addEventListener('scroll', updateProgress, { passive: true });
+            updateProgress();
+        });
+    </script>
 </body>
 </html>

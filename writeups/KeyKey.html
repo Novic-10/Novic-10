@@ -1,204 +1,216 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="ctf-title" content="KeyKey">
-    <meta name="ctf-status" content="Retired">
-    <meta name="ctf-pass-hash" content="">
+    <meta name="ctf-status" content="Active">
+    <meta name="ctf-pass-hash" content="a5da759541674d6ae1dd5c41ac8b22f150fc25c7814fd0f3cc4f37ef1e25b11d">
     <meta name="ctf-platform" content="Blue Team Labs Online">
     <meta name="ctf-difficulty" content="Easy">
     <meta name="ctf-category" content="Reverse Engineering">
     <meta name="ctf-description" content="">
     <meta name="ctf-tags" content="#IDAPro #Wireshark #Cyberchef">
     <meta name="ctf-tools" content="IDA, Wireshark, Cyberchef">
+    <meta name="ctf-cardtags" content="IDA, Wireshark, Cyberchef">
     <meta name="ctf-proof" content="https://blueteamlabs.online/achievement/share/172832/258">
-    <meta name="ctf-mitre" content="T1027, T1056, T1056.001, T1567">
+    <meta name="ctf-mitre" content="T1027, T1056.001, T1567">
     <meta name="ctf-date" content="2026-10-21">
-    
     <title>KeyKey</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950">
-    <main class="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
-        <a href="../writeups.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-cyan-400 text-sm font-mono mb-8 transition-colors">
-            <i class="fa-solid fa-arrow-left text-xs"></i> Back to Writeup Dashboard
-        </a>
-        <article class="prose prose-invert max-w-none space-y-6">
-            <div class="max-w-5xl mx-auto px-4 py-8">
-<!-- INKSEC HEADER STRUCTURE -->
-<p class="font-mono text-xs text-slate-500 uppercase tracking-widest mb-2">// BLUE TEAM LABS ONLINE · WRITEUP</p>
-<h1 class="text-4xl sm:text-5xl font-bold text-slate-100 tracking-tight mb-4">KeyKey</h1>
-<!-- Metadata Pill Badges -->
-<div class="flex flex-wrap gap-2 mb-6 font-mono text-xs font-semibold uppercase">
-<span class="bg-cyan-950/80 text-cyan-400 border border-cyan-800/80 px-3 py-1 rounded">Blue Team Labs Online</span>
-<span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">Medium</span>
-<span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">Malware Analysis</span>
-<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#Keylogger</span>
-<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#Wireshark</span>
-<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#Ghidra</span>
-<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#CyberChef</span>
-</div>
-<!-- Action Buttons (Pill Bar) -->
-<div class="flex flex-wrap items-center gap-3 my-6 font-mono text-xs">
-<a class="inline-flex items-center gap-2 bg-[#092b38] border border-cyan-800 text-cyan-400 hover:bg-cyan-900/50 px-4 py-2 rounded-lg transition-all" href="../writeups.html"><i class="fa-solid fa-arrow-left text-xs"></i> Back to Writeup Dashboard</a>
-<a class="inline-flex items-center gap-2 border border-pink-500/40 text-pink-400 hover:bg-pink-500/10 px-3.5 py-1.5 rounded transition-all font-mono text-xs font-semibold uppercase" href="#" rel="noopener noreferrer" target="_blank">PROOF OF COMPLETION <i class="fas fa-arrow-right"></i></a>
-</div>
-<!-- 1. Executive Summary & Overview -->
-<section class="mb-10">
-<h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Executive Summary &amp; Overview</h2>
-<div class="text-slate-300 text-sm sm:text-base leading-relaxed space-y-4 mb-8 font-sans">
-<p>
-        The <code class="font-mono text-cyan-400 font-semibold">KeyKey</code> investigation focuses on analyzing a custom Linux keylogger binary and associated network traffic capture. Threat actors frequently deploy input-monitoring components to harvest sensitive operational secrets, credentials, and project names from compromised Linux workstations.
-      </p>
-<p>
-        During this investigation, we combine static reverse engineering techniques using <code class="font-mono text-cyan-400 font-semibold">Ghidra</code> with dynamic network packet inspection in <code class="font-mono text-cyan-400 font-semibold">Wireshark</code> and data transformation via <code class="font-mono text-cyan-400 font-semibold">CyberChef</code>. By tracing event file handles, deobfuscating encryption routines, and inspecting HTTP data payloads, we successfully uncover the exfiltrated sensitive details and credential leaks.
-      </p>
-</div>
-</section>
-<!-- 2. Execution Chain & MITRE ATT&CK Mapping -->
-<section class="mb-10">
-<h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Execution Chain &amp; MITRE ATT&amp;CK Mapping</h2>
-<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-6 shadow-xl space-y-4">
-<p class="text-slate-300 text-sm font-sans leading-relaxed">
-<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 1 — Input Device Interception:</strong> The malware opens Linux event-based input files under <code class="font-mono text-cyan-400">/dev/input/</code> to capture raw keystrokes directly from the hardware devices.
-      </p>
-<p class="text-slate-300 text-sm font-sans leading-relaxed">
-<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 2 — Local File Staging:</strong> Keystrokes are buffered and logged locally into a designated path template format before being processed for exfiltration.
-      </p>
-<p class="text-slate-300 text-sm font-sans leading-relaxed">
-<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 3 — Data Obfuscation &amp; Encoding:</strong> Prior to transmission over the network, the logged content undergoes an <code class="font-mono text-cyan-400">XOR</code> encryption transformation to evade basic signature inspections.
-      </p>
-<p class="text-slate-300 text-sm font-sans leading-relaxed">
-<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 4 — Exfiltration Over HTTP:</strong> The obfuscated keylogs are packaged into HTTP POST requests and sent across the network to an attacker-controlled remote server.
-      </p>
-</div>
-<!-- MITRE ATT&CK Table -->
-<div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
-<table class="w-full text-left border-collapse text-xs font-mono">
-<thead>
-<tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider">
-<th class="py-3 px-4">STAGE</th>
-<th class="py-3 px-4">TECHNIQUE / SUB-TECHNIQUE</th>
-<th class="py-3 px-4">MITRE ID</th>
-<th class="py-3 px-4">OBSERVED EVIDENCE / IOCs</th>
-</tr>
-</thead>
-<tbody>
-<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-<td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Collection</td>
-<td class="py-3 px-4 text-slate-200 font-sans">Input Capture</td>
-<td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1056.001</td>
-<td class="py-3 px-4 text-slate-300 font-sans break-words">Accesses <code class="font-mono text-cyan-400">/dev/input/event1</code> to record user keystrokes.</td>
-</tr>
-<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-<td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Credential Access</td>
-<td class="py-3 px-4 text-slate-200 font-sans">Keylogging</td>
-<td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1056</td>
-<td class="py-3 px-4 text-slate-300 font-sans break-words">Logs credentials and sensitive project inputs to <code class="font-mono text-cyan-400">/home/%s/Public/stderr%d.log</code>.</td>
-</tr>
-<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-<td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Defense Evasion</td>
-<td class="py-3 px-4 text-slate-200 font-sans">Obfuscated Files or Information</td>
-<td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1027</td>
-<td class="py-3 px-4 text-slate-300 font-sans break-words">Applies an <code class="font-mono text-cyan-400">XOR</code> encryption operation to keystroke payloads before transmission.</td>
-</tr>
-<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-<td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Exfiltration</td>
-<td class="py-3 px-4 text-slate-200 font-sans">Exfiltration Over Web Service</td>
-<td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1567</td>
-<td class="py-3 px-4 text-slate-300 font-sans break-words">Transmits logs via HTTP POST requests to <code class="font-mono text-cyan-400">http://ubuntuserverr.com:8080</code>.</td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-<!-- 3. Asset Information Table -->
-<section class="mb-10">
-<h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Asset Information</h2>
-<div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
-<table class="w-full text-left border-collapse text-xs font-mono">
-<thead>
-<tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider">
-<th class="py-3 px-4">HOSTNAME</th>
-<th class="py-3 px-4">SUMMARY</th>
-</tr>
-</thead>
-<tbody>
-<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-<td class="py-3 px-4 text-cyan-400 font-semibold break-all">ubuntuserverr.com</td>
-<td class="py-3 px-4 text-slate-300 break-words font-sans">External command and control / log collection server listening on port <code class="font-mono text-cyan-400">8080</code> receiving HTTP POST keystroke payloads.</td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-<!-- 4. Question & Answer Solutions -->
-<section class="mb-10">
-<h2 class="text-2xl font-bold text-slate-100 mb-6 font-sans">Question &amp; Answer Solutions</h2>
-<p class="text-slate-300 text-sm sm:text-base font-sans mb-6">Let's walk through each investigation question in order, tracing how each artifact and memory or log clue points to the answer.</p>
-<!-- Q1 -->
-<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-<p class="text-slate-200 text-sm font-sans font-medium">1. Which event-based input device file is used by the malware?</p>
-<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">/dev/input/event1</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Linux keylogger binaries interface directly with kernel event nodes under <code class="font-mono text-cyan-400">/dev/input/</code> to read raw hardware input streams. Static analysis of strings and device references reveals interaction with <code class="font-mono text-cyan-400">/dev/input/event1</code>.</p>
-<figure class="my-6">
-<img alt="Keylogger device reference analysis" class="rounded-lg border border-slate-700/80 w-full shadow-md hover:border-slate-600 transition-all" src="images/BTLO_keykey_hexKey35 3.png"/>
-<figcaption class="text-xs text-center text-slate-400 mt-2 font-mono">Keylogger device reference analysis</figcaption>
-</figure>
-</div>
-<!-- Q2 -->
-<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-<p class="text-slate-200 text-sm font-sans font-medium">2. To which external server is the malware sending the key logs?</p>
-<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">http://ubuntuserverr.com:8080</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Examining the network capture in <code class="font-mono text-cyan-400">Wireshark</code> highlights outbound HTTP POST requests containing intercepted keystrokes directed toward this external domain and port.</p>
-</div>
-<!-- Q3 -->
-<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-<p class="text-slate-200 text-sm font-sans font-medium">3. What is the location of the key log file?</p>
-<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">/home/%s/Public/stderr%d.log</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Reviewing the binary strings tab (accessible after utilizing search features or shifting string lists) uncovers the local staging path template utilized to save keystrokes before exfiltration.</p>
-</div>
-<!-- Q4 -->
-<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-<p class="text-slate-200 text-sm font-sans font-medium">4. Which encryption operation is the malware performing on the content before sending it to the attacker-controlled server?</p>
-<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">XOR</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Located by searching for function references related to <code class="font-mono text-cyan-400">_curl_easy_setopt</code> and tracing cross-references (<code class="font-mono text-cyan-400">xrefs</code>) back through the data encoding routine, confirming an <code class="font-mono text-cyan-400">XOR</code> cipher operation.</p>
-</div>
-<!-- Q5 -->
-<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-<p class="text-slate-200 text-sm font-sans font-medium">5. Using Network logs, find out what the secret project name was.</p>
-<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Project sunset</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Exporting the HTTP packet payloads from <code class="font-mono text-cyan-400">Wireshark</code> and piping them through <code class="font-mono text-cyan-400">CyberChef</code> using the <code class="font-mono text-cyan-400">XOR</code> decryption recipe along with the discovered hex key successfully recovers plaintext telemetry detailing the project.</p>
-</div>
-<!-- Q6 -->
-<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-<p class="text-slate-200 text-sm font-sans font-medium">6. Can you find the password that got leaked in the key log file?</p>
-<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">supersecretp2ssw0rd</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Following the exact same decryption workflow as Question 5 in <code class="font-mono text-cyan-400">CyberChef</code> exposes user typing sessions containing cleartext credentials submitted during authenticated workflows.</p>
-</div>
-</section>
-<!-- 5. Key Takeaways & Security Insights -->
-<section class="mb-10">
-<h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Key Takeaways &amp; Security Insights</h2>
-<ul class="space-y-4 text-sm text-slate-300 font-sans my-4">
-<li class="flex items-start gap-2">
-<span class="text-cyan-400 mt-1">•</span>
-<div><strong class="text-cyan-400 font-semibold font-mono">Kernel Input Monitoring Risks:</strong> Linux systems should restrict user-level access to <code class="font-mono text-cyan-400">/dev/input/</code> nodes to prevent unprivileged processes from harvesting hardware input events.</div>
-</li>
-<li class="flex items-start gap-2">
-<span class="text-cyan-400 mt-1">•</span>
-<div><strong class="text-cyan-400 font-semibold font-mono">Lightweight Obfuscation Detection:</strong> Simple cryptographic routines such as XOR operations can be rapidly identified via reverse engineering cross-references and reversed in utility tools like CyberChef.</div>
-</li>
-<li class="flex items-start gap-2">
-<span class="text-cyan-400 mt-1">•</span>
-<div><strong class="text-cyan-400 font-semibold font-mono">Network Visibility &amp; Egress Filtering:</strong> Monitoring outbound HTTP POST requests to unverified external domains (such as <code class="font-mono text-cyan-400">ubuntuserverr.com</code>) provides critical telemetry for catching data exfiltration attempts in progress.</div>
-</li>
-</ul>
-</section>
-</div>
-        </article>
-    </main>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950 min-h-screen flex items-center justify-center">
+
+    <!-- Decrypted 3-Column Layout (Hidden by default) -->
+    <div id="decrypted-wrapper" class="hidden w-full max-w-[1400px] mx-auto px-4 py-8 sm:px-6 lg:px-8">
+        <!-- Mobile/Tablet Top Bar -->
+        <div class="lg:hidden border-b border-slate-800/80 bg-slate-950/95 sticky top-0 z-40 px-4 py-3 mb-6 flex items-center justify-between">
+            <a href="../writeups.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-cyan-400 text-xs font-mono">
+                <i class="fa-solid fa-arrow-left"></i> Dashboard
+            </a>
+            <span class="font-mono text-xs text-slate-500 truncate max-w-[60%]">KeyKey</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)_240px] gap-8 items-start">
+            <!-- LEFT STICKY SIDEBAR -->
+            <aside class="hidden lg:flex flex-col gap-5 sticky top-8">
+                <div class="bg-[#0B1120] border border-slate-800/80 rounded-2xl p-5 text-center shadow-xl">
+                    <img src="../Assets/IMG/Mug_enhanced_smol.jpeg" alt="Oliver Hersee"
+                         class="w-24 h-24 rounded-full mx-auto object-cover border-2 border-cyan-800/70 mb-3 shadow-md"
+                         onerror="this.style.display='none'">
+                    <h2 class="text-base font-bold text-slate-100">Oliver Hersee</h2>
+                    <p class="font-mono text-xs text-cyan-400">SOC Analyst &amp; DFIR</p>
+                </div>
+
+                <nav class="bg-[#0B1120] border border-slate-800/80 rounded-2xl p-3 space-y-1 font-mono text-xs shadow-xl">
+                    <a href="../writeups.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                        <i class="fa-solid fa-arrow-left w-4 text-center"></i> Writeup Dashboard
+                    </a>
+                    <a href="../index.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                        <i class="fa-solid fa-house w-4 text-center"></i> Portfolio Home
+                    </a>
+                    <a href="../index.html#certifications" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                        <i class="fa-solid fa-certificate w-4 text-center"></i> Certifications
+                    </a>
+                    <hr class="border-slate-800/80 my-2">
+                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                        <i class="fa-brands fa-linkedin w-4 text-center"></i> LinkedIn
+                    </a>
+                    <a href="https://blueteamlabs.online/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                        <i class="fa-solid fa-shield-halved w-4 text-center"></i> Blue Team Labs Online
+                    </a>
+                    <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-slate-800/60 transition-colors">
+                        <i class="fa-solid fa-arrow-up w-4 text-center"></i> Back to Top
+                    </button>
+                </nav>
+            </aside>
+
+            <!-- CENTER COLUMN -->
+            <main class="min-w-0">
+                <article id="decrypted-content" class="prose prose-invert max-w-none space-y-6"></article>
+            </main>
+
+            <!-- RIGHT STICKY SIDEBAR -->
+            <aside class="hidden lg:block sticky top-8">
+                <div class="bg-[#0B1120] border border-slate-800/80 rounded-2xl p-4 shadow-xl">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-slate-400">Progress</span>
+                        <span id="read-progress-pct" class="font-mono text-[10px] text-emerald-400">0%</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mb-4">
+                        <div id="read-progress-bar" class="h-full bg-emerald-400 transition-all duration-150" style="width: 0%"></div>
+                    </div>
+                    <p class="font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-2">On This Page</p>
+                    <ul id="toc-list" class="space-y-1 max-h-[65vh] overflow-y-auto pr-1 text-xs font-mono"></ul>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Full-Res Screenshot Lightbox Modal -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-4" onclick="closeLightbox()">
+        <p id="lightbox-caption" class="font-mono text-xs text-slate-300 mb-3"></p>
+        <img id="lightbox-img" src="" alt="" class="max-w-[95vw] max-h-[88vh] object-contain rounded border border-slate-700 shadow-2xl" onclick="event.stopPropagation()" />
+        <button type="button" class="mt-4 font-mono text-xs text-slate-400 hover:text-white border border-slate-700 px-4 py-1.5 rounded" onclick="closeLightbox()">Close (Esc)</button>
+    </div>
+
+    <!-- Password Prompt Card -->
+    <div id="unlock-card" class="bg-[#0B1120] border border-cyan-800/60 rounded-2xl max-w-md w-full p-8 shadow-2xl">
+        <div class="text-center mb-6">
+            <div class="w-12 h-12 bg-amber-950/40 border border-amber-800/60 rounded-full flex items-center justify-center mx-auto mb-3">
+                <i class="fas fa-lock text-amber-400 text-lg"></i>
+            </div>
+            <h2 class="text-xl font-bold font-sans text-cyan-400">KeyKey</h2>
+            <p class="text-xs font-mono text-slate-400 mt-1">Password protected per Platform Guidelines - Password available on recruiter request</p>
+        </div>
+        <form id="decrypt-form" class="space-y-4">
+            <div>
+                <label for="page-password" class="block font-mono text-xs text-cyan-600/90 mb-2 uppercase">Enter Passcode to Decrypt</label>
+                <input type="password" id="page-password" placeholder="••••••••" required autofocus
+                       class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 font-mono text-cyan-400 focus:outline-none focus:border-cyan-400 text-center tracking-widest">
+            </div>
+            <div id="decrypt-error" class="hidden font-mono text-xs text-rose-400 bg-rose-950/30 border border-rose-800/60 p-2.5 rounded-lg text-center">
+                <i class="fas fa-exclamation-triangle mr-1"></i> Decryption Failed: Invalid Passcode
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl font-mono text-sm font-semibold text-slate-950 bg-cyan-400 hover:bg-cyan-300 transition-all flex items-center justify-center gap-2">
+                <i class="fas fa-key text-xs"></i> Decrypt Writeup
+            </button>
+        </form>
+    </div>
+
+    <script id="encrypted-payload" type="application/json">{"iv": "8fca64981c63fe4ab2cb80191260cfa1", "ciphertext": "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"}</script>
+    <script>
+        function openLightbox(src, caption) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = caption;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+            document.getElementById('lightbox-img').src = '';
+        }
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+        function initTocAndProgress() {
+            const article = document.getElementById('decrypted-content');
+            const tocList = document.getElementById('toc-list');
+            const progressBar = document.getElementById('read-progress-bar');
+            const progressPct = document.getElementById('read-progress-pct');
+            if (!article || !tocList) return;
+
+            tocList.innerHTML = '';
+            const targets = [];
+            let secIdx = 0;
+
+            article.querySelectorAll('h2, div.rounded-xl > p.font-medium').forEach((el) => {
+                const text = el.textContent.trim();
+                if (!text) return;
+                const isQuestion = el.tagName === 'P';
+                const id = el.id || `section-${secIdx++}`;
+                el.id = id;
+                el.classList.add('scroll-mt-8');
+
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = `#${id}`;
+                a.className = isQuestion
+                    ? 'block py-1 pl-4 pr-2 rounded text-[11px] text-slate-500 hover:text-cyan-400 hover:bg-slate-800/40 truncate transition-colors border-l border-slate-800'
+                    : 'block py-1.5 px-2 rounded text-slate-300 hover:text-cyan-400 hover:bg-slate-800/40 truncate transition-colors font-semibold';
+                a.textContent = isQuestion ? text.slice(0, 32) + (text.length > 32 ? '…' : '') : text;
+                a.title = text;
+                li.appendChild(a);
+                tocList.appendChild(li);
+                targets.push({ el, link: a });
+            });
+
+            function updateProgress() {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 100;
+                progressBar.style.width = `${pct}%`;
+                progressPct.textContent = `${pct}%`;
+
+                let active = targets[0];
+                for (const item of targets) {
+                    if (item.el.getBoundingClientRect().top <= 140) active = item;
+                }
+                targets.forEach((item) => {
+                    item.link.classList.remove('text-emerald-400', 'bg-emerald-950/30', 'border-emerald-400');
+                });
+                if (active) {
+                    active.link.classList.add('text-emerald-400', 'bg-emerald-950/30', 'border-emerald-400');
+                }
+            }
+
+            window.addEventListener('scroll', updateProgress, { passive: true });
+            updateProgress();
+        }
+
+        document.getElementById('decrypt-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const pass = document.getElementById('page-password').value.trim();
+            const payload = JSON.parse(document.getElementById('encrypted-payload').textContent);
+            const errorBox = document.getElementById('decrypt-error');
+            try {
+                const key = CryptoJS.SHA256(pass);
+                const iv = CryptoJS.enc.Hex.parse(payload.iv);
+                const decrypted = CryptoJS.AES.decrypt(payload.ciphertext, key, {
+                    iv: iv, mode: CryptoJS.mode.CBC, padding: CryptoJS.pad.Pkcs7
+                });
+                const decryptedText = decrypted.toString(CryptoJS.enc.Utf8);
+                if (!decryptedText) throw new Error("Invalid decryption output");
+                document.getElementById('unlock-card').classList.add('hidden');
+                document.body.classList.remove('min-h-screen', 'flex', 'items-center', 'justify-center');
+                document.getElementById('decrypted-content').innerHTML = decryptedText;
+                document.getElementById('decrypted-wrapper').classList.remove('hidden');
+                initTocAndProgress();
+            } catch (err) {
+                errorBox.classList.remove('hidden');
+                document.getElementById('page-password').select();
+            }
+        });
+    </script>
 </body>
 </html>

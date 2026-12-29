@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,239 +11,281 @@
     <meta name="ctf-category" content="Incident Response">
     <meta name="ctf-description" content="">
     <meta name="ctf-tags" content="#Wireshark #Splunk">
+    <meta name="ctf-tools" content="Wireshark, Splunk">
+    <meta name="ctf-cardtags" content="Wireshark, Splunk, DVWA,">
+    <meta name="ctf-proof" content="https://blueteamlabs.online/achievement/share/172832/215">
+    <meta name="ctf-mitre" content="T1070.004, T1105">
+    <meta name="ctf-date" content="2026-09-20">
+
     <title>DomainNance</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950">
-    <main class="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
-        <a href="../writeups.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-cyan-400 text-sm font-mono mb-8 transition-colors">
-            <i class="fa-solid fa-arrow-left text-xs"></i> Back to Writeups Dashboard
+
+    <!-- Top Mobile/Tablet Bar (hidden on large screens) -->
+    <div class="lg:hidden border-b border-slate-800/80 bg-slate-950/95 sticky top-0 z-40 px-4 py-3 flex items-center justify-between">
+        <a href="../writeups.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-cyan-400 text-xs font-mono">
+            <i class="fa-solid fa-arrow-left"></i> Dashboard
         </a>
-        <article class="prose prose-invert max-w-none space-y-6">
-            <div class="max-w-5xl mx-auto px-4 py-8">
-    <p class="font-mono text-xs text-slate-500 uppercase tracking-widest mb-2">// BLUE TEAM LABS ONLINE · WRITEUP</p>
-    <h1 class="text-4xl sm:text-5xl font-bold text-slate-100 tracking-tight mb-4">DomainNance</h1>
-    <div class="flex flex-wrap gap-2 mb-6 font-mono text-xs font-semibold uppercase">
-        <span class="bg-cyan-950/80 text-cyan-400 border border-cyan-800/80 px-3 py-1 rounded">BLUE TEAM LABS ONLINE</span>
-        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">EASY</span>
-        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">Incident Response</span>
-        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">WEB</span>
-        <span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">Active Directory</span>
-    </div>
-    <div class="flex flex-wrap items-center gap-3 my-6 font-mono text-xs">
-        <a href="../writeups.html" class="inline-flex items-center gap-2 bg-[#092b38] border border-cyan-800 text-cyan-400 hover:bg-cyan-900/50 px-4 py-2 rounded-lg transition-all"><i class="fa-solid fa-arrow-left text-xs"></i> BACK TO WRITEUPS DASHBOARD</a>
-        <a href="https://blueteamlabs.online/achievement/share/172832/215" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-pink-500/40 text-pink-400 hover:bg-pink-500/10 px-3.5 py-1.5 rounded transition-all font-mono text-xs font-semibold uppercase">PROOF OF COMPLETION <i class="fas fa-arrow-right"></i></a>
+        <span class="font-mono text-xs text-slate-500 truncate max-w-[60%]">DomainNance</span>
     </div>
 
-    <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Executive Summary & Overview</h2>
-    <div class="text-slate-300 text-sm sm:text-base leading-relaxed space-y-4 mb-8 font-sans">
-        <p>This writeup details the investigation into a web server compromise that escalated to lateral movement and potential domain-wide compromise within an Active Directory environment. The incident began with an attacker exploiting a vulnerable web application, leading to command execution on the web server <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">192.168.1.12</code>.</p>
-        <p>The attacker successfully exfiltrated sensitive credentials from the web server, which were then used to gain access to an internal workstation, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DESKTOP-2FII9FV</code>, under the guise of user <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">mtyson</code>. From this workstation, the attacker downloaded and executed credential dumping tools like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Mimikatz</code>, attempting to dump further credentials and forge Kerberos tickets. The investigation focuses on identifying the attacker's IP, executed commands, exfiltrated data, and the techniques used for lateral movement, culminating in a <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Golden Ticket</code> attack against the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">highlysecured.tech</code> domain.</p>
-    </div>
+    <div class="max-w-[1400px] mx-auto px-4 py-8 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)_240px] gap-8 items-start">
 
-    <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Execution Chain & MITRE ATT&CK Mapping</h2>
-    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-6 shadow-xl space-y-4">
-        <p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 1 — Initial Access & Execution:</strong> The attacker initiated interaction with the web server <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">192.168.1.12</code> from <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">192.168.1.13</code>, exploiting a vulnerability to execute commands on the web server.</p>
-        <p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 2 — Discovery & Credential Access (Web Server):</strong> The attacker enumerated files on the web server, discovering and exfiltrating a sensitive file named <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">.credentials.txt</code> containing plaintext credentials.</p>
-        <p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 3 — Lateral Movement (User Account):</strong> Using the exfiltrated credentials, the attacker logged into <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DESKTOP-2FII9FV</code> as user <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">mtyson</code>.</p>
-        <p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 4 — Ingress Tool Transfer & Defense Evasion:</strong> On <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DESKTOP-2FII9FV</code>, the attacker used <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">CertUtil.exe</code> to download <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Invoke-Mimikatz.ps1</code>, renaming it to <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Troubleshooter.ps1</code> for evasion. A compiled binary was also downloaded and saved as <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">svch0st.exe</code>.</p>
-        <p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 5 — Credential Access (Workstation):</strong> The attacker executed <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Invoke-Mimikatz</code> to dump credentials from memory using the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">sekurlsa::logonpasswords</code> command.</p>
-        <p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 6 — Lateral Movement & Persistence (Domain Compromise):</strong> The attacker performed a <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Pass-the-Ticket</code> attack using a stolen Kerberos ticket and subsequently created a <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Golden Ticket</code> to achieve domain-wide compromise.</p>
-        <p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 7 — Indicator Removal:</strong> The attacker ran <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">onedrivesetup.exe</code> from their AppData directory, which was observed to delete the binary upon execution, attempting to remove forensic evidence.</p>
-    </div>
+        <!-- LEFT STICKY SIDEBAR: Profile & Navigation -->
+        <aside class="hidden lg:flex flex-col gap-5 sticky top-8">
+            <div class="bg-[#0B1120] border border-slate-800/80 rounded-2xl p-5 text-center shadow-xl">
+                <img src="../Assets/IMG/Mug_enhanced_smol.jpeg" alt="Oliver Hersee"
+                     class="w-24 h-24 rounded-full mx-auto object-cover border-2 border-cyan-800/70 mb-3 shadow-md"
+                     onerror="this.style.display='none'">
+                <h2 class="text-base font-bold text-slate-100">Oliver Hersee</h2>
+                <p class="font-mono text-xs text-cyan-400">SOC Analyst &amp; DFIR</p>
+            </div>
 
-    <div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
-        <table class="w-full text-left border-collapse text-xs font-mono">
-            <thead>
-                <tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider">
-                    <th class="py-3 px-4">STAGE</th>
-                    <th class="py-3 px-4">TECHNIQUE / SUB-TECHNIQUE</th>
-                    <th class="py-3 px-4">MITRE ID</th>
-                    <th class="py-3 px-4">OBSERVED EVIDENCE / IOCs</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Initial Access</td>
-                    <td class="py-3 px-4 text-slate-200 font-sans">Exploit Public-Facing Application</td>
-                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1190</td>
-                    <td class="py-3 px-4 text-slate-300 font-sans break-words">POST/GET requests to <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DVWA</code> web server <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">192.168.1.12</code> from <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">192.168.1.13</code></td>
-                </tr>
-                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Execution</td>
-                    <td class="py-3 px-4 text-slate-200 font-sans">Command and Scripting Interpreter: Windows Command Shell</td>
-                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1059.003</td>
-                    <td class="py-3 px-4 text-slate-300 font-sans break-words">Multiple commands executed on web server; <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">whoami</code> command run on <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DESKTOP-2FII9FV</code></td>
-                </tr>
-                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Discovery</td>
-                    <td class="py-3 px-4 text-slate-200 font-sans">File and Directory Discovery</td>
-                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1083</td>
-                    <td class="py-3 px-4 text-slate-300 font-sans break-words">Discovery of <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">.credentials.txt</code> on web server</td>
-                </tr>
-                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Credential Access</td>
-                    <td class="py-3 px-4 text-slate-200 font-sans">OS Credential Dumping: LSA Secrets</td>
-                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1003.006</td>
-                    <td class="py-3 px-4 text-slate-300 font-sans break-words">Exfiltration of <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">.credentials.txt</code> containing plaintext credentials</td>
-                </tr>
-                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Ingress Tool Transfer</td>
-                    <td class="py-3 px-4 text-slate-200 font-sans">Ingress Tool Transfer</td>
-                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1105</td>
-                    <td class="py-3 px-4 text-slate-300 font-sans break-words"><code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Certutil.exe</code> used to download <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">mimikatz</code> (as <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">impfile</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Troubleshooter.ps1</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">svch0st.exe</code>)</td>
-                </tr>
-                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Defense Evasion</td>
-                    <td class="py-3 px-4 text-slate-200 font-sans">Indicator Removal: File Deletion</td>
-                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1070.004</td>
-                    <td class="py-3 px-4 text-slate-300 font-sans break-words"><code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">onedrivesetup.exe</code> deleting binary on execution</td>
-                </tr>
-                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Credential Access</td>
-                    <td class="py-3 px-4 text-slate-200 font-sans">OS Credential Dumping: LSASS Memory</td>
-                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1003.001</td>
-                    <td class="py-3 px-4 text-slate-300 font-sans break-words"><code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Invoke-Mimikatz -Command "sekurlsa::logonpasswords"</code></td>
-                </tr>
-                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Lateral Movement</td>
-                    <td class="py-3 px-4 text-slate-200 font-sans">Steal or Forge Kerberos Tickets: Pass the Ticket</td>
-                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1558.001</td>
-                    <td class="py-3 px-4 text-slate-300 font-sans break-words"><code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">mimikatz.exe "kerberos::ptt 0-60a10000-mtyson@krbtgt~HIGHLYSECURED.TECH-HIGHLYSECURED.TECH.kirbi"</code></td>
-                </tr>
-                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Persistence</td>
-                    <td class="py-3 px-4 text-slate-200 font-sans">Steal or Forge Kerberos Tickets: Golden Ticket</td>
-                    <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1558.003</td>
-                    <td class="py-3 px-4 text-slate-300 font-sans break-words"><code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">mimikatz.exe "kerberos::golden /user:mtyson /domain:highlysecured.tech /sid:... /krbtgt:... /id:500 /ptt"</code></td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
+            <nav class="bg-[#0B1120] border border-slate-800/80 rounded-2xl p-3 space-y-1 font-mono text-xs shadow-xl">
+                <a href="../writeups.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-arrow-left w-4 text-center"></i> Writeup Dashboard
+                </a>
+                <a href="../index.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-house w-4 text-center"></i> Portfolio Home
+                </a>
+                <a href="../index.html#certifications" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-certificate w-4 text-center"></i> Certifications
+                </a>
+                <hr class="border-slate-800/80 my-2">
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-brands fa-linkedin w-4 text-center"></i> LinkedIn
+                </a>
+                <a href="https://blueteamlabs.online/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-shield-halved w-4 text-center"></i> Blue Team Labs Online
+                </a>
+                <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-arrow-up w-4 text-center"></i> Back to Top
+                </button>
+            </nav>
+        </aside>
 
-    <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Asset Information</h2>
-    <div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
-        <table class="w-full text-left border-collapse text-xs font-mono">
-            <thead>
-                <tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider">
-                    <th class="py-3 px-4">HOSTNAME</th>
-                    <th class="py-3 px-4">SUMMARY</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">DVWA Web Server</td>
-                    <td class="py-3 px-4 text-slate-300 break-words font-sans">Vulnerable web application server, IP <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">192.168.1.12</code>. Initial point of compromise.</td>
-                </tr>
-                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">Attacker Machine</td>
-                    <td class="py-3 px-4 text-slate-300 break-words font-sans">Source IP <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">192.168.1.13</code>, used to interact with the web server.</td>
-                </tr>
-                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">WIN-3IGU5KH5MV2.highlysecured.tech</td>
-                    <td class="py-3 px-4 text-slate-300 break-words font-sans">System where user <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">mtyson</code>'s password was changed by an administrator.</td>
-                </tr>
-                <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3 px-4 text-cyan-400 font-semibold break-all">DESKTOP-2FII9FV</td>
-                    <td class="py-3 px-4 text-slate-300 break-words font-sans">Workstation accessed by attacker using <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">mtyson</code>'s credentials. Used for tool download, credential dumping, and lateral movement.</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-
-    <h2 class="text-2xl font-bold text-slate-100 mb-6 font-sans">Question & Answer Solutions</h2>
-    <p class="text-slate-300 text-sm sm:text-base font-sans mb-6">Let&apos;s walk through each investigation question in order, tracing how each artifact and memory or log clue points to the answer.</p>
-
-    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-        <p class="text-slate-200 text-sm font-sans font-medium">1. What is the IP of Attacker Machine while interacting with Webserver?</p>
-        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">192.168.1.13</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: By analyzing network traffic, specifically POST/GET requests to the web server, the source IP of the attacker's machine was identified.</p>
-    </div>
-
-    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-        <p class="text-slate-200 text-sm font-sans font-medium">2. The Attacker was able to execute commands on the WebServer. How many commands were executed?</p>
-        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">6</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Examination of web server logs or network captures (e.g., Wireshark) for command execution attempts revealed a total of 6 distinct commands.</p>
-    </div>
-
-    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-        <p class="text-slate-200 text-sm font-sans font-medium">3. The Attacker found a useful file in the WebServer. What is the name of the File as mentioned?</p>
-        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">.credentials.txt</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: A POST request observed in Wireshark indicated the discovery and potential exfiltration of this specific file.</p>
-    </div>
-
-    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-        <p class="text-slate-200 text-sm font-sans font-medium">4. What important data is present inside the file?</p>
-        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Mike Tyson : P@55w0rd</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: The contents of the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">.credentials.txt</code> file, as observed during the exfiltration, contained this username and password pair.</p>
-    </div>
-
-    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-        <p class="text-slate-200 text-sm font-sans font-medium">5. The Attacker was able to execute commands on the WebServer. How many commands were executed? (This question was duplicated in the raw notes, re-numbered for clarity)</p>
-        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">10.0.2.0/24</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Filtering network traffic for <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">http.request.method == POST</code> requests before a specific timestamp (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">2024-04-18 19:03:37</code>) revealed interactions from this IP range, indicating the network segment from which commands were executed.</p>
-    </div>
-
-    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-        <p class="text-slate-200 text-sm font-sans font-medium">6. Using the help of Splunk, What is the Domain Name of the AD Environment?</p>
-        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">highlysecured.tech</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Splunk queries for events on <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DESKTOP-2FII9FV</code> involving <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">CertUtil.exe</code> (used to download Mimikatz) revealed the domain name in associated logs.</p>
-    </div>
-
-    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-        <p class="text-slate-200 text-sm font-sans font-medium">7. A user account “mtyson” downloaded a few files into one of the systems. What's the name of the system?</p>
-        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">DESKTOP-2FII9FV</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Splunk logs indicated file downloads by user <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">mtyson</code> specifically on this workstation.</p>
-    </div>
-
-    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-        <p class="text-slate-200 text-sm font-sans font-medium">8. What is the first file that was downloaded onto the system? Provide the Original & Final Name with extension</p>
-        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Invoke-Mimikatz.ps1, Troubleshooter.ps1</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Splunk queries for user <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">mtyson</code> on <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DESKTOP-2FII9FV</code> revealed that <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Troubleshooter.ps1</code> was downloaded, which was identified as the renamed <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Invoke-Mimikatz.ps1</code>.</p>
-    </div>
-
-    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-        <p class="text-slate-200 text-sm font-sans font-medium">9. What One-Liner command was used by Attacker to dump credentials?</p>
-        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">powershell -Command '. .\Troubleshooter.ps1 ; Invoke-Mimikatz -Command "privilege::debug" ; Invoke-Mimikatz -Command "sekurlsa::logonpasswords"'</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: A detailed Splunk query on <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DESKTOP-2FII9FV</code> for <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">mimikatz</code>-related events by user <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">mtyson</code>, starting from the time <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">whoami</code> was first run, revealed this specific PowerShell command line.</p>
-    </div>
-
-    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-        <p class="text-slate-200 text-sm font-sans font-medium">10. The attacker also downloaded a CompiledBinary and stored it under a legitimate looking name. What is the name under which the file was saved?</p>
-        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">svch0st.exe</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Sysmon logs (EventCode 1 or 4688) on <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DESKTOP-2FII9FV</code>, filtered for <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">certutil</code> and user <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">mtyson</code>, showed the download and saving of a binary under this deceptive name.</p>
-    </div>
-
-    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-        <p class="text-slate-200 text-sm font-sans font-medium">11. The attacker claims to have successfully performed lateral movement. What ticket was used to execute the pass-the-ticket attack?</p>
-        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">0-60a10000-mtyson@krbtgt~HIGHLYSECURED.TECH-HIGHLYSECURED.TECH.kirbi</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Mimikatz command lines observed in logs explicitly referenced this Kerberos ticket file for the pass-the-ticket attack.</p>
-    </div>
-
-    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-        <p class="text-slate-200 text-sm font-sans font-medium">12. It is believed that the attacker has achieved domain-wide compromise. What technique was used?</p>
-        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Golden Ticket</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: The execution chain shows the attacker forging a Kerberos ticket for domain-wide access, which is characteristic of a Golden Ticket attack.</p>
-    </div>
-
-    <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-        <p class="text-slate-200 text-sm font-sans font-medium">13. What command was used to perform the attack?</p>
-        <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">mimikatz.exe "kerberos::golden /user:mtyson /domain:highlysecured.tech /sid:S-1-5-21-2778836013-2025790062-2140220986-1108 /krbtgt:31d6cfe0d16ae931b73c59d7e0c089c0 /id:500 /ptt"</p>
-        <p class="text-slate-400 text-xs font-sans">Reasoning: Splunk logs, specifically those related to <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">CertUtil.exe</code> and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">mimikatz</code> execution on <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">DESKTOP-2FII9FV</code>, revealed the full Mimikatz command used to create the Golden Ticket.</p>
-    </div>
-
-    <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Key Takeaways & Security Insights</h2>
-    <ul class="space-y-4 text-sm text-slate-300 font-sans my-4">
-        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Web Application Security:</strong> Vulnerable web applications remain a primary entry point for attackers. Regular security audits, penetration testing, and prompt patching are crucial to prevent initial access.</div></li>
-        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Credential Hygiene:</strong> Storing plaintext credentials (e.g., in <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">.credentials.txt</code>) is a critical security flaw. Implement secure credential management, enforce strong password policies, and utilize multi-factor authentication (MFA).</div></li>
-        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Endpoint Detection & Response (EDR):</strong> The use of tools like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Mimikatz</code> and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">CertUtil</code> for tool transfer and credential dumping highlights the need for robust EDR solutions to detect and prevent such activities.</div></li>
-        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Log Monitoring & Analysis:</strong> Effective use of SIEM platforms like Splunk was instrumental in tracing the attacker's actions, from initial command execution to lateral movement techniques. Comprehensive logging of process creation, network connections, and authentication events is vital.</div></li>
-        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Active Directory Security:</strong> Advanced attacks like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Pass-the-Ticket</code> and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Golden Ticket</code> underscore the importance of securing Active Directory, including monitoring for suspicious Kerberos activity, regular auditing of privileged accounts, and implementing least privilege.</div></li>
-        <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Defense Evasion Detection:</strong> Attackers often rename legitimate tools or use built-in binaries (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">CertUtil</code>) and attempt to remove indicators. Organizations should focus on behavioral detection rather than just signature-based, and monitor for unusual process parent-child relationships or file deletions.</div></li>
-    </ul>
+        <!-- CENTER COLUMN: Main Writeup Content -->
+        <main class="min-w-0">
+            <article class="prose prose-invert max-w-none space-y-6">
+                
+<p class="font-mono text-xs text-slate-500 uppercase tracking-widest mb-2">// BLUE TEAM LABS ONLINE · WRITEUP</p>
+<h1 class="text-4xl sm:text-5xl font-bold text-slate-100 tracking-tight mb-4">DomainNance</h1>
+<div class="flex flex-wrap gap-2 mb-6 font-mono text-xs font-semibold uppercase">
+<span class="bg-cyan-950/80 text-cyan-400 border border-cyan-800/80 px-3 py-1 rounded">Blue Team Labs Online</span>
+<span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">Medium</span>
+<span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">Incident Response</span>
+<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#Wireshark</span><span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#Splunk</span>
 </div>
-        </article>
-    </main>
+<div class="flex flex-wrap items-center gap-3 my-6 font-mono text-xs">
+<a class="inline-flex items-center gap-2 bg-[#092b38] border border-cyan-800 text-cyan-400 hover:bg-cyan-900/50 px-4 py-2 rounded-lg transition-all" href="../writeups.html"><i class="fa-solid fa-arrow-left text-xs"></i> Back to Writeup Dashboard</a>
+<a class="inline-flex items-center gap-2 border border-pink-500/40 text-pink-400 hover:bg-pink-500/10 px-3.5 py-1.5 rounded transition-all font-mono text-xs font-semibold uppercase" href="https://blueteamlabs.online/achievement/share/172832/215" rel="noopener noreferrer" target="_blank">PROOF OF COMPLETION <i class="fas fa-arrow-right"></i></a>
+</div>
+<h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Executive Summary &amp; Overview</h2>
+<p class="text-slate-300 text-sm sm:text-base leading-relaxed space-y-4 mb-8 font-sans">
+SOC Alpha 3 is an advanced Blue Team Labs Online investigation scenario that simulates a multi-stage cyber attack involving initial access against a web server, credential harvesting, lateral movement, and complete Active Directory domain compromise. The investigation spans network traffic analysis in Wireshark and Security Information and Event Management (SIEM) log correlation via Splunk on host <code class="font-mono text-cyan-400 font-semibold">DESKTOP-2FII9FV</code>. Throughout this exercise, we uncover how threat actors leverage utilities like <code class="font-mono text-cyan-400 font-semibold">CertUtil.exe</code> to drop tools, masquerade payloads under legitimate filenames like <code class="font-mono text-cyan-400 font-semibold">Troubleshooter.ps1</code> and <code class="font-mono text-cyan-400 font-semibold">svch0st.exe</code>, and ultimately forge golden tickets for domain-wide persistence.
+</p>
+<h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Execution Chain &amp; MITRE ATT&amp;CK Mapping</h2>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-6 shadow-xl space-y-4">
+<p class="text-slate-300 text-sm font-sans leading-relaxed">
+<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 1 — Initial Access &amp; Reconnaissance:</strong> The attacker interacting from external IP <code class="font-mono text-cyan-400 font-semibold">192.168.1.13</code> probes the DVWA web server at <code class="font-mono text-cyan-400 font-semibold">192.168.1.12</code>, inspecting POST and GET requests to locate sensitive files such as <code class="font-mono text-cyan-400 font-semibold">.credentials.txt</code> containing plaintext credentials.
+</p>
+<p class="text-slate-300 text-sm font-sans leading-relaxed">
+<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 2 — Execution &amp; Tool Downloading:</strong> The attacker executes system commands and leverages <code class="font-mono text-cyan-400 font-semibold">CertUtil.exe</code> on host <code class="font-mono text-cyan-400 font-semibold">DESKTOP-2FII9FV</code> under user account <code class="font-mono text-cyan-400 font-semibold">mtyson</code> to download credential-dumping utilities, renaming them to masquerade as <code class="font-mono text-cyan-400 font-semibold">Troubleshooter.ps1</code> and <code class="font-mono text-cyan-400 font-semibold">svch0st.exe</code>.
+</p>
+<p class="text-slate-300 text-sm font-sans leading-relaxed">
+<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 3 — Credential Dumping &amp; Persistence:</strong> Using Invoke-Mimikatz execution pipelines, the attacker extracts Kerberos tickets and generates a Golden Ticket (<code class="font-mono text-cyan-400 font-semibold">0-60a10000-mtyson@krbtgt~HIGHLYSECURED.TECH-HIGHLYSECURED.TECH.kirbi</code>), achieving full domain compromise over the <code class="font-mono text-cyan-400 font-semibold">highlysecured.tech</code> environment.
+</p>
+</div>
+<div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
+<table class="w-full text-left border-collapse text-xs font-mono">
+<thead>
+<tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider"><th class="py-3 px-4">STAGE</th><th class="py-3 px-4">TECHNIQUE / SUB-TECHNIQUE</th><th class="py-3 px-4">MITRE ID</th><th class="py-3 px-4">OBSERVED EVIDENCE / IOCs</th></tr>
+</thead>
+<tbody>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Indicator Removal</td><td class="py-3 px-4 text-slate-200 font-sans">Indicator Removal on Host</td><td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1070.004</td><td class="py-3 px-4 text-slate-300 font-sans break-words"><code class="font-mono text-cyan-400 font-semibold">onedrivesetup.exe</code> execution deleting binaries on <code class="font-mono text-cyan-400 font-semibold">DESKTOP-2FII9FV</code></td></tr>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Tool Downloading</td><td class="py-3 px-4 text-slate-200 font-sans">Ingress Tool Transfer</td><td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1105</td><td class="py-3 px-4 text-slate-300 font-sans break-words">Use of <code class="font-mono text-cyan-400 font-semibold">CertUtil.exe</code> to download Mimikatz payloads</td></tr>
+</tbody>
+</table>
+</div>
+<h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Asset Information</h2>
+<div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
+<table class="w-full text-left border-collapse text-xs font-mono">
+<thead>
+<tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider"><th class="py-3 px-4">HOSTNAME</th><th class="py-3 px-4">SUMMARY</th></tr>
+</thead>
+<tbody>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold break-all">Webserver (DVWA)</td><td class="py-3 px-4 text-slate-300 break-words font-sans">IP: <code class="font-mono text-cyan-400 font-semibold">192.168.1.12</code> accessed by attacker IP <code class="font-mono text-cyan-400 font-semibold">192.168.1.13</code></td></tr>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold break-all">WIN-3IGU5KH5MV2.highlysecured.tech</td><td class="py-3 px-4 text-slate-300 break-words font-sans">User <code class="font-mono text-cyan-400 font-semibold">mtyson</code> logged in from <code class="font-mono text-cyan-400 font-semibold">10.0.2.11</code> on 04/18/2024 12:34:55 PM</td></tr>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold break-all">DESKTOP-2FII9FV</td><td class="py-3 px-4 text-slate-300 break-words font-sans">Primary workstation where file downloads, script execution, and Mimikatz activities occurred</td></tr>
+</tbody>
+</table>
+</div>
+<h2 class="text-2xl font-bold text-slate-100 mb-6 font-sans">Question &amp; Answer Solutions</h2>
+<p class="text-slate-300 text-sm sm:text-base font-sans mb-6">Let's walk through each investigation question in order, tracing how each artifact and memory or log clue points to the answer.</p>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+<p class="text-slate-200 text-sm font-sans font-medium">1. What is the IP of Attacker Machine while interacting with Webserver?</p>
+<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">192.168.1.13</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Inspected HTTP POST and GET request headers within the packet capture fields to identify source IP interactions against the DVWA web server.</div>
+</div>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+<p class="text-slate-200 text-sm font-sans font-medium">2. The Attacker was able to execute commands on the WebServer. How many commands were executed?</p>
+<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">6</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Counted the distinct command execution events logged in the web server application and request logs.</div>
+</div>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+<p class="text-slate-200 text-sm font-sans font-medium">3. The Attacker found a useful file in the WebServer. What is the name of the File as mentioned?</p>
+<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">.credentials.txt</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Viewed the POST requests in Wireshark targeting the web application file structure.</div>
+</div>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+<p class="text-slate-200 text-sm font-sans font-medium">4. What important data is present inside the file?</p>
+<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Mike Tyson : P@55w0rd</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Extracted response contents from the HTTP stream corresponding to the retrieved file.</div>
+</div>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+<p class="text-slate-200 text-sm font-sans font-medium">5. Using the help of Splunk, What is the Domain Name of the AD Environment?</p>
+<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">highlysecured.tech</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Queried Splunk using <code class="font-mono text-cyan-400 font-semibold">index=* host="DESKTOP-2FII9FV" OriginalFileName="CertUtil.exe"</code> to trace execution context and identify domain naming conventions.</div>
+</div>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+<p class="text-slate-200 text-sm font-sans font-medium">6. A user account “mtyson” downloaded a few files into one of the systems. What's the name of the system?</p>
+<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">DESKTOP-2FII9FV</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Correlated user session logs and Sysmon telemetry for user <code class="font-mono text-cyan-400 font-semibold">mtyson</code>.</div>
+</div>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+<p class="text-slate-200 text-sm font-sans font-medium">7. What is the first file that was downloaded onto the system? Provide the Original &amp; Final Name with extension</p>
+<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Invoke-Mimikatz.ps1, Troubleshooter.ps1</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Entered the Splunk query <code class="font-mono text-cyan-400 font-semibold">index=* host="DESKTOP-2FII9FV" NOT "*splunk*" OR "*edge*" User="*tyson*" "Troubleshooter.ps1"</code> to reveal that <code class="font-mono text-cyan-400 font-semibold">Troubleshooter.ps1</code> was a decoy name for <code class="font-mono text-cyan-400 font-semibold">Invoke-Mimikatz.ps1</code>.</div>
+</div>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+<p class="text-slate-200 text-sm font-sans font-medium">8. What One-Liner command was used by Attacker to dump credentials?</p>
+<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">powershell -Command '. .\Troubleshooter.ps1 ; Invoke-Mimikatz -Command "privilege::debug" ; Invoke-Mimikatz -Command "sekurlsa::logonpasswords"'</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Queried Splunk with event code filtering: <code class="font-mono text-cyan-400 font-semibold">index=* host="DESKTOP-2FII9FV" NOT "*splunk*" OR "*edge*" earliest="04/18/2024:19:03:37" User="*tyson*" EventCode=1 mimikatz*| table _time, EventCode, CommandLine, Image, ParentCommandLine, ParentImage, User| sort + _time</code>.</div>
+</div>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+<p class="text-slate-200 text-sm font-sans font-medium">9. The attacker also downloaded a CompiledBinary and stored it under a legitimate looking name. What is the name under which the file was saved?</p>
+<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">svch0st.exe</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Used Splunk Sysmon event telemetry searching for CertUtil activity: <code class="font-mono text-cyan-400 font-semibold">index=* host="DESKTOP-2FII9FV" source="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode IN ("1", "4688") latest="04/18/2024:19:20:22" NOT "*splunk*" OR "*edge*" "*certutil*" User="*tyson*"| table _time, EventCode, CommandLine, Image, ParentCommandLine, ParentImage, User| sort - _time</code>.</div>
+</div>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+<p class="text-slate-200 text-sm font-sans font-medium">10. The attacker claims to have successfully performed lateral movement. What ticket was used to execute the pass-the-ticket attack?</p>
+<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">0-60a10000-mtyson@krbtgt~HIGHLYSECURED.TECH-HIGHLYSECURED.TECH.kirbi</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Inspected command line arguments passed to Mimikatz ticket injection functions.</div>
+</div>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+<p class="text-slate-200 text-sm font-sans font-medium">11. It is believed that the attacker has achieved domain-wide compromise. What technique was used?</p>
+<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Golden Ticket</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Identified Kerberos ticket-granting ticket forgery commands executed via Mimikatz.</div>
+</div>
+<div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
+<p class="text-slate-200 text-sm font-sans font-medium">12. What command was used to perform the attack?</p>
+<p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">mimikatz.exe "kerberos::golden /user:mtyson /domain:highlysecured.tech /sid:S-1-5-21-2778836013-2025790062-2140220986-1108 /krbtgt:31d6cfe0d16ae931b73c59d7e0c089c0 /id:500 /ptt"</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Correlated process execution logs and original file names pointing back to CertUtil and Mimikatz argument strings.</div>
+</div>
+<h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Key Takeaways &amp; Security Insights</h2>
+<ul class="space-y-4 text-sm text-slate-300 font-sans my-4">
+<li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Masquerading and Renaming:</strong> Attackers frequently rename powerful offensive tools (e.g., <code class="font-mono text-cyan-400 font-semibold">Invoke-Mimikatz.ps1</code> renamed to <code class="font-mono text-cyan-400 font-semibold">Troubleshooter.ps1</code> or binaries saved as <code class="font-mono text-cyan-400 font-semibold">svch0st.exe</code>) to evade basic file-name detection. Security teams must rely on script block logging, hash analysis, and behavioral telemetry rather than filename alone.</div></li>
+<li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Living off the Land (LotL):</strong> The abuse of native utilities such as <code class="font-mono text-cyan-400 font-semibold">CertUtil.exe</code> for ingress tool transfer highlights the necessity of monitoring command-line parameters and outbound network connections from workstations.</div></li>
+<li class="flex items-start gap-2"><strong class="text-cyan-400 font-semibold font-mono">Active Directory Golden Tickets:</strong> Once an attacker obtains the krbtgt hash or compromises domain controllers, forging Kerberos tickets allows seamless persistence and domain-wide administrative privileges, necessitating rigorous monitoring of ticket-granting service anomalies.
+</li></ul>
+
+            </article>
+        </main>
+
+        <!-- RIGHT STICKY SIDEBAR: Progress Bar & Section Jump Links -->
+        <aside class="hidden lg:block sticky top-8">
+            <div class="bg-[#0B1120] border border-slate-800/80 rounded-2xl p-4 shadow-xl">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-slate-400">Progress</span>
+                    <span id="read-progress-pct" class="font-mono text-[10px] text-emerald-400">0%</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mb-4">
+                    <div id="read-progress-bar" class="h-full bg-emerald-400 transition-all duration-150" style="width: 0%"></div>
+                </div>
+                <p class="font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-2">On This Page</p>
+                <ul id="toc-list" class="space-y-1 max-h-[65vh] overflow-y-auto pr-1 text-xs font-mono"></ul>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Full-Res Screenshot Lightbox Modal -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-4" onclick="closeLightbox()">
+        <p id="lightbox-caption" class="font-mono text-xs text-slate-300 mb-3"></p>
+        <img id="lightbox-img" src="" alt="" class="max-w-[95vw] max-h-[88vh] object-contain rounded border border-slate-700 shadow-2xl" onclick="event.stopPropagation()" />
+        <button type="button" class="mt-4 font-mono text-xs text-slate-400 hover:text-white border border-slate-700 px-4 py-1.5 rounded" onclick="closeLightbox()">Close (Esc)</button>
+    </div>
+
+    <script>
+        // Lightbox
+        function openLightbox(src, caption) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = caption;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+            document.getElementById('lightbox-img').src = '';
+        }
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+        // Auto-build Scroll-Spy TOC (H2 sections + Q&A cards)
+        document.addEventListener('DOMContentLoaded', () => {
+            const article = document.querySelector('article');
+            const tocList = document.getElementById('toc-list');
+            const progressBar = document.getElementById('read-progress-bar');
+            const progressPct = document.getElementById('read-progress-pct');
+            if (!article || !tocList) return;
+
+            const targets = [];
+            let secIdx = 0;
+
+            article.querySelectorAll('h2, div.rounded-xl > p.font-medium').forEach((el) => {
+                const text = el.textContent.trim();
+                if (!text) return;
+                const isQuestion = el.tagName === 'P';
+                const id = el.id || `section-${secIdx++}`;
+                el.id = id;
+                el.classList.add('scroll-mt-8');
+
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = `#${id}`;
+                a.dataset.targetId = id;
+                a.className = isQuestion
+                    ? 'block py-1 pl-4 pr-2 rounded text-[11px] text-slate-500 hover:text-cyan-400 hover:bg-slate-800/40 truncate transition-colors border-l border-slate-800'
+                    : 'block py-1.5 px-2 rounded text-slate-300 hover:text-cyan-400 hover:bg-slate-800/40 truncate transition-colors font-semibold';
+                a.textContent = isQuestion ? text.slice(0, 32) + (text.length > 32 ? '…' : '') : text;
+                a.title = text;
+                li.appendChild(a);
+                tocList.appendChild(li);
+                targets.push({ el, link: a });
+            });
+
+            function updateProgress() {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 100;
+                progressBar.style.width = `${pct}%`;
+                progressPct.textContent = `${pct}%`;
+
+                let active = targets[0];
+                for (const item of targets) {
+                    if (item.el.getBoundingClientRect().top <= 140) active = item;
+                }
+                targets.forEach((item) => {
+                    item.link.classList.remove('text-emerald-400', 'bg-emerald-950/30', 'border-emerald-400');
+                });
+                if (active) {
+                    active.link.classList.add('text-emerald-400', 'bg-emerald-950/30', 'border-emerald-400');
+                }
+            }
+
+            window.addEventListener('scroll', updateProgress, { passive: true });
+            updateProgress();
+        });
+    </script>
 </body>
 </html>

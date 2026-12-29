@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,60 +12,101 @@
     <meta name="ctf-description" content="">
     <meta name="ctf-tags" content="#Hayabusa #NetworkMiner">
     <meta name="ctf-tools" content="Hayabusa, NetworkMiner">
+    <meta name="ctf-cardtags" content="hayabusa, NetworkMiner , SliverC2, lsass-dump">
     <meta name="ctf-proof" content="https://blueteamlabs.online/achievement/share/172832/239">
-    <meta name="ctf-mitre" content="T1003.001, T1018, T1059.001, T1071.001, T1204.002">
+    <meta name="ctf-mitre" content="T1003.001, T1021.002, T1059.001, T1547.001, T1566.001">
     <meta name="ctf-date" content="2026-10-14">
-    
+
     <title>Ozarks</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950">
-    <main class="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
-        <a href="../writeups.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-cyan-400 text-sm font-mono mb-8 transition-colors">
-            <i class="fa-solid fa-arrow-left text-xs"></i> Back to Writeup Dashboard
-        </a>
-        <article class="prose prose-invert max-w-none space-y-6">
 
-<div class="max-w-5xl mx-auto px-4 py-8">
+    <!-- Top Mobile/Tablet Bar (hidden on large screens) -->
+    <div class="lg:hidden border-b border-slate-800/80 bg-slate-950/95 sticky top-0 z-40 px-4 py-3 flex items-center justify-between">
+        <a href="../writeups.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-cyan-400 text-xs font-mono">
+            <i class="fa-solid fa-arrow-left"></i> Dashboard
+        </a>
+        <span class="font-mono text-xs text-slate-500 truncate max-w-[60%]">Ozarks</span>
+    </div>
+
+    <div class="max-w-[1400px] mx-auto px-4 py-8 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)_240px] gap-8 items-start">
+
+        <!-- LEFT STICKY SIDEBAR: Profile & Navigation -->
+        <aside class="hidden lg:flex flex-col gap-5 sticky top-8">
+            <div class="bg-[#0B1120] border border-slate-800/80 rounded-2xl p-5 text-center shadow-xl">
+                <img src="../Assets/IMG/Mug_enhanced_smol.jpeg" alt="Oliver Hersee"
+                     class="w-24 h-24 rounded-full mx-auto object-cover border-2 border-cyan-800/70 mb-3 shadow-md"
+                     onerror="this.style.display='none'">
+                <h2 class="text-base font-bold text-slate-100">Oliver Hersee</h2>
+                <p class="font-mono text-xs text-cyan-400">SOC Analyst &amp; DFIR</p>
+            </div>
+
+            <nav class="bg-[#0B1120] border border-slate-800/80 rounded-2xl p-3 space-y-1 font-mono text-xs shadow-xl">
+                <a href="../writeups.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-arrow-left w-4 text-center"></i> Writeup Dashboard
+                </a>
+                <a href="../index.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-house w-4 text-center"></i> Portfolio Home
+                </a>
+                <a href="../index.html#certifications" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-certificate w-4 text-center"></i> Certifications
+                </a>
+                <hr class="border-slate-800/80 my-2">
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-brands fa-linkedin w-4 text-center"></i> LinkedIn
+                </a>
+                <a href="https://blueteamlabs.online/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-shield-halved w-4 text-center"></i> Blue Team Labs Online
+                </a>
+                <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-arrow-up w-4 text-center"></i> Back to Top
+                </button>
+            </nav>
+        </aside>
+
+        <!-- CENTER COLUMN: Main Writeup Content -->
+        <main class="min-w-0">
+            <article class="prose prose-invert max-w-none space-y-6">
+                
 <p class="font-mono text-xs text-slate-500 uppercase tracking-widest mb-2">// BLUE TEAM LABS ONLINE · WRITEUP</p>
 <h1 class="text-4xl sm:text-5xl font-bold text-slate-100 tracking-tight mb-4">Ozarks</h1>
 <div class="flex flex-wrap gap-2 mb-6 font-mono text-xs font-semibold uppercase">
-<span class="bg-cyan-950/80 text-cyan-400 border border-cyan-800/80 px-3 py-1 rounded">BLUE TEAM LABS ONLINE</span>
-<span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">HARD</span>
-<span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">Incident Response</span>
-<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#ThreatIntel</span>
-<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#APT</span>
-<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#Kimsuky</span>
-<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#SliverC2</span>
+<span class="bg-cyan-950/80 text-cyan-400 border border-cyan-800/80 px-3 py-1 rounded">Blue Team Labs Online</span>
+<span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">Medium</span>
+<span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">Security Operations</span>
+<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#Hayabusa</span><span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#NetworkMiner</span>
 </div>
 <div class="flex flex-wrap items-center gap-3 my-6 font-mono text-xs">
 <a class="inline-flex items-center gap-2 bg-[#092b38] border border-cyan-800 text-cyan-400 hover:bg-cyan-900/50 px-4 py-2 rounded-lg transition-all" href="../writeups.html"><i class="fa-solid fa-arrow-left text-xs"></i> Back to Writeup Dashboard</a>
 <a class="inline-flex items-center gap-2 border border-pink-500/40 text-pink-400 hover:bg-pink-500/10 px-3.5 py-1.5 rounded transition-all font-mono text-xs font-semibold uppercase" href="https://blueteamlabs.online/achievement/share/172832/239" rel="noopener noreferrer" target="_blank">PROOF OF COMPLETION <i class="fas fa-arrow-right"></i></a>
 </div>
-<section class="mb-10">
 <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Executive Summary &amp; Overview</h2>
-<p class="text-slate-300 text-sm sm:text-base leading-relaxed space-y-4 mb-8 font-sans">
-      This incident investigation centers around a targeted cyber campaign orchestrated by the threat group known as <code class="font-mono text-cyan-400 font-semibold">Kimsuky</code> (also tracked as APT43 or Velvet Chollima). The compromise began when a user, <code class="font-mono text-cyan-400 font-semibold">Wendy</code>, interacted with a malicious <code class="font-mono text-cyan-400 font-semibold">.MSC</code> file delivered via a phishing attachment. Upon execution, the payload triggered a PowerShell download cradle connecting to an external C2 infrastructure running <code class="font-mono text-cyan-400 font-semibold">Sliver C2</code>.
-    </p>
-<p class="text-slate-300 text-sm sm:text-base leading-relaxed space-y-4 mb-8 font-sans">
-      Throughout the investigation, we analyzed Windows Event Logs using <code class="font-mono text-cyan-400 font-semibold">Hayabusa</code> to reconstruct the full attack chain. The adversary performed local host enumeration, dumped credentials from <code class="font-mono text-cyan-400 font-semibold">LSASS</code> via process ID <code class="font-mono text-cyan-400 font-semibold">10840</code>, injected implants into legitimate processes (<code class="font-mono text-cyan-400 font-semibold">PID 9056</code>), and ultimately pivoted to the domain controller using high-privilege credentials.
-    </p>
-</section>
-<section class="mb-10">
+<div class="text-slate-300 text-sm sm:text-base leading-relaxed space-y-4 mb-8 font-sans">
+<p>
+        The <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">SOC Alpha 3</code> investigation focuses on an advanced multi-stage intrusion originating from a targeted phishing campaign. The threat group, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Kimsuky</code> (also known as APT43 or Velvet Chollima), delivered a malicious archive containing an abuse-prone file format to target user <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Wendy</code> on workstation <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">WK3276</code> (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">192.168.42.133</code>).
+      </p>
+<p>
+        Upon opening the attachment, a PowerShell command executed a drive-by download payload from a Command-and-Control (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">C2</code>) server at <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">192.168.42.131</code>. Despite initial detection by Windows Defender as <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Trojan:Win32/SuspGolang.AG</code>, the adversaries established persistence via scheduled tasks, deployed the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Sliver C2</code> framework, performed extensive domain reconnaissance using native tools like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">net.exe</code> and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">nltest.exe</code>, dumped credentials from <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">LSASS.exe</code> (PID <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">10840</code>), and ultimately pivoted using administrative credentials to the domain controller (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">dc-01</code> / <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">192.168.42.132</code>).
+      </p>
+</div>
+
+<!-- 2. Execution Chain & MITRE ATT&CK Mapping -->
+<section class="mb-12">
 <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Execution Chain &amp; MITRE ATT&amp;CK Mapping</h2>
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-6 shadow-xl space-y-4">
 <p class="text-slate-300 text-sm font-sans leading-relaxed">
-<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 1 — Initial Access:</strong> The user <code class="font-mono text-cyan-400">Wendy</code> opened a malicious <code class="font-mono text-cyan-400">Financial_Report_2024.MSC</code> attachment received via a phishing email vector.
+<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 1 — Initial Access &amp; Execution:</strong> The threat actor sent a phishing email containing a malicious MSC archive file (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Financial_Report_2024.MSC</code>) to user <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Wendy</code>. Interacting with the file triggered PowerShell commands to pull a Golang-based payload from <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">192.168.42.131</code>.
       </p>
 <p class="text-slate-300 text-sm font-sans leading-relaxed">
-<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 2 — Execution &amp; Download:</strong> Interacting with the file triggered PowerShell commands to fetch a secondary payload from command-and-control server <code class="font-mono text-cyan-400">192.168.42.131</code>, triggering Windows Defender alert <code class="font-mono text-cyan-400">Trojan:Win32/SuspGolang.AG</code>.
+<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 2 — Defense Evasion &amp; Persistence:</strong> Windows Defender caught the initial payload as <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Trojan:Win32/SuspGolang.AG</code>, but the attackers established reliable persistence via a scheduled task named <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">OneDrive Security Task</code> and deployed the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Sliver C2</code> framework.
       </p>
 <p class="text-slate-300 text-sm font-sans leading-relaxed">
-<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 3 — Persistence &amp; Discovery:</strong> The threat actors established persistence via scheduled tasks (<code class="font-mono text-cyan-400">OneDrive Security Task</code>) and initiated hands-on-keyboard discovery using native utilities like <code class="font-mono text-cyan-400">nltest.exe</code> and <code class="font-mono text-cyan-400">net.exe</code>.
+<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 3 — Discovery &amp; Credential Access:</strong> Following hands-on keyboard reconnaissance with <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">net.exe</code> and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">nltest.exe</code>, the attacker dumped <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">LSASS</code> credentials via <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">C:\OneDrive.exe</code> (PID <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">10840</code>) and injected implants into legitimate processes (PID <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">9056</code>).
       </p>
 <p class="text-slate-300 text-sm font-sans leading-relaxed">
-<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 4 — Credential Access &amp; Lateral Movement:</strong> The actor dumped <code class="font-mono text-cyan-400">LSASS</code> credentials, performed process injection, and pivoted successfully to the domain controller (<code class="font-mono text-cyan-400">dc-01</code>) under the <code class="font-mono text-cyan-400">Administrator</code> account.
+<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 4 — Lateral Movement &amp; Remote Access:</strong> After encountering Defender blocks on initial lateral attempts via <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Intune</code> services, the actor pivoted successfully to the domain controller (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">dc-01</code>) using the <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Administrator</code> account and established backdoors using developer platform tunneling tools (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">code.exe tunnel</code>).
       </p>
 </div>
 <div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
@@ -81,39 +122,40 @@
 <tbody>
 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
 <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Initial Access</td>
-<td class="py-3 px-4 text-slate-200 font-sans">Phishing / Spearphishing Attachment</td>
+<td class="py-3 px-4 text-slate-200 font-sans">Phishing Link / Attachment</td>
 <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1566.001</td>
-<td class="py-3 px-4 text-slate-300 font-sans break-words">User <code class="font-mono text-cyan-400">Wendy</code> opened <code class="font-mono text-cyan-400">Financial_Report_2024.MSC</code></td>
+<td class="py-3 px-4 text-slate-300 font-sans break-words"><code class="font-mono text-cyan-400">Financial_Report_2024.MSC</code> delivered to user <code class="font-mono text-cyan-400">Wendy</code>.</td>
 </tr>
 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
 <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Execution</td>
-<td class="py-3 px-4 text-slate-200 font-sans">Malicious File / PowerShell</td>
-<td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1204.002</td>
-<td class="py-3 px-4 text-slate-300 font-sans break-words">PowerShell triggered payload download from <code class="font-mono text-cyan-400">192.168.42.131</code></td>
+<td class="py-3 px-4 text-slate-200 font-sans">PowerShell Scripting</td>
+<td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1059.001</td>
+<td class="py-3 px-4 text-slate-300 font-sans break-words">PowerShell triggered payload download from C2 server <code class="font-mono text-cyan-400">192.168.42.131</code>.</td>
 </tr>
 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-<td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Command and Control</td>
-<td class="py-3 px-4 text-slate-200 font-sans">Application Layer Protocol / Sliver C2</td>
-<td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1071.001</td>
-<td class="py-3 px-4 text-slate-300 font-sans break-words">Sliver C2 framework communicating with external infrastructure</td>
+<td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Persistence</td>
+<td class="py-3 px-4 text-slate-200 font-sans">Scheduled Task</td>
+<td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1547.001</td>
+<td class="py-3 px-4 text-slate-300 font-sans break-words">Persistence established via <code class="font-mono text-cyan-400">OneDrive Security Task</code>.</td>
 </tr>
 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
 <td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Credential Access</td>
 <td class="py-3 px-4 text-slate-200 font-sans">OS Credential Dumping: LSASS Memory</td>
 <td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1003.001</td>
-<td class="py-3 px-4 text-slate-300 font-sans break-words"><code class="font-mono text-cyan-400">OneDrive.exe</code> (PID <code class="font-mono text-cyan-400">10840</code>) dumping LSASS credentials</td>
+<td class="py-3 px-4 text-slate-300 font-sans break-words">LSASS process dumped by <code class="font-mono text-cyan-400">C:\OneDrive.exe</code> (PID <code class="font-mono text-cyan-400">10840</code>).</td>
 </tr>
 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-<td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Discovery</td>
-<td class="py-3 px-4 text-slate-200 font-sans">System Network Discovery</td>
-<td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1018</td>
-<td class="py-3 px-4 text-slate-300 font-sans break-words">Use of <code class="font-mono text-cyan-400">nltest.exe</code> and <code class="font-mono text-cyan-400">net.exe</code> for domain reconnaissance</td>
+<td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Lateral Movement</td>
+<td class="py-3 px-4 text-slate-200 font-sans">Remote Services: SMB/Windows Admin Shares</td>
+<td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1021.002</td>
+<td class="py-3 px-4 text-slate-300 font-sans break-words">Pivoted from workstation to DC (<code class="font-mono text-cyan-400">dc-01</code>) using <code class="font-mono text-cyan-400">Administrator</code> credentials.</td>
 </tr>
 </tbody>
 </table>
 </div>
 </section>
-<section class="mb-10">
+<!-- 3. Asset Information Table -->
+<section class="mb-12">
 <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Asset Information</h2>
 <div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
 <table class="w-full text-left border-collapse text-xs font-mono">
@@ -126,103 +168,235 @@
 <tbody>
 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
 <td class="py-3 px-4 text-cyan-400 font-semibold break-all">dc-01 (192.168.42.132)</td>
-<td class="py-3 px-4 text-slate-300 break-words font-sans">Primary Domain Controller targeted and successfully pivoted to by the attacker.</td>
+<td class="py-3 px-4 text-slate-300 break-words font-sans">Domain Controller targeted for lateral movement and administrative compromise.</td>
 </tr>
 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
 <td class="py-3 px-4 text-cyan-400 font-semibold break-all">Workstation (192.168.42.133 / WK3276)</td>
-<td class="py-3 px-4 text-slate-300 break-words font-sans">Compromised user workstation (<code class="font-mono text-cyan-400">Wendy</code>) serving as the initial infection beachhead.</td>
+<td class="py-3 px-4 text-slate-300 break-words font-sans">Initial beachhead workstation belonging to user <code class="font-mono text-cyan-400">Wendy</code>.</td>
 </tr>
 <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-<td class="py-3 px-4 text-cyan-400 font-semibold break-all">c2 Server (192.168.42.131)</td>
-<td class="py-3 px-4 text-slate-300 break-words font-sans">External Command-and-Control server hosting staging payloads and managing Sliver C2 sessions.</td>
+<td class="py-3 px-4 text-cyan-400 font-semibold break-all">C2 Server (192.168.42.131)</td>
+<td class="py-3 px-4 text-slate-300 break-words font-sans">Command-and-control server hosting payloads and managing Sliver implants.</td>
 </tr>
 </tbody>
 </table>
 </div>
 </section>
-<section class="mb-10">
+<!-- 4. Question & Answer Solutions -->
+<section class="mb-12">
 <h2 class="text-2xl font-bold text-slate-100 mb-6 font-sans">Question &amp; Answer Solutions</h2>
 <p class="text-slate-300 text-sm sm:text-base font-sans mb-6">Let's walk through each investigation question in order, tracing how each artifact and memory or log clue points to the answer.</p>
+<!-- Q1 -->
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-<p class="text-slate-200 text-sm font-sans font-medium">1. A user received a phishing email containing a zip file, which included a malicious attachment. Upon interaction with the file, the infection chain was initiated. Identify the name of the compromised user.</p>
+<p class="text-slate-200 text-sm font-sans font-medium">1. A user received a phishing email containing a zip file, which included a malicious attachment. Upon interaction with the file, the infection chain was initiated. Identify the name of the compromised user. (Format: xxxxx)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Wendy</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Filtered network connection logs and event logs for initial user activity on workstation <code class="font-mono text-cyan-400">WK3276</code>, revealing user <code class="font-mono text-cyan-400">Wendy</code> as the targeted endpoint owner.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans">
+<strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Queried initial network connection artifacts and event logs to correlate workstation <code class="font-mono text-cyan-400">WK3276</code> (<code class="font-mono text-cyan-400">192.168.42.133</code>) access logs, identifying the active user profile as <code class="font-mono text-cyan-400">Wendy</code>.
+      </div>
 </div>
+<!-- Q2 -->
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-<p class="text-slate-200 text-sm font-sans font-medium">2. The file type has been abused by the threat group Kimsuky (aka APT43, Velvet Chollima) since April 2024. Provide the name of the malicious file.</p>
+<p class="text-slate-200 text-sm font-sans font-medium">2. The file type has been abused by the threat group Kimsuky (aka APT43, Velvet Chollima) since April 2024. Provide the name of the malicious file. (Format: file.ext)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Financial_Report_2024.MSC</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: OSINT research into recent Kimsuky campaigns combined with case artifacts identified the Microsoft Management Console (<code class="font-mono text-cyan-400">.MSC</code>) attachment.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans">
+<strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Performed OSINT and artifact correlation regarding Kimsuky campaign tactics involving Microsoft Management Console (<code class="font-mono text-cyan-400">.MSC</code>) files used in spear-phishing.
+      </div>
 </div>
+<!-- Q3 -->
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-<p class="text-slate-200 text-sm font-sans font-medium">3. When the user clicked the link in the malicious file, a PowerShell command was triggered to download a payload from a command-and-control (C2) server. Provide the IP address of the C2 server.</p>
+<p class="text-slate-200 text-sm font-sans font-medium">3. When the user clicked the link in the malicious file, a PowerShell command was triggered to download a payload from a command-and-control (C2) server. Provide the IP address of the C2 server. (Format: XXX.XXX.XX.XXX)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">192.168.42.131</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Located in Registry persistence logs and network connection artifacts detailing external C2 communication channels.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans">
+<strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Located outbound connection logs and Registry persistence entries documenting communication with the external IP address.
+      </div>
 </div>
+<!-- Q4 -->
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-<p class="text-slate-200 text-sm font-sans font-medium">4. The payload was initially blocked by Windows Defender antivirus. Name the signature of the threat.</p>
+<p class="text-slate-200 text-sm font-sans font-medium">4. The payload was initially blocked by Windows Defender antivirus. Name the signature of the threat. (Format: Signature Name)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Trojan:Win32/SuspGolang.AG</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Windows Defender Event ID <code class="font-mono text-cyan-400">1116</code> captured the exact signature detection name when the malware attempted execution.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans">
+<strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Inspected Windows Defender Operational event logs, specifically Event ID <code class="font-mono text-cyan-400">1116</code>, which captured the exact signature detection name.
+      </div>
 </div>
+<!-- Q5 -->
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-<p class="text-slate-200 text-sm font-sans font-medium">5. The file establishes persistence by creating a scheduled task. Provide the name of this scheduled task.</p>
+<p class="text-slate-200 text-sm font-sans font-medium">5. The file establishes persistence by creating a scheduled task. Provide the name of this scheduled task. (Format: Task Name)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">OneDrive Security Task</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Discovered in Windows Defender rule names and scheduled task creation logs matching suspicious execution patterns.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans">
+<strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Searched scheduled task artifacts and Defender rule names containing "scheduled" keywords.
+      </div>
 </div>
+<!-- Q6 -->
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-<p class="text-slate-200 text-sm font-sans font-medium">6. Identify the name of the command-and-control (C2) tool used by the threat actors to manage their malicious operations.</p>
+<p class="text-slate-200 text-sm font-sans font-medium">6. Identify the name of the command-and-control (C2) tool used by the threat actors to manage their malicious operations. (Format: Xxxxxx)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Sliver C2</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: The C2 framework identifier was explicitly referenced in the triggered alert rules and beacon signatures.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans">
+<strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Analyzed triggered security alert rules and behavioral signatures which explicitly referenced the Sliver framework.
+      </div>
 </div>
+<!-- Q7 -->
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-<p class="text-slate-200 text-sm font-sans font-medium">7. A few minutes after the initial infection, the threat actor engaged in hands-on keyboard activity for domain reconnaissance. Specify the timestamp (in UTC) for the first executed command.</p>
+<p class="text-slate-200 text-sm font-sans font-medium">7. A few minutes after the initial infection, the threat actor engaged in hands-on keyboard activity for domain reconnaissance. Specify the timestamp (in UTC) for the first executed command. (Format: YYYY-MM-DD HH:MM:SS)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">2024-10-04 15:34:20</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Extracted from Hayabusa timeline analysis of process execution logs showing initial <code class="font-mono text-cyan-400">net.exe</code> reconnaissance queries.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans">
+<strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Parsed event timelines using Hayabusa CSV output to pinpoint early interactive command execution (<code class="font-mono text-cyan-400">net.exe</code> usage).
+      </div>
 </div>
+<!-- Q8 -->
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-<p class="text-slate-200 text-sm font-sans font-medium">8. This was followed by the dumping of the LSASS process using the initial C2 implant. Provide the process ID of the source process.</p>
+<p class="text-slate-200 text-sm font-sans font-medium">8. This was followed by the dumping of the LSASS process using the initial C2 implant. Provide the process ID of the source process. (Format: XXXXX)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">10840</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Queried credential dumping detection rules pointing to <code class="font-mono text-cyan-400">C:\OneDrive.exe</code> with PID <code class="font-mono text-cyan-400">10840</code>.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans">
+<strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Searched credential dumping event indicators referencing <code class="font-mono text-cyan-400">C:\OneDrive.exe</code> accessing <code class="font-mono text-cyan-400">lsass.exe</code>, revealing PID <code class="font-mono text-cyan-400">10840</code>.
+      </div>
 </div>
+<!-- Q9 -->
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-<p class="text-slate-200 text-sm font-sans font-medium">9. During their discovery activities within the network using Windows utilities like nltest.exe and net.exe, the threat actor found a privileged user's login session. To escalate their privileges and bypass defenses, the attacker injected a command-and-control (C2) implant into a legitimate process. Identify the process ID.</p>
+<p class="text-slate-200 text-sm font-sans font-medium">9. During their discovery activities within the network using Windows utilities like nltest.exe and net.exe, the threat actor found a privileged user's login session (informed in the scenario). To escalate their privileges and bypass defenses, the attacker injected a command-and-control (C2) implant into a legitimate process. Identify the process ID. (Format: XXXX)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">9056</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Filtered process injection events and memory allocation logs associated with the active C2 implant.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans">
+<strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Filtered process migration and thread injection logs for C2 implant activity associated with user session tokens.
+      </div>
 </div>
+<!-- Q10 -->
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-<p class="text-slate-200 text-sm font-sans font-medium">10. The threat actor attempted to move laterally to the domain controller. During the initial attempt, the service was detected by Windows Defender AV. Provide the name of the service.</p>
+<p class="text-slate-200 text-sm font-sans font-medium">10. The threat actor attempted to move laterally to the domain controller. During the initial attempt, the service was detected by Windows Defender AV. Provide the name of the service. (Format: Xxxxxx)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Intune</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Reviewed endpoint detection logs for lateral movement service installation attempts flagged by Windows Defender.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans">
+<strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Reviewed Defender logs covering lateral movement attempts and service interaction blocks.
+      </div>
 </div>
+<!-- Q11 -->
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-<p class="text-slate-200 text-sm font-sans font-medium">11. The threat actor ultimately succeeded in pivoting to the domain controller. Identify the name of the account used by the attacker for this action.</p>
+<p class="text-slate-200 text-sm font-sans font-medium">11. The threat actor ultimately succeeded in pivoting to the domain controller. Identify the name of the account used by the attacker for this action. (Format: Xxxxxxxxxxxxx)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Administrator</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Authentication logs on the domain controller (<code class="font-mono text-cyan-400">dc-01</code>) confirmed successful remote logon sessions utilizing the built-in <code class="font-mono text-cyan-400">Administrator</code> account.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans">
+<strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Examined authentication success logs on <code class="font-mono text-cyan-400">dc-01</code> originating from workstation <code class="font-mono text-cyan-400">192.168.42.133</code> utilizing dumped credentials.
+      </div>
 </div>
+<!-- Q12 -->
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
-<p class="text-slate-200 text-sm font-sans font-medium">12. The attacker returned to the beachhead and attempted to execute commands using a popular IDE platform. This technique was recently used by a Chinese Advanced persistent threat (APT) group to carry out cyber espionage attacks. Provide the executed command.</p>
+<p class="text-slate-200 text-sm font-sans font-medium">12. The attacker returned to the beachhead and attempted to execute commands using a popular IDE platform. This technique was recently used by a Chinese Advanced persistent threat (APT) group to carry out cyber espionage attacks. Provide the executed command. (Format: Command)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">code.exe tunnel</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Process command-line auditing revealed Visual Studio Code tunneling utilities being invoked under the <code class="font-mono text-cyan-400">SYSTEM</code> account to maintain remote persistence.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans">
+<strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Tracked process creation logs for developer utilities establishing persistent remote access tunnels under the <code class="font-mono text-cyan-400">SYSTEM</code> context.
+      </div>
 </div>
 </section>
-<section class="mb-10">
+<!-- 5. Key Takeaways & Security Insights -->
+<section class="mb-12">
 <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Key Takeaways &amp; Security Insights</h2>
 <ul class="space-y-4 text-sm text-slate-300 font-sans my-4">
 <li class="flex items-start gap-2">
 <span class="text-cyan-400 mt-1">•</span>
-<div><strong class="text-cyan-400 font-semibold font-mono">Abuse of Alternative Script Formats:</strong> Threat actors increasingly leverage Microsoft Management Console files (<code class="font-mono text-cyan-400">.MSC</code>) to bypass traditional script execution blocks and execute malicious code via trusted Windows binaries.</div>
+<div><strong class="text-cyan-400 font-semibold font-mono">Abuse of Management Consoles:</strong> Adversaries frequently leverage non-executable administrative files like <code class="font-mono text-cyan-400">.MSC</code> to bypass basic email filters and invoke scripting engines.</div>
 </li>
 <li class="flex items-start gap-2">
 <span class="text-cyan-400 mt-1">•</span>
-<div><strong class="text-cyan-400 font-semibold font-mono">Modern C2 Framework Utilization:</strong> Advanced groups like Kimsuky regularly utilize modular frameworks such as <code class="font-mono text-cyan-400">Sliver</code> alongside native utilities like <code class="font-mono text-cyan-400">net.exe</code> and <code class="font-mono text-cyan-400">nltest.exe</code> to blend in with legitimate administrative workflows.</div>
+<div><strong class="text-cyan-400 font-semibold font-mono">Living off the Land &amp; IDE Tunneling:</strong> Attackers increasingly abuse legitimate utilities such as <code class="font-mono text-cyan-400">code.exe tunnel</code> to maintain stealthy remote access without deploying heavy custom backdoors.</div>
 </li>
 <li class="flex items-start gap-2">
 <span class="text-cyan-400 mt-1">•</span>
-<div><strong class="text-cyan-400 font-semibold font-mono">IDE Tunneling Risks:</strong> Legitimate development tools like VS Code tunnels (<code class="font-mono text-cyan-400">code.exe tunnel</code>) are actively abused by adversaries as living-off-the-land techniques to establish stable, hard-to-detect remote access under high-privileged accounts.</div>
+<div><strong class="text-cyan-400 font-semibold font-mono">Importance of Timeline Analysis:</strong> Tools like Hayabusa streamline forensic investigations by converting massive Windows Event Log directories into unified CSV timelines for rapid threat hunting.</div>
 </li>
 </ul>
 </section>
-</div>
-        </article>
-    </main>
+
+            </article>
+        </main>
+
+        <!-- RIGHT STICKY SIDEBAR: Progress Bar & Section Jump Links -->
+        <aside class="hidden lg:block sticky top-8">
+            <div class="bg-[#0B1120] border border-slate-800/80 rounded-2xl p-4 shadow-xl">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-slate-400">Progress</span>
+                    <span id="read-progress-pct" class="font-mono text-[10px] text-emerald-400">0%</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mb-4">
+                    <div id="read-progress-bar" class="h-full bg-emerald-400 transition-all duration-150" style="width: 0%"></div>
+                </div>
+                <p class="font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-2">On This Page</p>
+                <ul id="toc-list" class="space-y-1 max-h-[65vh] overflow-y-auto pr-1 text-xs font-mono"></ul>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Full-Res Screenshot Lightbox Modal -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-4" onclick="closeLightbox()">
+        <p id="lightbox-caption" class="font-mono text-xs text-slate-300 mb-3"></p>
+        <img id="lightbox-img" src="" alt="" class="max-w-[95vw] max-h-[88vh] object-contain rounded border border-slate-700 shadow-2xl" onclick="event.stopPropagation()" />
+        <button type="button" class="mt-4 font-mono text-xs text-slate-400 hover:text-white border border-slate-700 px-4 py-1.5 rounded" onclick="closeLightbox()">Close (Esc)</button>
+    </div>
+
+    <script>
+        // Lightbox
+        function openLightbox(src, caption) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = caption;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+            document.getElementById('lightbox-img').src = '';
+        }
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+        // Auto-build Scroll-Spy TOC (H2 sections + Q&A cards)
+        document.addEventListener('DOMContentLoaded', () => {
+            const article = document.querySelector('article');
+            const tocList = document.getElementById('toc-list');
+            const progressBar = document.getElementById('read-progress-bar');
+            const progressPct = document.getElementById('read-progress-pct');
+            if (!article || !tocList) return;
+
+            const targets = [];
+            let secIdx = 0;
+
+            article.querySelectorAll('h2, div.rounded-xl > p.font-medium').forEach((el) => {
+                const text = el.textContent.trim();
+                if (!text) return;
+                const isQuestion = el.tagName === 'P';
+                const id = el.id || `section-${secIdx++}`;
+                el.id = id;
+                el.classList.add('scroll-mt-8');
+
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = `#${id}`;
+                a.dataset.targetId = id;
+                a.className = isQuestion
+                    ? 'block py-1 pl-4 pr-2 rounded text-[11px] text-slate-500 hover:text-cyan-400 hover:bg-slate-800/40 truncate transition-colors border-l border-slate-800'
+                    : 'block py-1.5 px-2 rounded text-slate-300 hover:text-cyan-400 hover:bg-slate-800/40 truncate transition-colors font-semibold';
+                a.textContent = isQuestion ? text.slice(0, 32) + (text.length > 32 ? '…' : '') : text;
+                a.title = text;
+                li.appendChild(a);
+                tocList.appendChild(li);
+                targets.push({ el, link: a });
+            });
+
+            function updateProgress() {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 100;
+                progressBar.style.width = `${pct}%`;
+                progressPct.textContent = `${pct}%`;
+
+                let active = targets[0];
+                for (const item of targets) {
+                    if (item.el.getBoundingClientRect().top <= 140) active = item;
+                }
+                targets.forEach((item) => {
+                    item.link.classList.remove('text-emerald-400', 'bg-emerald-950/30', 'border-emerald-400');
+                });
+                if (active) {
+                    active.link.classList.add('text-emerald-400', 'bg-emerald-950/30', 'border-emerald-400');
+                }
+            }
+
+            window.addEventListener('scroll', updateProgress, { passive: true });
+            updateProgress();
+        });
+    </script>
 </body>
 </html>

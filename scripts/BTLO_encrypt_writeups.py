@@ -20,7 +20,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 WRITEUPS_DIR = REPO_ROOT / "writeups"
 
 LOCKED_TEMPLATE = """<!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -33,6 +33,7 @@ LOCKED_TEMPLATE = """<!DOCTYPE html>
     <meta name="ctf-description" content="{description}">
     <meta name="ctf-tags" content="{tags}">
     <meta name="ctf-tools" content="{tools}">
+    <meta name="ctf-cardtags" content="{cardtags}">
     <meta name="ctf-proof" content="{proof}">
     <meta name="ctf-mitre" content="{ctf_mitre}">
     <meta name="ctf-date" content="{ctf_date}">
@@ -42,13 +43,81 @@ LOCKED_TEMPLATE = """<!DOCTYPE html>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950 min-h-screen flex items-center justify-center">
-    <div id="decrypted-wrapper" class="hidden w-full max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
-        <a href="../writeups.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-cyan-400 text-sm font-mono mb-8 transition-colors">
-            <i class="fa-solid fa-arrow-left text-xs"></i> Back to Writeups Dashboard
-        </a>
-        <article id="decrypted-content" class="prose prose-invert max-w-none space-y-6"></article>
+
+    <!-- Decrypted 3-Column Layout (Hidden by default) -->
+    <div id="decrypted-wrapper" class="hidden w-full max-w-[1400px] mx-auto px-4 py-8 sm:px-6 lg:px-8">
+        <!-- Mobile/Tablet Top Bar -->
+        <div class="lg:hidden border-b border-slate-800/80 bg-slate-950/95 sticky top-0 z-40 px-4 py-3 mb-6 flex items-center justify-between">
+            <a href="../writeups.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-cyan-400 text-xs font-mono">
+                <i class="fa-solid fa-arrow-left"></i> Dashboard
+            </a>
+            <span class="font-mono text-xs text-slate-500 truncate max-w-[60%]">{title}</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)_240px] gap-8 items-start">
+            <!-- LEFT STICKY SIDEBAR -->
+            <aside class="hidden lg:flex flex-col gap-5 sticky top-8">
+                <div class="bg-[#0B1120] border border-slate-800/80 rounded-2xl p-5 text-center shadow-xl">
+                    <img src="../Assets/IMG/Mug_enhanced_smol.jpeg" alt="Oliver Hersee"
+                         class="w-24 h-24 rounded-full mx-auto object-cover border-2 border-cyan-800/70 mb-3 shadow-md"
+                         onerror="this.style.display='none'">
+                    <h2 class="text-base font-bold text-slate-100">Oliver Hersee</h2>
+                    <p class="font-mono text-xs text-cyan-400">SOC Analyst &amp; DFIR</p>
+                </div>
+
+                <nav class="bg-[#0B1120] border border-slate-800/80 rounded-2xl p-3 space-y-1 font-mono text-xs shadow-xl">
+                    <a href="../writeups.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                        <i class="fa-solid fa-arrow-left w-4 text-center"></i> Writeup Dashboard
+                    </a>
+                    <a href="../index.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                        <i class="fa-solid fa-house w-4 text-center"></i> Portfolio Home
+                    </a>
+                    <a href="../index.html#certifications" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                        <i class="fa-solid fa-certificate w-4 text-center"></i> Certifications
+                    </a>
+                    <hr class="border-slate-800/80 my-2">
+                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                        <i class="fa-brands fa-linkedin w-4 text-center"></i> LinkedIn
+                    </a>
+                    <a href="https://blueteamlabs.online/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                        <i class="fa-solid fa-shield-halved w-4 text-center"></i> Blue Team Labs Online
+                    </a>
+                    <button type="button" onclick="window.scrollTo({{top: 0, behavior: 'smooth'}})" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-slate-800/60 transition-colors">
+                        <i class="fa-solid fa-arrow-up w-4 text-center"></i> Back to Top
+                    </button>
+                </nav>
+            </aside>
+
+            <!-- CENTER COLUMN -->
+            <main class="min-w-0">
+                <article id="decrypted-content" class="prose prose-invert max-w-none space-y-6"></article>
+            </main>
+
+            <!-- RIGHT STICKY SIDEBAR -->
+            <aside class="hidden lg:block sticky top-8">
+                <div class="bg-[#0B1120] border border-slate-800/80 rounded-2xl p-4 shadow-xl">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-slate-400">Progress</span>
+                        <span id="read-progress-pct" class="font-mono text-[10px] text-emerald-400">0%</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mb-4">
+                        <div id="read-progress-bar" class="h-full bg-emerald-400 transition-all duration-150" style="width: 0%"></div>
+                    </div>
+                    <p class="font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-2">On This Page</p>
+                    <ul id="toc-list" class="space-y-1 max-h-[65vh] overflow-y-auto pr-1 text-xs font-mono"></ul>
+                </div>
+            </aside>
+        </div>
     </div>
 
+    <!-- Full-Res Screenshot Lightbox Modal -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-4" onclick="closeLightbox()">
+        <p id="lightbox-caption" class="font-mono text-xs text-slate-300 mb-3"></p>
+        <img id="lightbox-img" src="" alt="" class="max-w-[95vw] max-h-[88vh] object-contain rounded border border-slate-700 shadow-2xl" onclick="event.stopPropagation()" />
+        <button type="button" class="mt-4 font-mono text-xs text-slate-400 hover:text-white border border-slate-700 px-4 py-1.5 rounded" onclick="closeLightbox()">Close (Esc)</button>
+    </div>
+
+    <!-- Password Prompt Card -->
     <div id="unlock-card" class="bg-[#0B1120] border border-cyan-800/60 rounded-2xl max-w-md w-full p-8 shadow-2xl">
         <div class="text-center mb-6">
             <div class="w-12 h-12 bg-amber-950/40 border border-amber-800/60 rounded-full flex items-center justify-center mx-auto mb-3">
@@ -74,6 +143,72 @@ LOCKED_TEMPLATE = """<!DOCTYPE html>
 
     <script id="encrypted-payload" type="application/json">{ciphertext_json}</script>
     <script>
+        function openLightbox(src, caption) {{
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = caption;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }}
+        function closeLightbox() {{
+            document.getElementById('lightbox-modal').classList.add('hidden');
+            document.getElementById('lightbox-img').src = '';
+        }}
+        document.addEventListener('keydown', (e) => {{ if (e.key === 'Escape') closeLightbox(); }});
+
+        function initTocAndProgress() {{
+            const article = document.getElementById('decrypted-content');
+            const tocList = document.getElementById('toc-list');
+            const progressBar = document.getElementById('read-progress-bar');
+            const progressPct = document.getElementById('read-progress-pct');
+            if (!article || !tocList) return;
+
+            tocList.innerHTML = '';
+            const targets = [];
+            let secIdx = 0;
+
+            article.querySelectorAll('h2, div.rounded-xl > p.font-medium').forEach((el) => {{
+                const text = el.textContent.trim();
+                if (!text) return;
+                const isQuestion = el.tagName === 'P';
+                const id = el.id || `section-${{secIdx++}}`;
+                el.id = id;
+                el.classList.add('scroll-mt-8');
+
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = `#${{id}}`;
+                a.className = isQuestion
+                    ? 'block py-1 pl-4 pr-2 rounded text-[11px] text-slate-500 hover:text-cyan-400 hover:bg-slate-800/40 truncate transition-colors border-l border-slate-800'
+                    : 'block py-1.5 px-2 rounded text-slate-300 hover:text-cyan-400 hover:bg-slate-800/40 truncate transition-colors font-semibold';
+                a.textContent = isQuestion ? text.slice(0, 32) + (text.length > 32 ? '…' : '') : text;
+                a.title = text;
+                li.appendChild(a);
+                tocList.appendChild(li);
+                targets.push({{ el, link: a }});
+            }});
+
+            function updateProgress() {{
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 100;
+                progressBar.style.width = `${{pct}}%`;
+                progressPct.textContent = `${{pct}}%`;
+
+                let active = targets[0];
+                for (const item of targets) {{
+                    if (item.el.getBoundingClientRect().top <= 140) active = item;
+                }}
+                targets.forEach((item) => {{
+                    item.link.classList.remove('text-emerald-400', 'bg-emerald-950/30', 'border-emerald-400');
+                }});
+                if (active) {{
+                    active.link.classList.add('text-emerald-400', 'bg-emerald-950/30', 'border-emerald-400');
+                }}
+            }}
+
+            window.addEventListener('scroll', updateProgress, {{ passive: true }});
+            updateProgress();
+        }}
+
         document.getElementById('decrypt-form').addEventListener('submit', function(e) {{
             e.preventDefault();
             const pass = document.getElementById('page-password').value.trim();
@@ -91,6 +226,7 @@ LOCKED_TEMPLATE = """<!DOCTYPE html>
                 document.body.classList.remove('min-h-screen', 'flex', 'items-center', 'justify-center');
                 document.getElementById('decrypted-content').innerHTML = decryptedText;
                 document.getElementById('decrypted-wrapper').classList.remove('hidden');
+                initTocAndProgress();
             }} catch (err) {{
                 errorBox.classList.remove('hidden');
                 document.getElementById('page-password').select();
@@ -180,6 +316,7 @@ def encrypt_file(html_path: Path, custom_password: str | None = None, dry_run: b
         description=get_meta(soup, "ctf-description"),
         tags=get_meta(soup, "ctf-tags"),
         tools=get_meta(soup, "ctf-tools"),
+        cardtags=get_meta(soup, "ctf-cardtags"),
         proof=get_meta(soup, "ctf-proof"),
         ctf_mitre=get_meta(soup, "ctf-mitre"),
         ctf_date=get_meta(soup, "ctf-date"),

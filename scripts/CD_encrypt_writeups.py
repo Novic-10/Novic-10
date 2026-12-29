@@ -34,6 +34,7 @@ LOCKED_TEMPLATE = """<!DOCTYPE html>
     <meta name="ctf-tags" content="{tags}">
     <meta name="ctf-tools" content="{tools}">
     <meta name="ctf-proof" content="{proof}">
+    <meta name="ctf-cardtags" content="{cardtags}">
     <meta name="ctf-mitre" content="{ctf_mitre}">
     <meta name="ctf-date" content="{ctf_date}">
     <title>{title}</title>
@@ -314,6 +315,7 @@ def encrypt_file(html_path: Path, custom_password: str | None = None, dry_run: b
         description=get_meta(soup, "ctf-description"),
         tags=get_meta(soup, "ctf-tags"),
         tools=get_meta(soup, "ctf-tools"),
+        cardtags=get_meta(soup, "ctf-cardtags"),
         proof=get_meta(soup, "ctf-proof"),
         ctf_mitre=get_meta(soup, "ctf-mitre"),
         ctf_date=get_meta(soup, "ctf-date"),

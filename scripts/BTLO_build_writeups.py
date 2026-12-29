@@ -106,6 +106,7 @@ UNLOCKED_HTML_TEMPLATE = """<!DOCTYPE html>
     <meta name="ctf-description" content="{description}">
     <meta name="ctf-tags" content="{tags}">
     <meta name="ctf-tools" content="{tools}">
+    <meta name="ctf-cardtags" content="{cardtags}">
     <meta name="ctf-proof" content="{proof}">
     <meta name="ctf-mitre" content="{mitre}">
     <meta name="ctf-date" content="{date}">
@@ -278,6 +279,7 @@ LOCKED_HTML_TEMPLATE = """<!DOCTYPE html>
     <meta name="ctf-description" content="{description}">
     <meta name="ctf-tags" content="{tags}">
     <meta name="ctf-tools" content="{tools}">
+    <meta name="ctf-cardtags" content="{cardtags}">
     <title>{title}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
@@ -528,6 +530,7 @@ def parse_frontmatter_metadata(draft_path, filename):
         "category": "General",
         "tags": "",
         "tools": "",
+        "cardtags": "",
         "status": "Active",
         "password": "",
         "proof": "",
@@ -555,13 +558,15 @@ def parse_frontmatter_metadata(draft_path, filename):
     # 3. Fallback to key-value regex matching on the header section if frontmatter yielded nothing
     if not parsed_meta:
         kv_pattern = re.compile(
-            r"^(Title|Platform|Difficulty|Category|Tags|Tools?|Status|Password|Proof(?:\s+of\s+Completion)?|Date(?:\s+Completed)?|Description)\s*[:=]\s*(.+)$",
+            r"^(Title|Platform|Difficulty|Category|Tags|Tools?|Card[\s_-]*Tags|Status|Password|Proof(?:\s+of\s+Completion)?|Date(?:\s+Completed)?|Description)\s*[:=]\s*(.+)$",
             re.IGNORECASE | re.MULTILINE
         )
         for match in kv_pattern.finditer(header_text):
             k = match.group(1).lower()
             if k == "tool":
                 k = "tools"
+            elif re.sub(r"[\s_-]+", "", k) == "cardtags":
+                k = "cardtags"
             elif k.startswith("proof"):
                 k = "proof"
             elif k.startswith("date"):
@@ -577,6 +582,9 @@ def parse_frontmatter_metadata(draft_path, filename):
         "proof of completion": "proof",
         "proof_of_completion": "proof",
         "tool": "tools",
+        "card_tags": "cardtags",
+        "card-tags": "cardtags",
+        "card tags": "cardtags",
         "date completed": "date",
     }
     for k, v in parsed_meta.items():
@@ -757,6 +765,7 @@ def process_drafts():
             description=meta["description"],
             tags=meta["tags"],
             tools=meta["tools"],
+            cardtags=meta["cardtags"],
             proof=meta["proof"],
             mitre=mitre_str,
             date=meta.get("date", ""),

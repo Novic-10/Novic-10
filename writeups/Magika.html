@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,32 +11,72 @@
     <meta name="ctf-category" content="Reverse Engineering">
     <meta name="ctf-description" content="">
     <meta name="ctf-tags" content="#Python3 #HxD">
-    <meta name="ctf-tools" content="Python, LinuxCLI, HxD">
+    <meta name="ctf-tools" content="Python, LinuxCLI, HxD,">
+    <meta name="ctf-cardtags" content="HxD, Linuxcli, RE">
     <meta name="ctf-proof" content="https://blueteamlabs.online/achievement/share/172832/213">
-    <meta name="ctf-mitre" content="T1027, T1070, T1140, T1480">
+    <meta name="ctf-mitre" content="T1027.002, T1083, T1140">
     <meta name="ctf-date" content="2026-10-22">
-    
+
     <title>Magika</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950">
-    <main class="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
-        <a href="../writeups.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-cyan-400 text-sm font-mono mb-8 transition-colors">
-            <i class="fa-solid fa-arrow-left text-xs"></i> Back to Writeup Dashboard
+
+    <!-- Top Mobile/Tablet Bar (hidden on large screens) -->
+    <div class="lg:hidden border-b border-slate-800/80 bg-slate-950/95 sticky top-0 z-40 px-4 py-3 flex items-center justify-between">
+        <a href="../writeups.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-cyan-400 text-xs font-mono">
+            <i class="fa-solid fa-arrow-left"></i> Dashboard
         </a>
-        <article class="prose prose-invert max-w-none space-y-6">
-            <div class="max-w-5xl mx-auto px-4 py-8">
-<p class="font-mono text-xs text-slate-500 uppercase tracking-widest mb-2">// HACK THE BOX · WRITEUP</p>
+        <span class="font-mono text-xs text-slate-500 truncate max-w-[60%]">Magika</span>
+    </div>
+
+    <div class="max-w-[1400px] mx-auto px-4 py-8 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)_240px] gap-8 items-start">
+
+        <!-- LEFT STICKY SIDEBAR: Profile & Navigation -->
+        <aside class="hidden lg:flex flex-col gap-5 sticky top-8">
+            <div class="bg-[#0B1120] border border-slate-800/80 rounded-2xl p-5 text-center shadow-xl">
+                <img src="../Assets/IMG/Mug_enhanced_smol.jpeg" alt="Oliver Hersee"
+                     class="w-24 h-24 rounded-full mx-auto object-cover border-2 border-cyan-800/70 mb-3 shadow-md"
+                     onerror="this.style.display='none'">
+                <h2 class="text-base font-bold text-slate-100">Oliver Hersee</h2>
+                <p class="font-mono text-xs text-cyan-400">SOC Analyst &amp; DFIR</p>
+            </div>
+
+            <nav class="bg-[#0B1120] border border-slate-800/80 rounded-2xl p-3 space-y-1 font-mono text-xs shadow-xl">
+                <a href="../writeups.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-arrow-left w-4 text-center"></i> Writeup Dashboard
+                </a>
+                <a href="../index.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-house w-4 text-center"></i> Portfolio Home
+                </a>
+                <a href="../index.html#certifications" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-certificate w-4 text-center"></i> Certifications
+                </a>
+                <hr class="border-slate-800/80 my-2">
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-brands fa-linkedin w-4 text-center"></i> LinkedIn
+                </a>
+                <a href="https://blueteamlabs.online/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-shield-halved w-4 text-center"></i> Blue Team Labs Online
+                </a>
+                <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-arrow-up w-4 text-center"></i> Back to Top
+                </button>
+            </nav>
+        </aside>
+
+        <!-- CENTER COLUMN: Main Writeup Content -->
+        <main class="min-w-0">
+            <article class="prose prose-invert max-w-none space-y-6">
+                
+<p class="font-mono text-xs text-slate-500 uppercase tracking-widest mb-2">// BLUE TEAM LABS ONLINE · WRITEUP</p>
 <h1 class="text-4xl sm:text-5xl font-bold text-slate-100 tracking-tight mb-4">Magika</h1>
 <div class="flex flex-wrap gap-2 mb-6 font-mono text-xs font-semibold uppercase">
-<span class="bg-cyan-950/80 text-cyan-400 border border-cyan-800/80 px-3 py-1 rounded">Hack The Box</span>
-<span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">Medium</span>
-<span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">Malware Analysis</span>
-<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#MalwareAnalysis</span>
-<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#RE</span>
-<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#UPX</span>
-<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#Hashing</span>
+<span class="bg-cyan-950/80 text-cyan-400 border border-cyan-800/80 px-3 py-1 rounded">Blue Team Labs Online</span>
+<span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">Easy</span>
+<span class="bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded">Reverse Engineering</span>
+<span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#Python3</span><span class="bg-slate-900/80 text-cyan-300 border border-cyan-900/60 px-3 py-1 rounded">#HxD</span>
 </div>
 <div class="flex flex-wrap items-center gap-3 my-6 font-mono text-xs">
 <a class="inline-flex items-center gap-2 bg-[#092b38] border border-cyan-800 text-cyan-400 hover:bg-cyan-900/50 px-4 py-2 rounded-lg transition-all" href="../writeups.html"><i class="fa-solid fa-arrow-left text-xs"></i> Back to Writeup Dashboard</a>
@@ -44,23 +84,49 @@
 </div>
 <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Executive Summary &amp; Overview</h2>
 <p class="text-slate-300 text-sm sm:text-base leading-relaxed space-y-4 mb-8 font-sans">
-This investigation focuses on static analysis, hashing, file identification, and unpacking of a sample directory containing various compiled binaries and utility files. Using forensic tools such as <code class="font-mono text-cyan-400">file</code>, <code class="font-mono text-cyan-400">md5sum</code>, <code class="font-mono text-cyan-400">ssdeep</code>, and <code class="font-mono text-cyan-400">UPX</code>, we identify cross-platform executables, unpack compressed binaries, and inspect file headers to uncover hidden structures and metadata.
+This investigation focuses on the static and cryptographic analysis of an incoming collection of suspicious binary samples. Using standard forensic hashing utilities, file signature inspection, and unpacking tools such as <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">UPX</code>, we examine several binaries to determine target operating systems, packing signatures, and specific hash profiles (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">MD5</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">SHA1</code>, and <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ssdeep</code>). The objective is to properly classify the samples, identify obfuscation mechanisms, and uncover embedded archive formats.
 </p>
 <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Execution Chain &amp; MITRE ATT&amp;CK Mapping</h2>
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-6 shadow-xl space-y-4">
-<p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 1 — Triage &amp; Hashing:</strong> Enumerating the sample directory and computing cryptographic hashes (<code class="font-mono text-cyan-400">md5sum</code>, <code class="font-mono text-cyan-400">ssdeep</code>) to uniquely identify and catalog each file artifact.</p>
-<p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 2 — File Type &amp; OS Identification:</strong> Using the <code class="font-mono text-cyan-400">file</code> utility and hex analysis to determine whether binaries target Windows or Linux systems, while spotting embedded archive headers.</p>
-<p class="text-slate-300 text-sm font-sans leading-relaxed"><strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 3 — Unpacking &amp; Deobfuscation:</strong> Identifying packed binaries (e.g., via UPX) and utilizing unpacking tools such as <code class="font-mono text-cyan-400">upx.exe -d</code> to restore original executables for post-unpacking verification.</p>
+<p class="text-slate-300 text-sm font-sans leading-relaxed">
+<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 1 — Discovery &amp; File Identification:</strong> Analysts inspect the file types and structures across the sample directory utilizing <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">file</code> commands and cryptographic hashing (<code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">md5sum</code>, <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">ssdeep</code>) to map out Windows and Linux executables.
+</p>
+<p class="text-slate-300 text-sm font-sans leading-relaxed">
+<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 2 — Packing &amp; Obfuscation Analysis:</strong> Samples are evaluated for packing layers, specifically identifying <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">UPX</code> packing signatures and strings matching known utilities like <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">Ardamax</code>.
+</p>
+<p class="text-slate-300 text-sm font-sans leading-relaxed">
+<strong class="text-cyan-400 font-mono text-xs font-semibold">Stage 3 — Unpacking &amp; Artifact Recovery:</strong> Packed binaries are unpacked using <code class="font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded text-xs">upx.exe -d</code> to restore the original executables and verify their post-unpacking hashes.
+</p>
 </div>
 <div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
 <table class="w-full text-left border-collapse text-xs font-mono">
 <thead>
-<tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider"><th class="py-3 px-4">STAGE</th><th class="py-3 px-4">TECHNIQUE / SUB-TECHNIQUE</th><th class="py-3 px-4">MITRE ID</th><th class="py-3 px-4">OBSERVED EVIDENCE / IOCs</th></tr>
+<tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider">
+<th class="py-3 px-4">STAGE</th>
+<th class="py-3 px-4">TECHNIQUE / SUB-TECHNIQUE</th>
+<th class="py-3 px-4">MITRE ID</th>
+<th class="py-3 px-4">OBSERVED EVIDENCE / IOCs</th>
+</tr>
 </thead>
 <tbody>
-<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Triage</td><td class="py-3 px-4 text-slate-200 font-sans">Indicator Removal on Host / Binary Hashing</td><td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1070 / T1480</td><td class="py-3 px-4 text-slate-300 font-sans break-words">MD5 and ssdeep hash generation across all directory samples.</td></tr>
-<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Analysis</td><td class="py-3 px-4 text-slate-200 font-sans">Obfuscated Files or Information</td><td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1027</td><td class="py-3 px-4 text-slate-300 font-sans break-words">Detection of UPX packing across multiple binaries.</td></tr>
-<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Deobfuscation</td><td class="py-3 px-4 text-slate-200 font-sans">Deobfuscate/Decode Files or Information</td><td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1140</td><td class="py-3 px-4 text-slate-300 font-sans break-words">Unpacking UPX-compressed binaries using <code class="font-mono text-cyan-400">upx.exe -d</code>.</td></tr>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+<td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Discovery</td>
+<td class="py-3 px-4 text-slate-200 font-sans">File and Directory Discovery</td>
+<td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1083</td>
+<td class="py-3 px-4 text-slate-300 font-sans break-words">Enumerating samples via <code class="font-mono text-cyan-400">file ./*</code> and checking file formats.</td>
+</tr>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+<td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Obfuscation</td>
+<td class="py-3 px-4 text-slate-200 font-sans">Software Packing</td>
+<td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1027.002</td>
+<td class="py-3 px-4 text-slate-300 font-sans break-words">Multiple binaries identified as <code class="font-mono text-cyan-400">UPX</code> packed.</td>
+</tr>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+<td class="py-3 px-4 text-cyan-400 font-semibold font-sans">Analysis</td>
+<td class="py-3 px-4 text-slate-200 font-sans">Indicator Removal / Deobfuscation</td>
+<td class="py-3 px-4 text-cyan-400 font-semibold whitespace-nowrap">T1140</td>
+<td class="py-3 px-4 text-slate-300 font-sans break-words">Unpacking binaries using <code class="font-mono text-cyan-400">upx -d</code> to reveal original hashes.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -68,78 +134,190 @@ This investigation focuses on static analysis, hashing, file identification, and
 <div class="overflow-x-auto my-6 rounded-xl border border-slate-800/80 bg-[#0B1120] shadow-xl">
 <table class="w-full text-left border-collapse text-xs font-mono">
 <thead>
-<tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider"><th class="py-3 px-4">HOSTNAME</th><th class="py-3 px-4">SUMMARY</th></tr>
+<tr class="border-b border-slate-800 bg-slate-900/60 text-slate-400 uppercase tracking-wider">
+<th class="py-3 px-4">HOSTNAME</th>
+<th class="py-3 px-4">SUMMARY</th>
+</tr>
 </thead>
 <tbody>
-<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors"><td class="py-3 px-4 text-cyan-400 font-semibold break-all">Analysis Workstation</td><td class="py-3 px-4 text-slate-300 break-words font-sans">Local analyst environment equipped with GNU/Linux utilities, HxD, and UPX for binary static analysis.</td></tr>
+<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
+<td class="py-3 px-4 text-cyan-400 font-semibold break-all">Investigation Workstation</td>
+<td class="py-3 px-4 text-slate-300 break-words font-sans">Forensic analysis environment utilized for hashing, file identification, string analysis via HxD, and UPX unpacking.</td>
+</tr>
 </tbody>
 </table>
 </div>
 <h2 class="text-2xl font-bold text-slate-100 mb-6 font-sans">Question &amp; Answer Solutions</h2>
 <p class="text-slate-300 text-sm sm:text-base font-sans mb-6">Let's walk through each investigation question in order, tracing how each artifact and memory or log clue points to the answer.</p>
+<!-- Q1 -->
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">1. What is the name of the file that its md5 hash ends with "56e"? (Format: file.ext)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">wire.bin</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Computed MD5 hashes using <code class="font-mono text-cyan-400">md5sum ./*</code> and identified the file with the matching suffix. The missing extension was inferred as <code class="font-mono text-cyan-400">.bin</code>.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Generated md5 hashes for all files in the directory using <code class="font-mono text-cyan-400">md5sum ./*</code>, inspected the file type of the candidate using <code class="font-mono text-cyan-400">file wire</code>, and assigned the <code class="font-mono text-cyan-400">.bin</code> extension.</div>
 </div>
+<!-- Q2 -->
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">2. What is the md5 hash value of the file named "DROP_B~1.bin"? (Format: MD5)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">f7d236c4a75f9e0111f0a2d53b7cbc2e</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Extracted via <code class="font-mono text-cyan-400">md5sum</code> on the specified target file.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Computed MD5 hash for <code class="font-mono text-cyan-400">DROP_B~1.bin</code> following the same methodology as Q1.</div>
 </div>
+<!-- Q3 -->
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">3. What is the file type of the file that its md5 ends with "318"? and what OS does this file run? (Format: Type, OS)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">ELF, Linux</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Checked file headers and matched the target MD5 hash, revealing an ELF executable targeting Linux.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Correlated MD5 hash endings across the sample set to identify the target binary, then verified its ELF header structure indicating execution on Linux systems.</div>
 </div>
+<!-- Q4 -->
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">4. How many of the files are identified to run in Windows Systems? (Format: Number)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">5</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Ran <code class="font-mono text-cyan-400">file ./*</code> across all samples and counted 5 binaries identified as PE / Windows executables.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Executed <code class="font-mono text-cyan-400">file ./*</code> across all samples to enumerate architecture and OS compatibility, tallying 5 binaries formatted for Windows.</div>
 </div>
+<!-- Q5 -->
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">5. How many of the files are identified to run in Linux Systems? (Format: Number)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">2</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Based on <code class="font-mono text-cyan-400">file ./*</code> output, exactly 2 files were identified as ELF binaries running on Linux.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Inspected file identification outputs from <code class="font-mono text-cyan-400">file ./*</code>, identifying 2 Linux ELF binaries.</div>
 </div>
+<!-- Q6 -->
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">6. How many files are upx packed? (Format: Number)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">4</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Inspected strings and headers using HxD and string searches to identify 4 UPX-packed samples.</p>
+<div class="bg-rose-950/20 border border-rose-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-rose-400 font-mono uppercase">What Didn't Work:</strong> Git Bash did not have direct access to automated UPX scanning tools in the immediate path.</div>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Used HxD hex editor to perform string searches for UPX packing indicators across the files, confirming a total of 4 packed binaries.</div>
 </div>
+<!-- Q7 -->
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">7. What is the name of the original executable file that, once restored and verified, has an MD5 hash ending with “348”? (Format: file.ext)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">psamples1.bin</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Unpacked UPX binaries using <code class="font-mono text-cyan-400">.\upx-4.2.2-win64\upx.exe -d .\psamples1.bin</code> and verified the resulting MD5 hash.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Unpacked the candidate binaries using UPX (`.\upx-4.2.2-win64\upx.exe -d .\psamples1.bin`), then recalculated MD5 hashes to find the sample matching the <code class="font-mono text-cyan-400">348</code> suffix.</div>
 </div>
+<!-- Q8 -->
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">8. What is the name of the original executable file that, once restored and verified, has an SHA1 hash ending with “80e”? (Format: file.ext)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">712.bin</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Unpacked the target sample using UPX and verified its SHA1 hash against the criteria.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Applied the same unpacking process via UPX and checked SHA1 checksums against restored executables.</div>
 </div>
+<!-- Q9 -->
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">9. What is the name of the file that its ssdeep hash ends with "12qW/"? (Format: String)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">Ardamax</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Ran <code class="font-mono text-cyan-400">ssdeep ./*</code> against all files to match the fuzzy hashing signature.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Ran fuzzy hashing across all samples using <code class="font-mono text-cyan-400">ssdeep ./*</code> to match the target hash ending.</div>
 </div>
+<!-- Q10 -->
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">10. What is the name of the file that its ssdeep hash value ends with "nV6V"? (Format: .something)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">.DS_Store</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Matched the ssdeep fuzzy hash output to the macOS metadata file.</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Correlated ssdeep fuzzy hashes against hidden system files in the directory.</div>
 </div>
+<!-- Q11 -->
 <div class="bg-[#0B1120] border border-slate-800/80 rounded-xl p-6 mb-4 shadow-xl space-y-3">
 <p class="text-slate-200 text-sm font-sans font-medium">11. What file contains a zip header? what is the hex that represents this file type? In hexadecimal format (Format: file.ext, 0x....)</p>
 <p class="text-cyan-400 font-mono text-base font-bold tracking-wide break-all">an-sample.bin, 0x504B</p>
-<p class="text-slate-400 text-xs font-sans">Reasoning: Inspected binary magic bytes to locate the standard PKzip header (<code class="font-mono text-cyan-400">0x504B</code> / <code class="font-mono text-cyan-400">PK</code>).</p>
+<div class="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 text-xs text-slate-300 font-sans"><strong class="text-emerald-400 font-mono uppercase">What Worked:</strong> Inspected file magic bytes and headers, identifying the standard ZIP archive magic number <code class="font-mono text-cyan-400">0x504B</code> (PK) within <code class="font-mono text-cyan-400">an-sample.bin</code>.</div>
 </div>
 <h2 class="text-2xl font-bold text-slate-100 mb-4 font-sans">Key Takeaways &amp; Security Insights</h2>
 <ul class="space-y-4 text-sm text-slate-300 font-sans my-4">
-<li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Cryptographic Triage:</strong> Computing MD5, SHA1, and ssdeep fuzzy hashes early helps rapidly categorize known versus unknown binaries and spot packed or modified samples.</div></li>
-<li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Unpacking Packers:</strong> Adversaries commonly employ packers like UPX (T1027) to evade signature detection; analysts must recognize packer sections and unpack binaries before performing deep static and dynamic analysis.</div></li>
-<li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Header &amp; Magic Byte Inspection:</strong> Examining initial file bytes (e.g., ELF, PE, or ZIP <code class="font-mono text-cyan-400">0x504B</code> signatures) is crucial for identifying misnamed or disguised payloads.</div></li>
+<li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Importance of File Signature Analysis:</strong> Relying solely on file extensions can be misleading in malware triage; examining magic headers (<code class="font-mono text-cyan-400">0x504B</code>) and architecture signatures (<code class="font-mono text-cyan-400">ELF</code> vs Portable Executable) is vital.</div></li>
+<li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Handling Packed Binaries:</strong> Adversaries commonly employ packers like <code class="font-mono text-cyan-400">UPX</code> to conceal strings and alter initial hash profiles, necessitating unpacking tools before accurate signature comparison can occur.</div></li>
+<li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">•</span><div><strong class="text-cyan-400 font-semibold font-mono">Fuzzy Hashing Utility:</strong> Utilizing <code class="font-mono text-cyan-400">ssdeep</code> enables analysts to group similar malware variants even when specific sections have been slightly modified or repacked.</div></li>
 </ul>
-</div>
-        </article>
-    </main>
+
+            </article>
+        </main>
+
+        <!-- RIGHT STICKY SIDEBAR: Progress Bar & Section Jump Links -->
+        <aside class="hidden lg:block sticky top-8">
+            <div class="bg-[#0B1120] border border-slate-800/80 rounded-2xl p-4 shadow-xl">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-slate-400">Progress</span>
+                    <span id="read-progress-pct" class="font-mono text-[10px] text-emerald-400">0%</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mb-4">
+                    <div id="read-progress-bar" class="h-full bg-emerald-400 transition-all duration-150" style="width: 0%"></div>
+                </div>
+                <p class="font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-2">On This Page</p>
+                <ul id="toc-list" class="space-y-1 max-h-[65vh] overflow-y-auto pr-1 text-xs font-mono"></ul>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Full-Res Screenshot Lightbox Modal -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-4" onclick="closeLightbox()">
+        <p id="lightbox-caption" class="font-mono text-xs text-slate-300 mb-3"></p>
+        <img id="lightbox-img" src="" alt="" class="max-w-[95vw] max-h-[88vh] object-contain rounded border border-slate-700 shadow-2xl" onclick="event.stopPropagation()" />
+        <button type="button" class="mt-4 font-mono text-xs text-slate-400 hover:text-white border border-slate-700 px-4 py-1.5 rounded" onclick="closeLightbox()">Close (Esc)</button>
+    </div>
+
+    <script>
+        // Lightbox
+        function openLightbox(src, caption) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = caption;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+            document.getElementById('lightbox-img').src = '';
+        }
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+        // Auto-build Scroll-Spy TOC (H2 sections + Q&A cards)
+        document.addEventListener('DOMContentLoaded', () => {
+            const article = document.querySelector('article');
+            const tocList = document.getElementById('toc-list');
+            const progressBar = document.getElementById('read-progress-bar');
+            const progressPct = document.getElementById('read-progress-pct');
+            if (!article || !tocList) return;
+
+            const targets = [];
+            let secIdx = 0;
+
+            article.querySelectorAll('h2, div.rounded-xl > p.font-medium').forEach((el) => {
+                const text = el.textContent.trim();
+                if (!text) return;
+                const isQuestion = el.tagName === 'P';
+                const id = el.id || `section-${secIdx++}`;
+                el.id = id;
+                el.classList.add('scroll-mt-8');
+
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = `#${id}`;
+                a.dataset.targetId = id;
+                a.className = isQuestion
+                    ? 'block py-1 pl-4 pr-2 rounded text-[11px] text-slate-500 hover:text-cyan-400 hover:bg-slate-800/40 truncate transition-colors border-l border-slate-800'
+                    : 'block py-1.5 px-2 rounded text-slate-300 hover:text-cyan-400 hover:bg-slate-800/40 truncate transition-colors font-semibold';
+                a.textContent = isQuestion ? text.slice(0, 32) + (text.length > 32 ? '…' : '') : text;
+                a.title = text;
+                li.appendChild(a);
+                tocList.appendChild(li);
+                targets.push({ el, link: a });
+            });
+
+            function updateProgress() {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 100;
+                progressBar.style.width = `${pct}%`;
+                progressPct.textContent = `${pct}%`;
+
+                let active = targets[0];
+                for (const item of targets) {
+                    if (item.el.getBoundingClientRect().top <= 140) active = item;
+                }
+                targets.forEach((item) => {
+                    item.link.classList.remove('text-emerald-400', 'bg-emerald-950/30', 'border-emerald-400');
+                });
+                if (active) {
+                    active.link.classList.add('text-emerald-400', 'bg-emerald-950/30', 'border-emerald-400');
+                }
+            }
+
+            window.addEventListener('scroll', updateProgress, { passive: true });
+            updateProgress();
+        });
+    </script>
 </body>
 </html>

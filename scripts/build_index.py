@@ -36,16 +36,25 @@ def parse_writeup(html_path: Path) -> dict:
     date_completed = get_meta(soup, "ctf-date") or "2026-12-23"
     ctf_tools = get_meta(soup, "ctf-tools")
     ctf_tags = get_meta(soup, "ctf-tags")
+    ctf_cardtags = get_meta(soup, "ctf-cardtags")
 
     if ctf_tools:
-        tools = [t.strip().lstrip("#") for t in ctf_tools.split(",") if t.strip()]
+        tools = [t.strip().lstrip("#").upper() for t in ctf_tools.split(",") if t.strip()]
     elif ctf_tags:
         if "," in ctf_tags:
-            tools = [t.strip().lstrip("#") for t in ctf_tags.split(",") if t.strip()]
+            tools = [t.strip().lstrip("#").upper() for t in ctf_tags.split(",") if t.strip()]
         else:
-            tools = [t.strip().lstrip("#") for t in re.split(r"[\s#]+", ctf_tags) if t.strip()]
+            tools = [t.strip().lstrip("#").upper() for t in re.split(r"[\s#]+", ctf_tags) if t.strip()]
     else:
         tools = []
+
+    if ctf_cardtags:
+        if "," in ctf_cardtags:
+            cardtags = [t.strip().lstrip("#").upper() for t in ctf_cardtags.split(",") if t.strip()]
+        else:
+            cardtags = [t.strip().lstrip("#").upper() for t in re.split(r"[\s#]+", ctf_cardtags) if t.strip()]
+    else:
+        cardtags = []
 
 # Grab Proof of Completion link (check unencrypted <meta> first, then <a> tags)
     proof_url = get_meta(soup, "ctf-proof")
@@ -62,7 +71,7 @@ def parse_writeup(html_path: Path) -> dict:
     else:
         mitre_ids = sorted(set(MITRE_PATTERN.findall(text)))[:5]
 
-    print(f"  [>] {html_path.name}: {title} | {status} | {difficulty} | {category} | tools={tools} | proof={bool(proof_url)}")
+    print(f"  [>] {html_path.name}: {title} | {status} | {difficulty} | {category} | tools={tools} | cardtags={cardtags} | proof={bool(proof_url)}")
 
     return {
         "title": title,
@@ -75,6 +84,7 @@ def parse_writeup(html_path: Path) -> dict:
         "category": category,
         "date": date_completed,
         "tools": tools,
+        "cardtags": cardtags,
         "mitre": mitre_ids,
     }
 
