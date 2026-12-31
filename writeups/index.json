@@ -1,5 +1,38 @@
 [
   {
+    "title": "AsyncRat",
+    "file": "writeups/AsyncRAT.html",
+    "proof_url": "https://cyberdefenders.org/blueteam-ctf-challenges/achievements/Novic10/asyncrat/",
+    "platform": "CyberDefenders",
+    "platform_short": "CD",
+    "status": "Retired",
+    "difficulty": "Medium",
+    "category": "Reverse Engineering",
+    "date": "2026-12-31",
+    "tools": [
+      "HXD",
+      "DNSPY",
+      "HTTPS://OBF-IO.DEOBFUSCATE.IO",
+      "SYNCHRONY",
+      "CYBERCHEF",
+      "WAYBACK MACHINE"
+    ],
+    "cardtags": [
+      "HXD",
+      "JSDECRYPT-DECODE",
+      "SYNCHRONY",
+      "JAVASCRIPT",
+      "MULTI-STAGE JS-DROPPER"
+    ],
+    "mitre": [
+      "T1027.011",
+      "T1059.007",
+      "T1105",
+      "T1140",
+      "T1547.001"
+    ]
+  },
+  {
     "title": "MeteorHit-Indra",
     "file": "writeups/MeteorHit-Indra.html",
     "proof_url": "https://cyberdefenders.org/blueteam-ctf-challenges/achievements/Novic10/meteorhit-indra/",
