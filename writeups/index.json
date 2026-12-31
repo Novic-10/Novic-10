@@ -25,7 +25,7 @@
       "MULTI-STAGE JS-DROPPER"
     ],
     "mitre": [
-      "T1027.011",
+      "T1027",
       "T1059.007",
       "T1105",
       "T1140",
@@ -68,7 +68,7 @@
     "proof_url": "https://cyberdefenders.org/blueteam-ctf-challenges/achievements/Novic10/androidbreach/",
     "platform": "CyberDefenders",
     "platform_short": "CD",
-    "status": "Active",
+    "status": "Retired",
     "difficulty": "Medium",
     "category": "Digital Forensics, Reverse Engineering",
     "date": "2026-12-28",
@@ -86,7 +86,7 @@
       "AESDECRYPT"
     ],
     "mitre": [
-      "T1048",
+      "T1041",
       "T1406",
       "T1476"
     ]
@@ -97,7 +97,7 @@
     "proof_url": "https://cyberdefenders.org/blueteam-ctf-challenges/achievements/Novic10/retailbreach/",
     "platform": "CyberDefenders",
     "platform_short": "CD",
-    "status": "Active",
+    "status": "Retired",
     "difficulty": "Easy",
     "category": "Network Forensics",
     "date": "2026-12-27",
@@ -109,10 +109,9 @@
       "WIRESHARK"
     ],
     "mitre": [
-      "T1083",
+      "T1003.008",
       "T1189",
-      "T1539",
-      "T1595.002"
+      "T1595"
     ]
   },
   {
@@ -121,7 +120,7 @@
     "proof_url": "https://cyberdefenders.org/blueteam-ctf-challenges/achievements/Novic10/xxe-infiltration",
     "platform": "CyberDefenders",
     "platform_short": "CD",
-    "status": "Active",
+    "status": "Retired",
     "difficulty": "Easy",
     "category": "Network Forensics",
     "date": "2026-12-27",

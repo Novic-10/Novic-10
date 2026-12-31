@@ -207,6 +207,24 @@ LOCKED_TEMPLATE = """<!DOCTYPE html>
 
             window.addEventListener('scroll', updateProgress, {{ passive: true }});
             updateProgress();
+                
+        }}
+    function bindLightboxImages() {{
+            const article = document.getElementById('decrypted-content');
+            if (!article) return;
+            article.querySelectorAll('img').forEach((img) => {{
+                if (img.classList.contains('no-zoom') || img.dataset.lightboxBound) return;
+                img.dataset.lightboxBound = '1';
+                img.classList.add('cursor-zoom-in');
+                img.addEventListener('click', () => {{
+                    const caption =
+                        img.closest('figure')?.querySelector('figcaption')?.textContent?.trim() ||
+                        img.nextElementSibling?.textContent?.trim() ||
+                        img.alt ||
+                        '';
+                    openLightbox(img.currentSrc || img.src, caption);
+                }});
+            }});
         }}
 
         document.getElementById('decrypt-form').addEventListener('submit', function(e) {{
@@ -227,6 +245,7 @@ LOCKED_TEMPLATE = """<!DOCTYPE html>
                 document.getElementById('decrypted-content').innerHTML = decryptedText;
                 document.getElementById('decrypted-wrapper').classList.remove('hidden');
                 initTocAndProgress();
+                bindLightboxImages();
             }} catch (err) {{
                 errorBox.classList.remove('hidden');
                 document.getElementById('page-password').select();

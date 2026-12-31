@@ -260,6 +260,19 @@ UNLOCKED_HTML_TEMPLATE = """<!DOCTYPE html>
 
             window.addEventListener('scroll', updateProgress, {{ passive: true }});
             updateProgress();
+            
+            article.querySelectorAll('img').forEach((img) => {{
+                if (img.classList.contains('no-zoom')) return;
+                img.classList.add('cursor-zoom-in');
+                img.addEventListener('click', () => {{
+                    const caption =
+                        img.closest('figure')?.querySelector('figcaption')?.textContent?.trim() ||
+                        img.nextElementSibling?.textContent?.trim() ||
+                        img.alt ||
+                        '';
+                    openLightbox(img.currentSrc || img.src, caption);
+                }});
+            }});
         }});
     </script>
 </body>
