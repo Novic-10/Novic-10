@@ -1,5 +1,34 @@
 [
   {
+    "title": "QBOT",
+    "file": "writeups/QBOT.html",
+    "proof_url": "https://cyberdefenders.org/blueteam-ctf-challenges/achievements/Novic10/qbot/",
+    "platform": "CyberDefenders",
+    "platform_short": "CD",
+    "status": "Retired",
+    "difficulty": "Medium",
+    "category": "Endpoint Forensics",
+    "date": "2027-01-01",
+    "tools": [
+      "LINUXCLI",
+      "VIRUSTOTAL",
+      "VOLATILITY"
+    ],
+    "cardtags": [
+      "VOLATILITY",
+      "LINUXCLI",
+      "QBOT",
+      "OSINT",
+      "STRINGS"
+    ],
+    "mitre": [
+      "T1055",
+      "T1071.001",
+      "T1204.002",
+      "T1566.001"
+    ]
+  },
+  {
     "title": "Golden Spray",
     "file": "writeups/Golden Spray.html",
     "proof_url": "https://cyberdefenders.org/blueteam-ctf-challenges/achievements/Novic10/goldenspray/",
