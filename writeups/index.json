@@ -1,5 +1,32 @@
 [
   {
+    "title": "ShadowRoast",
+    "file": "writeups/ShadowRoast.html",
+    "proof_url": "https://cyberdefenders.org/blueteam-ctf-challenges/achievements/Novic10/shadowroast/",
+    "platform": "CyberDefenders",
+    "platform_short": "CD",
+    "status": "Retired",
+    "difficulty": "Medium",
+    "category": "Threat Hunting",
+    "date": "2027-01-01",
+    "tools": [
+      "SPLUNK"
+    ],
+    "cardtags": [
+      "SPLUNK",
+      "ACTIVE-DIRECTORY",
+      "MIMIKATZ",
+      "RUBEUS"
+    ],
+    "mitre": [
+      "T1003.001",
+      "T1021.001",
+      "T1204.002",
+      "T1547.001",
+      "T1558.004"
+    ]
+  },
+  {
     "title": "QBOT",
     "file": "writeups/QBOT.html",
     "proof_url": "https://cyberdefenders.org/blueteam-ctf-challenges/achievements/Novic10/qbot/",
